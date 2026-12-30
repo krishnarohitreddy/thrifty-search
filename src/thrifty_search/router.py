@@ -47,14 +47,27 @@ def is_volatile(question: str) -> bool:
 
 def answer(question: str) -> dict[str, Any]:
     """Answer from the first live route that claims the question, else
-    from web search."""
+    from web search. A route may leave a notice for whoever answers."""
+    unmatched = ""
     for route in ROUTES:
         try:
             found = route(question)
         except Exception as e:  # a broken route must not fail the call
             logger.warning("live route failed: %s: %s", type(e).__name__, e)
             continue
-        if found is not None:
-            return found
+        if found is None:
+            continue
+        if "unmatched" in found:
+            unmatched = found["unmatched"]
+            continue
+        return _noted(found, unmatched)
     # a day-old cached page is wrong for "weather today"
-    return mw.run(question, use_cache=not is_volatile(question))
+    res = mw.run(question,
+                 use_cache=not (unmatched or is_volatile(question)))
+    return _noted(res, unmatched)
+
+
+def _noted(res: dict[str, Any], notice: str) -> dict[str, Any]:
+    if notice:
+        res["notice"] = " ".join(filter(None, (notice, res.get("notice"))))
+    return res

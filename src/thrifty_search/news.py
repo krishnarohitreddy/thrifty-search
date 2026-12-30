@@ -3,7 +3,9 @@ Live headlines for web_search, from public RSS feeds (no API key).
 
 BBC, NPR and Guardian feeds are offered for personal, non-commercial use;
 see the README before shipping this to anyone else. Detection is strict:
-a question is news only when every leftover word can be read as a topic.
+a question is news only when the leftover words can be read as a topic.
+"Did X respond to Y" may or may not be about today, so it is answered from
+headlines only when one names both sides.
 """
 
 from __future__ import annotations
@@ -12,6 +14,7 @@ import html
 import logging
 import re
 import time
+import unicodedata
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass
 from datetime import date, datetime, timedelta, timezone
@@ -34,6 +37,9 @@ MAX_FEED_BYTES = 2_000_000
 MAX_RECORDS = 8
 MAX_AGE_GENERAL = timedelta(days=3)
 MAX_AGE_TOPIC = timedelta(days=14)
+MAX_TOPIC_WORDS = 6
+UNMATCHED = ("No current news headline matched this; web results may be old "
+             "or off topic.")
 
 
 @dataclass(frozen=True)
@@ -43,6 +49,8 @@ class NewsIntent:
     topic: str = ""
     # words from a follow-up clause, used only to order the headlines
     boost: tuple[str, ...] = ()
+    # the question may be about the past: headlines must name both sides
+    tentative: bool = False
 
 
 @dataclass(frozen=True)
@@ -129,8 +137,7 @@ def _date_is_current(match: re.Match[str], today: date) -> bool:
             return False
     else:
         month_name = (match["m1"] or match["m2"])[:3]
-        month = "jan feb mar apr may jun jul aug sep oct nov dec".split(
-        ).index(month_name) + 1
+        month = _MONTH_NUMBERS.index(month_name) + 1
         year = int(match["y"]) if match["y"] else today.year
         try:
             asked = date(year, month, int(match["d1"] or match["d2"]))
@@ -161,17 +168,81 @@ _FRAMES = tuple(re.compile(p) for p in (
     r"(?:biggest|top|latest|main) stories (?:in|on|about|from) "
     rf"(?P<topic>.+?){_CUE}?$",
 ))
+_MONTH_NUMBERS = "jan feb mar apr may jun jul aug sep oct nov dec".split()
+_MONTH_YEAR = re.compile(
+    rf"\b(?P<month>{_MONTH}) (?:of )?(?P<year>(?:19|20)\d\d)\b")
 _PERSONAL = re.compile(r"\b(?:my|our|your)\b")
 # words that narrow a story without naming it
 _GENERIC = frozenset(
     "war talks talk deal strike strikes crisis conflict election elections "
-    "situation peace ceasefire regulation".split())
+    "situation peace ceasefire regulation aggression threat threats".split())
 _ALIASES = {"european union": "eu", "united nations": "un",
-            "artificial intelligence": "ai"}
+            "united states": "us", "artificial intelligence": "ai"}
+_REACTION = frozenset(
+    "respond responds responded responding response react reacts reacted "
+    "reacting reaction statement statements".split())
+# dropped beside a reaction word: headlines report the reply, not these
+_REPORTING = _REACTION | frozenset(
+    "government official officials says said to after against".split())
+_ASKED = r"^(?:(?:can|could) you )?(?:tell me )?"
+_REPLIES = tuple(re.compile(_ASKED + p) for p in (
+    r"(?:did|has|have|is|are) (?P<actor>.+?) "
+    r"(?:respond(?:ed|ing)?|react(?:ed|ing)?|repl(?:y|ied|ying)|"
+    r"retaliat(?:e|ed|ing)) (?:yet )?(?:to|after|against) (?P<object>.+)$",
+    r"what (?:did|has|have|is|are) (?P<actor>.+?) (?:say|said|saying) "
+    r"(?:about|on) (?P<object>.+)$",
+))
+# too common to be the word a headline is picked by
+_WEAK_ANCHORS = frozenset(("us", "trump"))
+_AMERICA = re.compile(r"\bUS\b|\bU\.S\.|\bAmericans?\b")
 
 
 def _topic_words(text: str) -> list[str]:
     return [w for w in text.split() if w not in _FILLER]
+
+
+def _strip_current(text: str, today: date) -> tuple[str, bool] | None:
+    """Text without today's date, month or year, and whether a date or month
+    was there; None when it names another time."""
+    dates = list(_DATE.finditer(text))
+    if not all(_date_is_current(m, today) for m in dates):
+        return None
+    text = _DATE.sub(" ", text)
+    months = list(_MONTH_YEAR.finditer(text))
+    # early in a month, last month's story is still the current one
+    recent = {(d.year, d.month) for d in (today, today - timedelta(days=3))}
+    for match in months:
+        month = _MONTH_NUMBERS.index(match["month"][:3]) + 1
+        if (int(match["year"]), month) not in recent:
+            return None
+    text = _MONTH_YEAR.sub(" ", text)
+    text = re.sub(rf"\b{today.year}\b", " ", text)
+    if re.search(r"\b(?:19|20)\d\d\b", text):
+        return None
+    return " ".join(text.split()), bool(dates or months)
+
+
+def _without_reporting(words: list[str]) -> list[str]:
+    if not _REACTION & set(words):
+        return words
+    return [w for w in words if w not in _REPORTING] or words
+
+
+def _reply(text: str) -> NewsIntent | None:
+    """"Did X respond to Y" and "what did X say about Y"."""
+    if _PERSONAL.search(text) or _NOT_LIVE.search(text):
+        return None
+    for pattern in _REPLIES:
+        match = pattern.match(text)
+        if match:
+            actor = _topic_words(match["actor"])
+            about = _without_reporting(_topic_words(match["object"]))
+            if (not 0 < len(actor) <= 4 or not 0 < len(about) <= 4
+                    or re.search(r"\d", " ".join(actor + about))):
+                return None
+            return NewsIntent(" ".join(actor + about),
+                              tentative=not _LIVE_WORD.search(text))
+    return None
 
 
 def _framed(text: str) -> NewsIntent | None:
@@ -182,8 +253,10 @@ def _framed(text: str) -> NewsIntent | None:
         match = pattern.match(text)
         if match:
             topic = match["topic"]
-            words = _topic_words(topic)
-            if not words or len(words) > 4 or re.search(r"\d", topic):
+            words = _without_reporting(_topic_words(topic))
+            if (not words or len(_subject(" ".join(words))) > 4
+                    or len(words) > MAX_TOPIC_WORDS
+                    or re.search(r"\d", topic)):
                 return None
             return NewsIntent(" ".join(words))
     return None
@@ -193,6 +266,14 @@ def detect(question: str, today: date | None = None) -> NewsIntent | None:
     """Parse a live-news question, or None to use the normal search."""
     today = today or date.today()
     text = live.normalise(question)
+    current = _strip_current(text, today)
+    if current is None:
+        return None
+    text, dated = current
+    if not _NEWS_WORD.search(text):
+        reply = _reply(text)
+        if reply is not None:
+            return reply
     if _OTHER_OUTLETS.search(text):
         return None
     framed = _framed(text)
@@ -210,19 +291,13 @@ def detect(question: str, today: date | None = None) -> NewsIntent | None:
         text = " ".join(text.split())
     if not _NEWS_WORD.search(text) or _NOT_LIVE.search(text):
         return None
-    dates = list(_DATE.finditer(text))
-    if not all(_date_is_current(m, today) for m in dates):
-        return None
-    text = " ".join(_DATE.sub(" ", text).split())
-    if re.search(r"\b(?:19|20)\d\d\b", text):
-        return None
-    words = [w for w in text.split() if w not in _FILLER]
+    words = _without_reporting(_topic_words(text))
     topic = " ".join(words)
     # nothing but filler around "news" is a request for headlines
-    if not (dates or not words or _LIVE_WORD.search(text) or _ABOUT.search(text)
+    if not (dated or not words or _LIVE_WORD.search(text) or _ABOUT.search(text)
             or topic in _SECTIONS):
         return None
-    if len(words) > 4:
+    if len(words) > MAX_TOPIC_WORDS or len(_subject(topic)) > 4:
         return None
     extra = tuple(w for w in _topic_words(follow_up)
                   if len(w) > 3 and w not in words)
@@ -304,7 +379,16 @@ def _interleave(lists: list[list[Headline]]) -> list[Headline]:
     return out
 
 
+def _fold(text: str) -> str:
+    """Without accents, so "Diaz-Canel" and its accented form match."""
+    return "".join(c for c in unicodedata.normalize("NFKD", text)
+                   if not unicodedata.combining(c))
+
+
 def _word_pattern(word: str) -> re.Pattern[str]:
+    word = _fold(word)
+    if word == "us":  # not the pronoun
+        return _AMERICA
     if word == "ai":
         return re.compile(r"\bAI\b|artificial intelligence", re.I)
     if len(word) <= 3:  # whole words only: "eu" must not match "euro"
@@ -320,8 +404,26 @@ def _subject(topic: str) -> list[str]:
     return [w for w in words if w not in _GENERIC] or words
 
 
-def headlines(topic: str, now: datetime,
-              boost: tuple[str, ...] = ()) -> tuple[list[Headline], bool]:
+def _hits(patterns: list[re.Pattern[str]], headline: Headline) -> int:
+    text = _fold(f"{headline.title} {headline.summary}")
+    return sum(bool(p.search(text)) for p in patterns)
+
+
+def _anchored(subject: list[str],
+              lists: list[list[Headline]]) -> list[list[Headline]]:
+    """Headlines naming the main word and at least one other, best first.
+    A headline about "the US" counts as one about Trump."""
+    anchor = next((w for w in subject if w not in _WEAK_ANCHORS), subject[0])
+    main = [_word_pattern(anchor)]
+    others = [re.compile(rf"(?i:\btrump)|{_AMERICA.pattern}") if w == "trump"
+              else _word_pattern(w) for w in subject if w != anchor]
+    return [sorted((h for h in feed
+                    if _hits(main, h) and _hits(others, h)),
+                   key=lambda h: -_hits(others, h)) for feed in lists]
+
+
+def headlines(topic: str, now: datetime, boost: tuple[str, ...] = (),
+              tentative: bool = False) -> tuple[list[Headline], bool]:
     """Recent headlines for a topic ("" for the top stories)."""
     # "us economy" is the business section, not two words to find together
     if topic.startswith("us ") and topic[3:] in _SECTIONS:
@@ -329,31 +431,48 @@ def headlines(topic: str, now: datetime,
     if not topic or topic in _SECTIONS:
         lists, cached = _gather(FEEDS[_SECTIONS.get(topic, "top")])
         max_age = MAX_AGE_TOPIC if topic else MAX_AGE_GENERAL
-        items = _interleave(lists)
-    else:
-        subject = _subject(topic)
-        region = " ".join(subject)
+        return [h for h in _interleave(lists)
+                if now - h.published <= max_age], cached
+
+    subject = _subject(topic)
+    if tentative and len(subject) < 2:
+        for name, short in _ALIASES.items():
+            topic = topic.replace(name, short)
+        subject = topic.split()
+        if len(subject) < 2:
+            return [], False
+
+    def guardian(words: str) -> tuple[str, str]:
         slug = _GUARDIAN_REGIONS.get(
-            topic, "world/" + re.sub(r"[^a-z0-9]+", "-", region))
-        extra = FEEDS["ai"] if "ai" in subject else ()
-        lists, cached = _gather(
-            (("The Guardian", f"{_GUARDIAN}{slug}/rss"),)
-            + FEEDS["top"] + FEEDS["world"] + FEEDS["technology"]
-            + FEEDS["business"] + extra)
+            words, "world/" + re.sub(r"[^a-z0-9]+", "-", _fold(words)))
+        return "The Guardian", f"{_GUARDIAN}{slug}/rss"
+
+    feeds = (guardian(topic if topic in _GUARDIAN_REGIONS
+                      else " ".join(subject)),)
+    if len(subject) > 1:  # the combined name rarely has a feed of its own
+        feeds += (guardian(next((w for w in subject
+                                 if w not in _WEAK_ANCHORS), subject[0])),)
+    extra = FEEDS["ai"] if "ai" in subject else ()
+    lists, cached = _gather(feeds + FEEDS["top"] + FEEDS["world"]
+                            + FEEDS["technology"] + FEEDS["business"] + extra)
+    lists = [[h for h in feed if now - h.published <= MAX_AGE_TOPIC]
+             for feed in lists]
+    if tentative:
+        matched = _anchored(subject, lists)
+    else:
         patterns = [_word_pattern(w) for w in subject]
         # The Guardian's per-region feed is on topic by construction.
-        items = _interleave(
-            [lists[0]] + [[h for h in feed
-                           if all(p.search(f"{h.title} {h.summary}")
-                                  for p in patterns)]
-                          for feed in lists[1:]])
-        max_age = MAX_AGE_TOPIC
-        wanted = [_word_pattern(w) for w in (*topic.split(), *boost)
-                  if w not in subject]
-        if wanted:  # stable: editors' order is kept among equals
-            items.sort(key=lambda h: -sum(
-                bool(p.search(f"{h.title} {h.summary}")) for p in wanted))
-    return [h for h in items if now - h.published <= max_age], cached
+        matched = [lists[0]] + [
+            [h for h in feed if _hits(patterns, h) == len(patterns)]
+            for feed in lists[1:]]
+        if len(subject) > 1 and not any(matched):
+            matched = _anchored(subject, lists)
+    items = _interleave(matched)
+    wanted = [_word_pattern(w) for w in (*topic.split(), *boost)
+              if w not in subject]
+    if wanted:  # stable: editors' order is kept among equals
+        items.sort(key=lambda h: -_hits(wanted, h))
+    return items, cached
 
 
 def _serper_news(intent: NewsIntent) -> tuple[list[dict[str, str]], bool]:
@@ -384,22 +503,26 @@ def _serper_news(intent: NewsIntent) -> tuple[list[dict[str, str]], bool]:
 
 def lookup(question: str,
            now: datetime | None = None) -> dict[str, Any] | None:
-    """Answer a news question, or None (never raises) for normal search."""
+    """Answer a news question, or None (never raises) for normal search.
+
+    {"unmatched": notice} means news was wanted and there is none to give."""
     started = time.perf_counter()
     try:
         now = now or datetime.now(timezone.utc)
         intent = detect(question, today=now.astimezone().date())
         if intent is None:
             return None
-        if config.serper_usable():
+        # a question that may be history does not spend a paid search
+        if config.serper_usable() and not intent.tentative:
             records, cached = _serper_news(intent)
             if records:
                 return live.result(question, records, mode="news",
                                    engine="serper-news", cache_hit=cached,
                                    started=started)
-        items, cached = headlines(intent.topic, now, intent.boost)
+        items, cached = headlines(intent.topic, now, intent.boost,
+                                  intent.tentative)
         if not items:
-            return None
+            return None if intent.tentative else {"unmatched": UNMATCHED}
         label = f"news {intent.topic}".strip()
         records = [{
             "title": h.title,

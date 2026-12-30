@@ -137,9 +137,11 @@ class TestNewsLookup(TempCache):
     def test_falls_back_when_feeds_fail_or_nothing_matches(self):
         with mock.patch.object(news.httpx, "get",
                                side_effect=httpx.ConnectError("down")):
-            self.assertIsNone(news.lookup("news today", now=NOW))
+            self.assertEqual(news.lookup("news today", now=NOW),
+                             {"unmatched": news.UNMATCHED})
         with mock.patch.object(news.httpx, "get", side_effect=self.fake_get):
-            self.assertIsNone(news.lookup("latest news on Narnia", now=NOW))
+            self.assertEqual(news.lookup("latest news on Narnia", now=NOW),
+                             {"unmatched": news.UNMATCHED})
 
 
 class TestSections(unittest.TestCase):

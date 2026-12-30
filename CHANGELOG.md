@@ -23,6 +23,12 @@ Nothing has been released yet.
 - Optional Pro tier and LLM query planner.
 - Documentation, contribution guidelines, CI and `py.typed`.
 
+### Fixed
+
+- News questions with a month and year, extra words, or worded as "did X
+  respond to Y" or "what did X say about Y" now get headlines; when none
+  matches a news request, the answer carries a notice.
+
 ### Changed
 
 - The minimum `mcp` version is 1.22.
