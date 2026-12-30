@@ -1,6 +1,6 @@
 #!/bin/sh
-# Install thrifty-search and use it for web search in Claude Code.
-# See ./setup.sh --help. Undo with ./setup.sh --uninstall.
+# Install or update thrifty-search and use it for web search in Claude Code.
+# See ./setup.sh --help. Undo with: thrifty-search uninstall
 set -eu
 cd "$(dirname "$0")"
 if ! command -v python3 >/dev/null 2>&1; then

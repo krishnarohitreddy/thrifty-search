@@ -10,6 +10,7 @@ import os
 import socket
 import tempfile
 import unittest
+import webbrowser
 from pathlib import Path
 from unittest import mock
 
@@ -66,6 +67,8 @@ class OfflineTest(unittest.TestCase):
                              (socket.socket, "connect_ex"),
                              (socket, "getaddrinfo")):
             self.patch(target, name, mock.Mock(side_effect=blocked))
+
+        self.patch(webbrowser, "open", mock.Mock())
 
     def patch(self, target, name, new):
         patcher = mock.patch.object(target, name, new)

@@ -20,15 +20,15 @@ In `~/.cache/thrifty-search` (or `THRIFTY_SEARCH_HOME`):
 
 - `requests.jsonl`: every `web_search` and `product_search` query with the full
   response, in plain text. `THRIFTY_SEARCH_LOG=/dev/null` turns it off.
-- `report.html`: written only when you run `thrifty-search-report`. It contains
+- `report.html`: written only when you run `thrifty-search report`. It contains
   your queries and their answers.
 - Cache files: responses for web and product searches, in plain text. Expired
   entries are not served as fresh, and are deleted later.
 
 Cleanup is automatic: the request log keeps at most 30 days and 5 MB, and cache
 entries are deleted after 7 days or when the cache passes 100 MB (see the README
-for the settings). `thrifty-search-report --reset` deletes the log and report
-sooner, and with `--cache` the cache too.
+for the settings). `thrifty-search reset` deletes the log, report and cache
+sooner.
 
 The log and report stay on your device. The server does not upload them, and
 the report is a plain file with no scripts or network access; no server or port
@@ -43,6 +43,8 @@ its permissions if it already exists. Backup or sync tools may still copy these
 files elsewhere.
 
 API keys are read from the environment and are not written by the server.
+`./setup.sh --with-key` stores `SERPER_API_KEY` in Claude's config in plain
+text.
 
 ## stderr
 

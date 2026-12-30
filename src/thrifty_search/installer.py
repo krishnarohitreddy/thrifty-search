@@ -2,7 +2,8 @@
 
 Standard library only, and it must run on an older system Python, because it
 runs before anything is installed. Everything it changes is listed first and
-recorded in a state file, so `--uninstall` removes only what it added.
+recorded in a state file, so `thrifty-search uninstall` removes only what it
+added.
 """
 
 from __future__ import annotations
@@ -10,6 +11,7 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import shlex
 import shutil
 import subprocess
 import sys
@@ -98,7 +100,6 @@ def write_file(path: Path, text: str, backup: bool = True) -> None:
             copy = target.with_name(f"{target.name}.thrifty-backup-{stamp}")
             if not copy.exists():
                 shutil.copy2(target, copy)
-                print(f"backup: {copy}")
     fd, name = tempfile.mkstemp(dir=target.parent, suffix=".tmp")
     temporary = Path(name)
     try:
@@ -233,6 +234,14 @@ def register(entry: dict) -> None:
         raise
 
 
+def shown_command(command: str) -> str:
+    """What the user has to type: the bare name only if PATH finds it."""
+    found = shutil.which(NAME)
+    if found and Path(found).resolve() == Path(command).resolve():
+        return NAME
+    return shlex.quote(command)
+
+
 def confirm(question: str) -> bool:
     try:
         return input(f"{question} [y/N] ").strip().lower() in ("y", "yes")
@@ -253,6 +262,10 @@ def install(args: argparse.Namespace, repo: Path) -> int:
     if previous is not None and not is_ours(previous):
         raise SetupError(f"an MCP server called {NAME} is registered that is "
                          "not this program. Remove or rename it first.")
+    key = os.environ.get(KEY)
+    if args.with_key and not key:
+        raise SetupError(f"--with-key needs {KEY} to be set; nothing was "
+                         "changed")
     if not shutil.which("claude"):
         raise SetupError("the `claude` command was not found. Install Claude "
                          "Code first; nothing was changed.")
@@ -261,39 +274,34 @@ def install(args: argparse.Namespace, repo: Path) -> int:
     denied = DENY in settings.get("permissions", {}).get("deny", [])
     others, overridden = other_search_servers()
 
+    env = dict((previous or {}).get("env") or {})
     print("Setup will:")
-    print(f"  1. install this repository with {tool} (command: {command})")
-    print(f"  2. register MCP server '{NAME}' with Claude Code, user scope"
-          + (" (replacing the current one)" if previous else ""))
-    print(f"  3. {'keep' if denied else 'add'} \"{DENY}\" in permissions.deny "
-          f"of {settings_path}\n     This turns OFF Claude's built-in web "
-          "search. WebFetch is not changed.")
-    print(f"  4. add a short block to {memory_path}")
-    print("Existing files are backed up. Undo with: ./setup.sh --uninstall")
+    print(f"  - install or update {NAME} with {tool}")
+    print("  - register it as an MCP server in Claude Code (user scope)")
+    print("  - turn OFF Claude's built-in web search "
+          f"(\"{DENY}\" in {settings_path})")
+    print(f"  - add a short note to {memory_path}")
+    if args.with_key:
+        print(f"  - store {KEY} in PLAIN TEXT in {claude_json()}")
+    print("Edited files are backed up.")
+    if not args.with_key:
+        print(f"The stored {KEY} is kept." if KEY in env else
+              f"{KEY} is read from your environment, not stored "
+              "(to store it: ./setup.sh --with-key).")
     if others:
-        print(f"Note: other search servers are registered and left as they "
-              f"are: {', '.join(others)}")
+        print(f"Note: other search servers are left as they are: "
+              f"{', '.join(others)}")
     if overridden:
         print(f"Note: a project has its own '{NAME}' entry, which takes "
               "precedence there.")
     if args.dry_run:
-        if os.environ.get(KEY):
-            print(f"{KEY} is set; you would be asked before it is stored.")
         print("Dry run: nothing was changed.")
         return 0
     if not args.yes and not confirm("Continue?"):
         print("Nothing was changed.")
         return 1
-
-    env = dict((previous or {}).get("env") or {})
-    key = os.environ.get(KEY)
-    if key and not args.no_key:
-        print(f"{KEY} is set. It would be stored in PLAIN TEXT in "
-              f"{claude_json()}.")
-        if args.with_key or confirm("Store it there?"):
-            env[KEY] = key
-        else:
-            print("Key not stored.")
+    if args.with_key:
+        env[KEY] = key
 
     had_package = is_installed(tool)
     install_package(tool, repo)
@@ -322,7 +330,8 @@ def install(args: argparse.Namespace, repo: Path) -> int:
         write_file(memory_path, updated)
 
     print("Done. Restart Claude Code to use it.")
-    print(f"Usage report: {bin_dir(tool) / (NAME + '-report')} --open")
+    print(f"  {shown_command(command)} report      (usage)")
+    print(f"  {shown_command(command)} uninstall   (undo)")
     return 0
 
 
@@ -349,8 +358,13 @@ def uninstall(args: argparse.Namespace) -> int:
     if is_ours(entry):
         steps.append(f"point the MCP server back at {previous}" if previous
                      else f"remove the MCP server '{NAME}'")
-    if tool in ("uv", "pipx"):
+    remove_tool = tool in ("uv", "pipx") and bool(shutil.which(tool))
+    if remove_tool:
         steps.append(f"uninstall the {NAME} package with {tool}")
+    elif state:
+        why = (f"{tool} was not found" if tool else
+               "it was installed before setup")
+        print(f"Note: the {NAME} package stays installed because {why}.")
     if not state and DENY in deny:
         print(f"Note: no record that setup added \"{DENY}\" to the deny list, "
               "so it is left there.")
@@ -358,6 +372,8 @@ def uninstall(args: argparse.Namespace) -> int:
         print("Nothing to undo.")
         return 0
     print("Uninstall will:\n  - " + "\n  - ".join(steps))
+    print("Your search log and cache are kept (to delete them, run "
+          f"`{NAME} reset` first).")
     if args.dry_run:
         print("Dry run: nothing was changed.")
         return 0
@@ -387,32 +403,30 @@ def uninstall(args: argparse.Namespace) -> int:
             register({**entry, "command": previous})
         else:
             run("claude", "mcp", "remove", "--scope", "user", NAME)
-    if tool in ("uv", "pipx") and shutil.which(tool):
+    # last: this may be removing the very program that is running
+    if remove_tool and is_installed(tool):
         run(*((tool, "tool", "uninstall", NAME) if tool == "uv"
               else (tool, "uninstall", NAME)))
     if state_path.exists():
         state_path.unlink()
-    print("Done. Restart Claude Code. Your search log and cache were kept.")
+    print("Done. Restart Claude Code.")
     return 0
 
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
         prog="./setup.sh",
-        description="Install thrifty-search and use it for web search in "
-                    "Claude Code.")
+        description="Install or update thrifty-search and use it for web "
+                    "search in Claude Code.")
+    # `thrifty-search uninstall` is the documented way
     parser.add_argument("--uninstall", action="store_true",
-                        help="undo what setup added")
+                        help=argparse.SUPPRESS)
     parser.add_argument("--dry-run", action="store_true",
                         help="only show what would change")
     parser.add_argument("--yes", action="store_true",
-                        help="do not ask before changing (the API key is "
-                             "still asked about)")
-    key = parser.add_mutually_exclusive_group()
-    key.add_argument("--with-key", action="store_true",
-                     help=f"store {KEY} in Claude's config without asking")
-    key.add_argument("--no-key", action="store_true",
-                     help=f"never store {KEY}")
+                        help="do not ask before changing")
+    parser.add_argument("--with-key", action="store_true",
+                        help=f"also store {KEY} in Claude's config")
     args = parser.parse_args(argv)
     try:
         if args.uninstall:

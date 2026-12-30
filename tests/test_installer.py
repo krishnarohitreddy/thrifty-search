@@ -148,19 +148,71 @@ class SetupTest(unittest.TestCase):
         self.assertEqual(self.setup_sh().returncode, 1)  # no terminal
         self.assertEqual(self.files(), before)
 
-    def test_key_is_stored_only_when_accepted_and_never_printed(self):
+    def test_one_question_and_none_with_yes(self):
+        self.env["SERPER_API_KEY"] = "secret-value"
+        self.assertEqual(self.ok(answers="y\n").count("[y/N]"), 1)
+        for args in (("--yes",), ("--yes", "--with-key")):
+            self.assertNotIn("[y/N]", self.ok(*args))
+
+    def test_key_is_stored_only_with_flag_and_never_printed(self):
         self.env["SERPER_API_KEY"] = "secret-value"
         out = self.ok("--yes")
         self.assertEqual(self.servers()["thrifty-search"]["env"], {})
+        self.assertIn("./setup.sh --with-key", out)
         self.assertNotIn("secret-value", out)
-        out = self.ok("--yes", answers="y\n")
+        out = self.ok("--yes", "--with-key")
         self.assertIn("PLAIN TEXT", out)
         self.assertNotIn("secret-value", out)
-        self.assertEqual(self.servers()["thrifty-search"]["env"],
-                         {"SERPER_API_KEY": "secret-value"})
+        stored = {"SERPER_API_KEY": "secret-value"}
+        self.assertEqual(self.servers()["thrifty-search"]["env"], stored)
         del self.env["SERPER_API_KEY"]
-        self.ok("--yes")  # a later run keeps the stored key
-        self.assertIn("SERPER_API_KEY", self.servers()["thrifty-search"]["env"])
+        self.assertIn("is kept", self.ok("--yes"))
+        self.assertEqual(self.servers()["thrifty-search"]["env"], stored)
+
+    def test_with_key_but_no_key_changes_nothing(self):
+        done = self.setup_sh("--yes", "--with-key")
+        self.assertEqual(done.returncode, 1)
+        self.assertIn("SERPER_API_KEY", done.stderr)
+        self.assertFalse(self.claude_json.exists() or self.settings.exists())
+
+    def test_done_message_uses_the_bare_name_only_if_on_path(self):
+        command = self.home / "bin" / "thrifty-search"
+        self.assertIn(f"{command} report", self.ok("--yes"))
+        command.chmod(0o755)
+        self.env["PATH"] += f":{command.parent}"
+        self.assertIn("\n  thrifty-search report", self.ok("--yes"))
+
+    def command(self, *args):
+        """`thrifty-search ...`, run from outside the clone."""
+        return subprocess.run(
+            [sys.executable, "-m", "thrifty_search", *args], cwd=self.home,
+            env={**self.env, "PYTHONPATH": str(ROOT / "src")},
+            stdin=subprocess.DEVNULL, capture_output=True, text=True,
+            timeout=60, check=False)
+
+    def test_uninstall_command(self):
+        self.ok("--yes")
+        done = self.command("uninstall", "--yes")
+        self.assertEqual(done.returncode, 0, done.stdout + done.stderr)
+        self.assertEqual(self.servers(), {})
+        self.assertFalse(self.settings.exists() or self.memory.exists())
+        self.assertFalse((self.home / "bin" / "thrifty-search").exists())
+
+    def test_uninstall_keeps_a_package_setup_did_not_install(self):
+        command = self.home / "bin" / "thrifty-search"
+        command.parent.mkdir()
+        command.write_text("")
+        self.ok("--yes")
+        self.assertIn("stays installed", self.command("uninstall", "--yes").stdout)
+        self.assertTrue(command.exists())
+
+    def test_help_lists_only_the_commands(self):
+        out = self.command("--help").stdout
+        for word in ("report", "reset", "uninstall"):
+            self.assertIn(word, out)
+        self.assertNotIn("--transport", out)
+        self.assertEqual(self.command("nonsense").returncode, 2)
+        self.assertFalse((self.home / ".cache").exists())
 
     def test_config_dir_is_respected(self):
         self.config = self.home / "elsewhere"

@@ -1,4 +1,4 @@
-"""Delete what this program stored: request log, report and optionally cache.
+"""Delete what this program stored: request log, report and cache.
 
 Only regular files that are recognisably ours are removed, one by one. A
 custom THRIFTY_SEARCH_LOG may point anywhere, so its content is checked too.
@@ -6,6 +6,7 @@ custom THRIFTY_SEARCH_LOG may point anywhere, so its content is checked too.
 
 from __future__ import annotations
 
+import argparse
 import json
 import os
 from itertools import islice
@@ -36,7 +37,7 @@ def _is_report(path: Path) -> bool:
         return REPORT_MARK in fh.read(4096)
 
 
-def targets(cache: bool) -> list[Path]:
+def targets() -> list[Path]:
     """The existing files a reset would delete. Raises OSError."""
     log = request_log.log_path()
     report = config.state_dir() / "report.html"
@@ -46,18 +47,17 @@ def targets(cache: bool) -> list[Path]:
             found.append(path)
         # left behind if a rewrite was interrupted; they hold queries too
         found.extend(path.parent.glob(f"{path.name}.*.tmp"))
-    if cache:
-        cache_dir = Path(os.environ.get("THRIFTY_SEARCH_CACHE_DIR")
-                         or config.state_dir())
-        found.extend(p for p in cache_dir.glob("*.json")
-                     if private_files.CACHE_NAME.search(p.name))
+    cache_dir = Path(os.environ.get("THRIFTY_SEARCH_CACHE_DIR")
+                     or config.state_dir())
+    found.extend(p for p in cache_dir.glob("*.json")
+                 if private_files.CACHE_NAME.search(p.name))
     return [p for p in found if p.is_file()]
 
 
-def run(cache: bool, assume_yes: bool) -> int:
+def run(assume_yes: bool) -> int:
     """Exit status: 0 done, 1 cancelled or failed."""
     try:
-        files = targets(cache)
+        files = targets()
         if not files:
             print("nothing to delete")
             return 0
@@ -83,3 +83,11 @@ def run(cache: bool, assume_yes: bool) -> int:
         return 1
     print(f"deleted {len(files)} file(s)")
     return 0
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(
+        prog="thrifty-search reset",
+        description="Delete the request log, report and cache.")
+    parser.add_argument("--yes", action="store_true", help="do not ask")
+    return run(parser.parse_args(argv).yes)

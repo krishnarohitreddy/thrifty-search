@@ -45,8 +45,7 @@ dev = ["ruff==0.17.8"]
 dev = ["ruff==0.17.8"]
 
 [project.scripts]
-thrifty-search = "thrifty_search.server:main"
-thrifty-search-report = "thrifty_search.report:main"
+thrifty-search = "thrifty_search.cli:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]

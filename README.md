@@ -47,6 +47,41 @@ and may differ from the assistant you use.
 [Development](#development) ·
 [Licence](#licence)
 
+## Install
+
+You need Python 3.11 or newer, [uv](https://docs.astral.sh/uv/) or
+[pipx](https://pipx.pypa.io/), and Claude Code
+([other clients](#connect-a-client)).
+
+```sh
+git clone https://github.com/krishnarohitreddy/thrifty-search.git
+cd thrifty-search
+./setup.sh
+```
+
+It lists what it will change and asks once. It registers the server with Claude
+Code and **turns off Claude's built-in web search**, so searches go through
+thrifty-search. Restart Claude Code afterwards.
+
+**Update** (from the clone):
+
+```sh
+git pull && ./setup.sh
+```
+
+**Uninstall** (from anywhere):
+
+```sh
+thrifty-search uninstall
+```
+
+Two other commands: `thrifty-search report` opens your
+[usage report](#usage-report), and `thrifty-search reset` deletes the stored log,
+report and cache. If your shell cannot find `thrifty-search`, run
+`uv tool update-shell` or `pipx ensurepath` and open a new terminal.
+Setup options, including storing an API key, are in
+[Configuration](docs/configuration.md#setup).
+
 ## Tools
 
 | Tool | What it does |
@@ -57,12 +92,12 @@ and may differ from the assistant you use.
 
 ## Usage report
 
-A local page showing, for each day, your queries, their answers and the
-estimated tokens saved. After [installing](#install), build it and open it in your browser:
-
 ```sh
-thrifty-search-report --open
+thrifty-search report
 ```
+
+It opens a local page showing, for each day, your queries, their answers and
+the estimated tokens saved.
 
 The page is written to `~/.cache/thrifty-search/report.html` (replaced each
 time), loads nothing from the network and is readable only by your account. It
@@ -86,65 +121,21 @@ cron job is needed.
 The oldest entries go first. Trimmed log entries are gone, including from the
 daily and overall totals.
 
-To clear everything sooner, if you want to (`--reset` asks first; `--cache` adds
-cached responses, `--yes` skips the question):
-
-```sh
-thrifty-search-report --reset
-thrifty-search-report --reset --cache --yes
-```
-
-## Install
-
-Python 3.11 or newer. From a clone of this repository:
-
-```sh
-git clone https://github.com/krishnarohitreddy/thrifty-search.git
-cd thrifty-search
-```
-
-### One command for Claude Code
-
-```sh
-./setup.sh
-```
-
-It installs with uv or pipx, registers the server with Claude Code for your user,
-and **turns off Claude's built-in web search** so searches go through
-thrifty-search (it adds `WebSearch` to `permissions.deny` in
-`~/.claude/settings.json` and a short note to `~/.claude/CLAUDE.md`). WebFetch
-stays on. It lists every change and asks first, backs up the files it edits, and
-asks separately before storing `SERPER_API_KEY`, which Claude keeps in plain
-text. `CLAUDE_CONFIG_DIR` is respected. Restart Claude Code afterwards.
-
-```sh
-./setup.sh --dry-run     # show the changes only
-./setup.sh --uninstall   # undo: removes only what setup added
-```
-
-`--yes` skips the confirmation; `--with-key` or `--no-key` answers the key
-question.
-
-### Manual install
-
-With [uv](https://docs.astral.sh/uv/):
-
-```sh
-uv tool install .
-```
-
-Or with [pipx](https://pipx.pypa.io/):
-
-```sh
-pipx install .
-```
-
-Either one installs two commands on your `PATH`: `thrifty-search`, the server,
-and `thrifty-search-report`, the usage report. If your shell cannot find them,
-run `uv tool update-shell` or `pipx ensurepath` and open a new terminal. The
-server speaks MCP over stdio, so your client starts it for you.
+To clear everything sooner, run `thrifty-search reset`. It asks first.
 
 ## Connect a client
+
+`./setup.sh` already does this for Claude Code. For another client, install the
+command yourself:
+
+```sh
+uv tool install .      # or: pipx install .
+```
+
+To update, `git pull` and run `uv tool install --reinstall .` (or
+`pipx install --force .`). To remove it, run `uv tool uninstall thrifty-search`
+(or `pipx uninstall thrifty-search`). The server speaks MCP over stdio, so your
+client starts it for you.
 
 Desktop apps may not see your shell's `PATH`, so in their config files replace
 `/path/to/thrifty-search` with the output of `which thrifty-search`.

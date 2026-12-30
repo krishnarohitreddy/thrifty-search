@@ -314,7 +314,7 @@ def cache_stats() -> str:
     }, indent=2)
 
 
-def main() -> None:
+def main(argv: list[str] | None = None) -> None:
     parser = argparse.ArgumentParser(
         prog="thrifty-search",
         description="MCP server: token-efficient, trust-gated search "
@@ -323,7 +323,7 @@ def main() -> None:
         "--transport", choices=["stdio", "streamable-http"],
         default=os.environ.get("THRIFTY_SEARCH_TRANSPORT", "stdio"),
         help="MCP transport (default: stdio, or $THRIFTY_SEARCH_TRANSPORT)")
-    args = parser.parse_args()
+    args = parser.parse_args(argv)
     housekeeping.start(mw.CACHE_DIR, max(TTL_SECONDS.values()))
     # Rotation alternates engines to spread batch-benchmark load; for one
     # interactive user it sends every other question to Wikipedia alone.

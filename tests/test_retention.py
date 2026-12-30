@@ -4,14 +4,14 @@ import os
 import stat
 import time
 import unittest
-from contextlib import redirect_stderr, redirect_stdout
+from contextlib import redirect_stdout
 from datetime import datetime, timedelta, timezone
 from io import StringIO
 from unittest import mock
 
 from offline_support import OfflineTest
 
-from thrifty_search import housekeeping, log_retention, report
+from thrifty_search import housekeeping, log_retention, report, reset
 from thrifty_search import middleware as mw
 from thrifty_search import request_log as RL
 
@@ -120,39 +120,41 @@ class CacheCleanupTest(Base):
 
 
 class ResetTest(Base):
-    def run_report(self, *args, answer="n"):
-        with redirect_stdout(StringIO()), redirect_stderr(StringIO()), \
+    def run_reset(self, *args, answer="n"):
+        with redirect_stdout(StringIO()), \
              mock.patch("builtins.input", return_value=answer):
-            return report.main(list(args))
+            return reset.main(list(args))
 
     def fill(self):
         self.add("q")
-        self.assertEqual(self.run_report(), 0)
+        with redirect_stdout(StringIO()):
+            self.assertEqual(report.main([]), 0)
         mw._cache_put("q", "q", {})
         other = self.tmp / "mine.json"
         other.write_text("{}")
         return self.tmp / "report.html", next(self.tmp.glob("q_*.json")), other
 
-    def test_reset_asks_and_keeps_the_cache(self):
+    def test_reset_asks_once_and_deletes_only_our_files(self):
         page, cached, other = self.fill()
-        self.assertEqual(self.run_report("--reset"), 1)
-        self.assertTrue(self.log.exists() and page.exists())
-        self.assertEqual(self.run_report("--reset", answer="y"), 0)
-        self.assertFalse(self.log.exists() or page.exists())
-        self.assertTrue(cached.exists() and other.exists())
-
-    def test_reset_cache_deletes_only_our_files(self):
-        page, cached, other = self.fill()
-        self.assertEqual(self.run_report("--reset", "--cache", "--yes"), 0)
-        self.assertFalse(cached.exists())
+        self.assertEqual(self.run_reset(), 1)
+        self.assertTrue(self.log.exists() and page.exists() and cached.exists())
+        self.assertEqual(self.run_reset(answer="y"), 0)
+        self.assertFalse(self.log.exists() or page.exists() or cached.exists())
         self.assertTrue(other.exists())
+
+    def test_reset_yes_does_not_ask(self):
+        page, cached, _ = self.fill()
+        with mock.patch("builtins.input", side_effect=AssertionError), \
+             redirect_stdout(StringIO()):
+            self.assertEqual(reset.main(["--yes"]), 0)
+        self.assertFalse(self.log.exists() or page.exists() or cached.exists())
 
     def test_reset_leaves_foreign_files_and_devnull(self):
         notes = self.tmp / "notes.txt"
         notes.write_text("my notes")
         for target in (str(notes), os.devnull):
             os.environ["THRIFTY_SEARCH_LOG"] = target
-            self.assertEqual(self.run_report("--reset", "--yes"), 0)
+            self.assertEqual(self.run_reset("--yes"), 0)
         self.assertEqual(notes.read_text(), "my notes")
         self.assertTrue(os.path.exists(os.devnull))
 

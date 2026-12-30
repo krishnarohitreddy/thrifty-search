@@ -69,3 +69,21 @@ The HTTP transport has no authentication. Do not expose it to a network.
 
 Standard proxy variables (`http_proxy`, `https_proxy`, `no_proxy`) are honoured
 by the HTTP client.
+
+## Setup
+
+`./setup.sh` installs or updates the package with uv or pipx, registers the
+server with Claude Code for your user, adds `WebSearch` to `permissions.deny` in
+`~/.claude/settings.json` and a short note to `~/.claude/CLAUDE.md`. WebFetch
+stays on. Edited files are backed up, `CLAUDE_CONFIG_DIR` is respected, and
+running it again is safe. `thrifty-search uninstall` removes only what setup
+added; a package that was installed before setup is left in place.
+
+| Option | Effect |
+|---|---|
+| `--yes` | Do not ask |
+| `--with-key` | Store `SERPER_API_KEY` in Claude's config, **in plain text** |
+| `--dry-run` | Only show what would change |
+
+Without `--with-key` the key is read from the environment your MCP client runs
+in. A key stored earlier is kept when you run setup again.

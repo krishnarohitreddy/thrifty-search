@@ -1,6 +1,6 @@
 """Daily view of the request log as one self-contained, offline HTML file.
 
-Run `python -m thrifty_search.report --open`. The page holds your queries, so
+Run `thrifty-search report`. The page holds your queries, so
 it is written owner-only and never inside a git work tree on request. It has
 no scripts or external assets, and its Content-Security-Policy blocks both.
 """
@@ -248,29 +248,16 @@ def write_private(path: Path, text: str) -> None:
 
 def main(argv: Sequence[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
-        prog="thrifty-search-report",
-        description="Write a local HTML page of searches and estimated "
+        prog="thrifty-search report",
+        description="Open a local HTML page of searches and estimated "
                     "tokens saved, by day.")
-    parser.add_argument("--log", action="append", type=Path, metavar="PATH",
-                        help="request log to read; repeat for several")
-    parser.add_argument("--out", type=Path, metavar="PATH",
-                        help="HTML file to write (default: report.html in "
-                             "the state directory)")
-    parser.add_argument("--open", action="store_true",
-                        help="open the report in your browser")
-    parser.add_argument("--reset", action="store_true",
-                        help="delete the request log and the report")
-    parser.add_argument("--cache", action="store_true",
-                        help="with --reset, delete cached responses too")
-    parser.add_argument("--yes", action="store_true",
-                        help="with --reset, do not ask")
+    # for scripts and debugging, so kept out of --help
+    parser.add_argument("--log", action="append", type=Path,
+                        help=argparse.SUPPRESS)
+    parser.add_argument("--out", type=Path, help=argparse.SUPPRESS)
+    parser.add_argument("--no-open", action="store_true",
+                        help=argparse.SUPPRESS)
     args = parser.parse_args(argv)
-    if args.reset:
-        if args.log or args.out or args.open:
-            parser.error("--reset takes only --cache and --yes")
-        return reset.run(args.cache, args.yes)
-    if args.cache or args.yes:
-        parser.error("--cache and --yes need --reset")
 
     default_log = request_log.log_path()
     logs = list({p.resolve(): p for p in args.log or [default_log]}.values())
@@ -298,7 +285,7 @@ def main(argv: Sequence[str] | None = None) -> int:
         print(f"error: {exc}", file=sys.stderr)
         return 1
     print(f"{len(calls)} queries, {skipped} lines skipped: {out.resolve()}")
-    if args.open:
+    if not args.no_open:
         webbrowser.open(out.resolve().as_uri())
     return 0
 
