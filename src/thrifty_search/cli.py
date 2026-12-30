@@ -16,8 +16,7 @@ Without a command, runs the MCP server over stdio (your MCP client does this).
 
 commands:
   report      open the usage report
-  reset       delete the request log, report and cache
-  uninstall   undo ./setup.sh
+  uninstall   undo ./setup.sh and delete the local search history
 """
 
 
@@ -25,7 +24,8 @@ def _uninstall(argv: list[str]) -> int:
     from . import installer
 
     parser = argparse.ArgumentParser(prog="thrifty-search uninstall",
-                                     description="Undo ./setup.sh.")
+                                     description="Undo ./setup.sh and delete the "
+                                     "local search history.")
     parser.add_argument("--yes", action="store_true", help="do not ask")
     parser.add_argument("--dry-run", action="store_true",
                         help="only show what would change")
@@ -42,9 +42,6 @@ def main(argv: Sequence[str] | None = None) -> int:
     if command == "report":
         from . import report
         return report.main(args[1:])
-    if command == "reset":
-        from . import reset
-        return reset.main(args[1:])
     if command == "uninstall":
         return _uninstall(args[1:])
     if command and not command.startswith("-"):

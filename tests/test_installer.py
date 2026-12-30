@@ -198,6 +198,74 @@ class SetupTest(unittest.TestCase):
         self.assertFalse(self.settings.exists() or self.memory.exists())
         self.assertFalse((self.home / "bin" / "thrifty-search").exists())
 
+    def history(self, state=None):
+        """Files as the server and report write them."""
+        state = state or self.home / ".cache" / "thrifty-search"
+        state.mkdir(parents=True, exist_ok=True)
+        ours = {
+            "requests.jsonl": '{"query": "q", "timestamp": "t"}\n',
+            "requests.jsonl.lock": "",
+            "requests.jsonl.ab12_cd3.tmp": "q",
+            "report.html": "<title>thrifty-search usage</title>",
+            f"q_{'a' * 24}.json": "{}",
+            f"vtlive_{'b' * 24}.json": "{}",
+        }
+        for name, text in ours.items():
+            (state / name).write_text(text)
+        return [state / name for name in ours]
+
+    def test_uninstall_deletes_history_after_saying_so(self):
+        self.ok("--yes")
+        files = self.history()
+        before = self.files()
+        done = self.command("uninstall", "--dry-run")
+        self.assertIn("PERMANENTLY DELETE", done.stdout)
+        self.assertEqual(self.command("uninstall").returncode, 1)  # declined
+        self.assertEqual(self.files(), before)
+        done = self.command("uninstall", "--yes")
+        self.assertEqual(done.returncode, 0, done.stdout + done.stderr)
+        self.assertNotIn("[y/N]", done.stdout)
+        self.assertFalse(any(p.exists() for p in files))
+        self.assertFalse((self.home / ".cache" / "thrifty-search").exists())
+
+    def test_setup_sh_fallback_deletes_history_too(self):
+        self.ok("--yes")
+        files = self.history()
+        out = self.ok("--uninstall", answers="y\n")
+        self.assertEqual(out.count("[y/N]"), 1)
+        self.assertFalse(any(p.exists() for p in files))
+
+    def test_shared_folders_and_links_are_left_alone(self):
+        shared = self.home / "shared"
+        shared.mkdir()
+        keep = [shared / name for name in (
+            "notes.json", f"photo_{'c' * 24}.json", "report.html",
+            "requests.jsonl", "other.tmp")]
+        for path in keep:
+            path.write_text("mine")
+        outside = self.home / "outside.json"
+        outside.write_text("{}")
+        link = shared / f"sq_{'d' * 24}.json"
+        link.symlink_to(outside)
+        ours = shared / f"pq_{'e' * 24}.json"
+        ours.write_text("{}")
+        # registered with the server only, not set in this shell
+        entry = {"command": str(self.home / "bin" / "thrifty-search"),
+                 "env": {"THRIFTY_SEARCH_HOME": str(shared)}}
+        self.seed(servers={"thrifty-search": entry})
+        done = self.command("uninstall", "--yes")
+        self.assertEqual(done.returncode, 0, done.stdout + done.stderr)
+        self.assertFalse(ours.exists())
+        self.assertTrue(all(p.exists() for p in keep))
+        self.assertTrue(link.is_symlink() and outside.exists())
+
+    def test_the_predecessors_cache_is_never_touched(self):
+        old = self.home / ".cache" / "llm-search-local"
+        files = self.history(old)
+        (self.home / ".cache" / "thrifty-search").symlink_to(old)
+        self.command("uninstall", "--yes")
+        self.assertTrue(all(p.exists() for p in files))
+
     def test_uninstall_keeps_a_package_setup_did_not_install(self):
         command = self.home / "bin" / "thrifty-search"
         command.parent.mkdir()
@@ -208,7 +276,7 @@ class SetupTest(unittest.TestCase):
 
     def test_help_lists_only_the_commands(self):
         out = self.command("--help").stdout
-        for word in ("report", "reset", "uninstall"):
+        for word in ("report", "uninstall"):
             self.assertIn(word, out)
         self.assertNotIn("--transport", out)
         self.assertEqual(self.command("nonsense").returncode, 2)

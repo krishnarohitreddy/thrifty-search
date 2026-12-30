@@ -10,15 +10,14 @@ from __future__ import annotations
 
 import logging
 import os
-import re
 import stat
 from pathlib import Path
 
 from . import config
+from .localdata import CACHE_NAME
 
 DIR_MODE = 0o700
 FILE_MODE = 0o600
-CACHE_NAME = re.compile(r"_[0-9a-f]{24}\.json$")
 
 logger = logging.getLogger(__name__)
 

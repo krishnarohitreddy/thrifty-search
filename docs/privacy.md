@@ -27,8 +27,8 @@ In `~/.cache/thrifty-search` (or `THRIFTY_SEARCH_HOME`):
 
 Cleanup is automatic: the request log keeps at most 30 days and 5 MB, and cache
 entries are deleted after 7 days or when the cache passes 100 MB (see the README
-for the settings). `thrifty-search reset` deletes the log, report and cache
-sooner.
+for the settings). A report older than the log's day limit is deleted too.
+`thrifty-search uninstall` deletes the log, report and cache.
 
 The log and report stay on your device. The server does not upload them, and
 the report is a plain file with no scripts or network access; no server or port

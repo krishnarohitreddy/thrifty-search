@@ -10,9 +10,9 @@ Nothing has been released yet.
 - `web_search`, `product_search` and `cache_stats` MCP tools.
 - Offline daily usage report (`thrifty-search report`); `product_search` calls
   are now logged, and stored files are readable by their owner only.
-- Automatic cleanup of the request log and cache, and `thrifty-search reset`.
+- Automatic cleanup of the request log, report and cache.
 - `./setup.sh`: one-command install and update for Claude Code, undone by
-  `thrifty-search uninstall`.
+  `thrifty-search uninstall`, which also deletes the local search history.
 - Free search over Bing and Wikipedia, with optional Serper, Brave, Tavily and
   Exa sources.
 - Dedicated routes for weather, news, time, currency, versions, packages,

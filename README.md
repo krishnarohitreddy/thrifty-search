@@ -75,9 +75,11 @@ git pull && ./setup.sh
 thrifty-search uninstall
 ```
 
-Two other commands: `thrifty-search report` opens your
-[usage report](#usage-report), and `thrifty-search reset` deletes the stored log,
-report and cache. If your shell cannot find `thrifty-search`, run
+It lists what it will remove, **including your local search history** (log,
+report and cache), and asks once.
+
+`thrifty-search report` opens your [usage report](#usage-report). If your shell
+cannot find `thrifty-search`, run
 `uv tool update-shell` or `pipx ensurepath` and open a new terminal.
 Setup options, including storing an API key, are in
 [Configuration](docs/configuration.md#setup).
@@ -107,7 +109,7 @@ query.
 
 **Cleanup is automatic.** The server tidies up on a background thread at startup
 and then hourly, and the log is also trimmed as it is written. No command or
-cron job is needed.
+cron job is needed. A report page older than the log's day limit is deleted too.
 
 | Limit | Default | Override |
 |---|---|---|
@@ -121,8 +123,6 @@ cron job is needed.
 The oldest entries go first. Trimmed log entries are gone, including from the
 daily and overall totals.
 
-To clear everything sooner, run `thrifty-search reset`. It asks first.
-
 ## Connect a client
 
 `./setup.sh` already does this for Claude Code. For another client, install the
@@ -134,7 +134,8 @@ uv tool install .      # or: pipx install .
 
 To update, `git pull` and run `uv tool install --reinstall .` (or
 `pipx install --force .`). To remove it, run `uv tool uninstall thrifty-search`
-(or `pipx uninstall thrifty-search`). The server speaks MCP over stdio, so your
+(or `pipx uninstall thrifty-search`); this keeps the files in
+`~/.cache/thrifty-search`. The server speaks MCP over stdio, so your
 client starts it for you.
 
 Desktop apps may not see your shell's `PATH`, so in their config files replace

@@ -76,12 +76,16 @@ by the HTTP client.
 server with Claude Code for your user, adds `WebSearch` to `permissions.deny` in
 `~/.claude/settings.json` and a short note to `~/.claude/CLAUDE.md`. WebFetch
 stays on. Edited files are backed up, `CLAUDE_CONFIG_DIR` is respected, and
-running it again is safe. `thrifty-search uninstall` removes only what setup
-added; a package that was installed before setup is left in place.
+running it again is safe.
+
+`thrifty-search uninstall` removes what setup added (a package that was installed
+before setup is left in place) and deletes the request log, report and cache
+files. In a folder shared with other files only its own are deleted, and
+symlinks are left alone. Settings and `CLAUDE.md` backups are kept.
 
 | Option | Effect |
 |---|---|
-| `--yes` | Do not ask |
+| `--yes` | Do not ask (also for uninstall) |
 | `--with-key` | Store `SERPER_API_KEY` in Claude's config, **in plain text** |
 | `--dry-run` | Only show what would change |
 

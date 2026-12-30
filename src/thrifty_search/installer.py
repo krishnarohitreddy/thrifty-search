@@ -3,7 +3,7 @@
 Standard library only, and it must run on an older system Python, because it
 runs before anything is installed. Everything it changes is listed first and
 recorded in a state file, so `thrifty-search uninstall` removes only what it
-added.
+added. Uninstall also deletes the local search history.
 """
 
 from __future__ import annotations
@@ -18,6 +18,8 @@ import sys
 import tempfile
 import time
 from pathlib import Path
+
+from . import localdata
 
 NAME = "thrifty-search"
 KEY = "SERPER_API_KEY"
@@ -365,6 +367,15 @@ def uninstall(args: argparse.Namespace) -> int:
         why = (f"{tool} was not found" if tool else
                "it was installed before setup")
         print(f"Note: the {NAME} package stays installed because {why}.")
+    # settings the server was registered with say where its data is
+    env = (entry.get("env") or {}) if is_ours(entry) else {}
+    history, links = localdata.find({**env, **os.environ})
+    if history:
+        folders = ", ".join(sorted({str(p.parent) for p in history}))
+        steps.append("PERMANENTLY DELETE your local search history (log, "
+                     f"report, cache): {len(history)} file(s) in {folders}")
+    for link in links:
+        print(f"Note: {link} is a link; it and its target are left alone.")
     if not state and DENY in deny:
         print(f"Note: no record that setup added \"{DENY}\" to the deny list, "
               "so it is left there.")
@@ -372,8 +383,6 @@ def uninstall(args: argparse.Namespace) -> int:
         print("Nothing to undo.")
         return 0
     print("Uninstall will:\n  - " + "\n  - ".join(steps))
-    print("Your search log and cache are kept (to delete them, run "
-          f"`{NAME} reset` first).")
     if args.dry_run:
         print("Dry run: nothing was changed.")
         return 0
@@ -403,6 +412,7 @@ def uninstall(args: argparse.Namespace) -> int:
             register({**entry, "command": previous})
         else:
             run("claude", "mcp", "remove", "--scope", "user", NAME)
+    localdata.delete(history)
     # last: this may be removing the very program that is running
     if remove_tool and is_installed(tool):
         run(*((tool, "tool", "uninstall", NAME) if tool == "uv"

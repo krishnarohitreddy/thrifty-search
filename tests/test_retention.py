@@ -1,17 +1,15 @@
-"""Automatic cleanup, request log limits, reset and the report row cap."""
+"""Automatic cleanup, request log limits and the report row cap."""
 import json
 import os
 import stat
 import time
 import unittest
-from contextlib import redirect_stdout
 from datetime import datetime, timedelta, timezone
-from io import StringIO
 from unittest import mock
 
 from offline_support import OfflineTest
 
-from thrifty_search import housekeeping, log_retention, report, reset
+from thrifty_search import housekeeping, localdata, log_retention, report, server
 from thrifty_search import middleware as mw
 from thrifty_search import request_log as RL
 
@@ -119,44 +117,38 @@ class CacheCleanupTest(Base):
         self.assertIn("cleanup failed", "\\n".join(lines))
 
 
-class ResetTest(Base):
-    def run_reset(self, *args, answer="n"):
-        with redirect_stdout(StringIO()), \
-             mock.patch("builtins.input", return_value=answer):
-            return reset.main(list(args))
+class ReportExpiryTest(Base):
+    def report_aged(self, days, name="report.html", text=localdata.REPORT_MARK):
+        path = self.tmp / name
+        path.write_text(text)
+        then = time.time() - days * 86_400
+        os.utime(path, (then, then))
+        return path
 
-    def fill(self):
-        self.add("q")
-        with redirect_stdout(StringIO()):
-            self.assertEqual(report.main([]), 0)
-        mw._cache_put("q", "q", {})
-        other = self.tmp / "mine.json"
-        other.write_text("{}")
-        return self.tmp / "report.html", next(self.tmp.glob("q_*.json")), other
+    def test_a_report_older_than_the_log_limit_is_deleted(self):
+        page = self.report_aged(log_retention.max_days() - 1)
+        housekeeping.run_once(self.tmp)
+        self.assertTrue(page.exists())
+        page = self.report_aged(log_retention.max_days() + 1)
+        housekeeping.run_once(self.tmp)
+        self.assertFalse(page.exists())
 
-    def test_reset_asks_once_and_deletes_only_our_files(self):
-        page, cached, other = self.fill()
-        self.assertEqual(self.run_reset(), 1)
-        self.assertTrue(self.log.exists() and page.exists() and cached.exists())
-        self.assertEqual(self.run_reset(answer="y"), 0)
-        self.assertFalse(self.log.exists() or page.exists() or cached.exists())
-        self.assertTrue(other.exists())
+    def test_links_and_other_files_are_left_alone(self):
+        target = self.report_aged(99, "kept.html")
+        (self.tmp / "report.html").symlink_to(target)
+        housekeeping.run_once(self.tmp)
+        self.assertTrue((self.tmp / "report.html").is_symlink())
+        self.assertTrue(target.exists())
+        (self.tmp / "report.html").unlink()
+        mine = self.report_aged(99, text="my own page")
+        housekeeping.run_once(self.tmp)
+        self.assertTrue(mine.exists())
 
-    def test_reset_yes_does_not_ask(self):
-        page, cached, _ = self.fill()
-        with mock.patch("builtins.input", side_effect=AssertionError), \
-             redirect_stdout(StringIO()):
-            self.assertEqual(reset.main(["--yes"]), 0)
-        self.assertFalse(self.log.exists() or page.exists() or cached.exists())
 
-    def test_reset_leaves_foreign_files_and_devnull(self):
-        notes = self.tmp / "notes.txt"
-        notes.write_text("my notes")
-        for target in (str(notes), os.devnull):
-            os.environ["THRIFTY_SEARCH_LOG"] = target
-            self.assertEqual(self.run_reset("--yes"), 0)
-        self.assertEqual(notes.read_text(), "my notes")
-        self.assertTrue(os.path.exists(os.devnull))
+class CacheKindsTest(unittest.TestCase):
+    def test_every_cached_kind_is_recognised_as_ours(self):
+        self.assertLessEqual(set(server.TTL_SECONDS),
+                             set(localdata.CACHE_KINDS))
 
 
 class RowCapTest(unittest.TestCase):

@@ -20,8 +20,8 @@ from html import escape
 from itertools import groupby
 from pathlib import Path
 
-from . import (log_retention, private_files, report_answers, request_log,
-               reset)
+from . import (localdata, log_retention, private_files, report_answers,
+               request_log)
 
 CSP = ("default-src 'none'; style-src 'unsafe-inline'; "
        "base-uri 'none'; form-action 'none'")
@@ -202,7 +202,7 @@ def render_html(calls: Sequence[Call], skipped: int = 0) -> str:
         f'<meta http-equiv="Content-Security-Policy" content="{CSP}">'
         '<meta name="viewport" content="width=device-width,initial-scale=1">'
         '<meta name="referrer" content="no-referrer">'
-        f"{reset.REPORT_MARK}<style>{_STYLE}</style></head>"
+        f"{localdata.REPORT_MARK}<style>{_STYLE}</style></head>"
         "<body><h1>thrifty-search: tokens saved by day</h1><dl>"
         + "".join(f"<div><dt>{label}</dt><dd>{value:,}</dd></div>"
                   for label, value in totals)

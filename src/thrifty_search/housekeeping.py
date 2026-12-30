@@ -11,7 +11,7 @@ import threading
 import time
 from pathlib import Path
 
-from . import config, log_retention, private_files, request_log
+from . import config, localdata, log_retention, private_files, request_log
 
 INTERVAL_S = 3600
 # expired entries are still used when a live search fails, so keep them a while
@@ -58,6 +58,18 @@ def clean_cache(cache_dir: Path, longest_ttl_s: float = 0) -> None:
         total -= size
 
 
+def expire_report(report: Path) -> None:
+    """Delete an old report: it still shows queries the log has dropped."""
+    cutoff = time.time() - log_retention.max_days() * 86_400
+    try:
+        if (not report.is_symlink() and report.is_file()
+                and report.stat().st_mtime < cutoff
+                and localdata.is_report(report)):
+            report.unlink()
+    except FileNotFoundError:
+        pass  # another server got there first
+
+
 def run_once(cache_dir: Path, longest_ttl_s: float = 0) -> None:
     """One cleanup pass. Never raises."""
     try:
@@ -68,6 +80,7 @@ def run_once(cache_dir: Path, longest_ttl_s: float = 0) -> None:
         private_files.tighten_file(log)
         private_files.tighten_file(report)
         log_retention.trim(log)
+        expire_report(report)
         clean_cache(cache_dir, longest_ttl_s)
     except Exception:  # a background thread has no caller to raise to
         logger.warning("cleanup failed", exc_info=True)
