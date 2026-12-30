@@ -1,0 +1,60 @@
+"""
+The one place that decides who answers a web_search question.
+
+Routes are tried in order; each returns None for questions that are not
+its own (or when its source fails), and web search takes whatever is left.
+Routing is rule-based, so it costs no LLM call.
+"""
+
+from __future__ import annotations
+
+import logging
+from collections.abc import Callable
+from typing import Any
+
+from . import config
+from . import instant
+from . import intents
+from . import live
+from . import middleware as mw
+from . import news
+from . import verticals
+from . import weather
+from . import yearly_limits
+
+logger = logging.getLogger(__name__)
+
+Route = Callable[[str], "dict[str, Any] | None"]
+
+# looked up at call time so that each path can be patched in tests
+ROUTES: tuple[Route, ...] = (
+    # exact matches only, so it may go first
+    lambda q: yearly_limits.lookup(q),
+    lambda q: weather.lookup(q) if config.route_enabled("weather") else None,
+    lambda q: news.lookup(q) if config.route_enabled("news") else None,
+    lambda q: instant.lookup(q),
+    lambda q: verticals.lookup(q),
+)
+
+
+def is_volatile(question: str) -> bool:
+    """True when a day-old cached page would likely be wrong."""
+    return (weather.is_time_sensitive(question)
+            or live.is_time_sensitive(question)
+            or intents.kind(question) in ("quote", "sports", "crypto",
+                                          "jobs", "local"))
+
+
+def answer(question: str) -> dict[str, Any]:
+    """Answer from the first live route that claims the question, else
+    from web search."""
+    for route in ROUTES:
+        try:
+            found = route(question)
+        except Exception as e:  # a broken route must not fail the call
+            logger.warning("live route failed: %s: %s", type(e).__name__, e)
+            continue
+        if found is not None:
+            return found
+    # a day-old cached page is wrong for "weather today"
+    return mw.run(question, use_cache=not is_volatile(question))

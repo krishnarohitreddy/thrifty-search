@@ -1,0 +1,538 @@
+[
+ {
+  "id": 32,
+  "category": "history_dates",
+  "question": "In what year did World War II end?",
+  "expect_all": [],
+  "expect_any": [
+   "1945"
+  ]
+ },
+ {
+  "id": 56,
+  "category": "comparisons",
+  "question": "Which has more sides, a hexagon or a pentagon?",
+  "expect_all": [],
+  "expect_any": [
+   "hexagon"
+  ]
+ },
+ {
+  "id": 72,
+  "category": "definitions",
+  "question": "What is a volcano?",
+  "expect_all": [],
+  "expect_any": [
+   "lava",
+   "magma",
+   "erupt"
+  ]
+ },
+ {
+  "id": 77,
+  "category": "definitions",
+  "question": "What is a magnet?",
+  "expect_all": [],
+  "expect_any": [
+   "attract",
+   "magnetic",
+   "iron"
+  ]
+ },
+ {
+  "id": 78,
+  "category": "definitions",
+  "question": "What is a vaccine?",
+  "expect_all": [],
+  "expect_any": [
+   "immune",
+   "immunity",
+   "protect"
+  ]
+ },
+ {
+  "id": 92,
+  "category": "sports_facts",
+  "question": "On what surface is Wimbledon tennis played?",
+  "expect_all": [],
+  "expect_any": [
+   "grass"
+  ]
+ },
+ {
+  "id": 125,
+  "category": "lead_word_traps",
+  "question": "Java is an island in which country?",
+  "expect_all": [],
+  "expect_any": [
+   "Indonesia"
+  ]
+ },
+ {
+  "category": "multi_part",
+  "expect_all": [
+   "Madrid"
+  ],
+  "expect_any": [
+   "euro",
+   "Euro"
+  ],
+  "id": 183,
+  "question": "What is the capital of Spain and what is its currency?"
+ },
+ {
+  "category": "multi_part",
+  "expect_all": [
+   "Michelangelo"
+  ],
+  "expect_any": [
+   "16th",
+   "1508",
+   "1512",
+   "sixteenth"
+  ],
+  "id": 185,
+  "question": "Who painted the ceiling of the Sistine Chapel and in what century was it painted?"
+ },
+ {
+  "category": "how_why",
+  "expect_all": [],
+  "expect_any": [
+   "hemoglobin",
+   "haemoglobin"
+  ],
+  "id": 192,
+  "question": "Why is human blood red?"
+ },
+ {
+  "category": "science_facts",
+  "expect_all": [],
+  "expect_any": [
+   "ohm",
+   "Ohm"
+  ],
+  "id": 195,
+  "question": "What is the standard unit of electrical resistance?"
+ },
+ {
+  "category": "multi_part",
+  "expect_all": [
+   "Vivaldi"
+  ],
+  "expect_any": [
+   "Italian",
+   "Italy"
+  ],
+  "id": 232,
+  "question": "Who composed The Four Seasons and what was his nationality?"
+ },
+ {
+  "category": "how_why",
+  "expect_all": [],
+  "expect_any": [
+   "melanin"
+  ],
+  "id": 291,
+  "question": "Why does hair turn grey as people age?"
+ },
+ {
+  "category": "sports_facts",
+  "expect_all": [],
+  "expect_any": [
+   "5",
+   "five"
+  ],
+  "id": 357,
+  "question": "How many points is a try worth in rugby union?"
+ },
+ {
+  "category": "lead_word_traps",
+  "expect_all": [],
+  "expect_any": [
+   "annoyed",
+   "angry",
+   "frustrated",
+   "upset"
+  ],
+  "id": 368,
+  "question": "Being patient means being able to wait calmly without becoming what?"
+ },
+ {
+  "id": 379,
+  "category": "multi_part",
+  "question": "Which planet is known as the Morning Star and what is its position from the Sun?",
+  "expect_all": [
+   "Venus"
+  ],
+  "expect_any": [
+   "second"
+  ]
+ },
+ {
+  "id": 387,
+  "category": "multi_part",
+  "question": "How many legs does a butterfly have and how many wings does it have?",
+  "expect_all": [
+   "six"
+  ],
+  "expect_any": [
+   "four",
+   "two pairs"
+  ]
+ },
+ {
+  "id": 403,
+  "category": "science_facts",
+  "question": "What is the process called by which water evaporates from the leaves of plants?",
+  "expect_all": [],
+  "expect_any": [
+   "transpiration"
+  ]
+ },
+ {
+  "id": 433,
+  "category": "multi_part",
+  "question": "Who wrote A Brief History of Time and what was his nationality?",
+  "expect_all": [
+   "Hawking"
+  ],
+  "expect_any": [
+   "British",
+   "English"
+  ]
+ },
+ {
+  "id": 454,
+  "category": "science_facts",
+  "question": "What is the largest species of shark?",
+  "expect_all": [],
+  "expect_any": [
+   "whale shark"
+  ]
+ },
+ {
+  "id": 462,
+  "category": "sports_facts",
+  "question": "Lord's Cricket Ground is the home ground of which sport?",
+  "expect_all": [],
+  "expect_any": [
+   "cricket"
+  ]
+ },
+ {
+  "id": 473,
+  "category": "lead_word_traps",
+  "question": "A pupil is a student in which kind of institution?",
+  "expect_all": [],
+  "expect_any": [
+   "school"
+  ]
+ },
+ {
+  "id": 485,
+  "category": "how_why",
+  "question": "How do dolphins sleep without drowning?",
+  "expect_all": [],
+  "expect_any": [
+   "half",
+   "hemisphere",
+   "one side"
+  ]
+ },
+ {
+  "id": 504,
+  "category": "multi_part",
+  "question": "Who wrote the novel The Hobbit and in which country was he born?",
+  "expect_all": [
+   "Tolkien"
+  ],
+  "expect_any": [
+   "South Africa",
+   "Bloemfontein"
+  ]
+ },
+ {
+  "id": 534,
+  "category": "current_stable",
+  "question": "Who is the Director-General of the World Trade Organization?",
+  "expect_all": [],
+  "expect_any": [
+   "Okonjo-Iweala",
+   "Ngozi Okonjo-Iweala"
+  ]
+ },
+ {
+  "id": 537,
+  "category": "sports_facts",
+  "question": "How long is a cricket pitch, in yards?",
+  "expect_all": [],
+  "expect_any": [
+   "22 yards",
+   "22"
+  ]
+ },
+ {
+  "id": 552,
+  "category": "multi_part",
+  "question": "What is the capital of New Zealand and what is its currency?",
+  "expect_all": [
+   "Wellington"
+  ],
+  "expect_any": [
+   "dollar"
+  ]
+ },
+ {
+  "id": 569,
+  "category": "how_why",
+  "question": "How do spiders avoid sticking to their own webs?",
+  "expect_all": [],
+  "expect_any": [
+   "oily",
+   "oil",
+   "non-stick",
+   "droplets",
+   "claws",
+   "hairs",
+   "coating"
+  ]
+ },
+ {
+  "id": 579,
+  "category": "science_facts",
+  "question": "What is the largest land animal in the world?",
+  "expect_all": [],
+  "expect_any": [
+   "elephant",
+   "African elephant",
+   "African bush elephant"
+  ]
+ },
+ {
+  "id": 583,
+  "category": "current_stable",
+  "question": "Who is the Chief Justice of India?",
+  "expect_all": [],
+  "expect_any": [
+   "Surya Kant"
+  ]
+ },
+ {
+  "id": 588,
+  "category": "sports_facts",
+  "question": "How many FIFA World Cup titles has Brazil won?",
+  "expect_all": [],
+  "expect_any": [
+   "five"
+  ]
+ },
+ {
+  "id": 623,
+  "category": "how_why",
+  "question": "How does a yo-yo come back up to your hand after going down?",
+  "expect_all": [],
+  "expect_any": [
+   "friction",
+   "spin",
+   "string",
+   "angular momentum",
+   "sleep",
+   "gyroscopic"
+  ]
+ },
+ {
+  "id": 627,
+  "category": "science_facts",
+  "question": "Which is the densest planet in our solar system?",
+  "expect_all": [],
+  "expect_any": [
+   "Earth"
+  ]
+ },
+ {
+  "id": 652,
+  "category": "multi_part",
+  "question": "Who wrote the novel Little Women and in which country was she born?",
+  "expect_all": [
+   "Alcott"
+  ],
+  "expect_any": [
+   "United States",
+   "Germantown",
+   "Pennsylvania",
+   "America"
+  ]
+ },
+ {
+  "id": 657,
+  "category": "multi_part",
+  "question": "What is the capital of Estonia and what is its currency?",
+  "expect_all": [
+   "Tallinn"
+  ],
+  "expect_any": [
+   "euro"
+  ]
+ },
+ {
+  "id": 677,
+  "category": "science_facts",
+  "question": "What is the most common gas in the Sun?",
+  "expect_all": [],
+  "expect_any": [
+   "hydrogen"
+  ]
+ },
+ {
+  "id": 678,
+  "category": "science_facts",
+  "question": "How long does the Earth take to spin once fully on its axis?",
+  "expect_all": [],
+  "expect_any": [
+   "24 hours",
+   "one day",
+   "a day",
+   "23 hours"
+  ]
+ },
+ {
+  "id": 690,
+  "category": "sports_facts",
+  "question": "In snooker, how many points is the black ball worth?",
+  "expect_all": [],
+  "expect_any": [
+   "seven"
+  ]
+ },
+ {
+  "id": 691,
+  "category": "history_dates",
+  "question": "In what year were the first Nobel Prizes awarded?",
+  "expect_all": [],
+  "expect_any": [
+   "1901"
+  ]
+ },
+ {
+  "id": 692,
+  "category": "history_dates",
+  "question": "Who wrote the book On the Origin of Species?",
+  "expect_all": [],
+  "expect_any": [
+   "Darwin",
+   "Charles Darwin"
+  ]
+ },
+ {
+  "id": 697,
+  "category": "lead_word_traps",
+  "question": "What kind of animal is a firefly?",
+  "expect_all": [],
+  "expect_any": [
+   "beetle"
+  ]
+ },
+ {
+  "id": 727,
+  "category": "science_facts",
+  "question": "What is the main source of energy driving the water cycle?",
+  "expect_all": [],
+  "expect_any": [
+   "Sun",
+   "sun",
+   "solar"
+  ]
+ },
+ {
+  "id": 729,
+  "category": "science_facts",
+  "question": "What is the largest species of frog in the world?",
+  "expect_all": [],
+  "expect_any": [
+   "goliath",
+   "Goliath frog"
+  ]
+ },
+ {
+  "id": 810,
+  "category": "multi_part",
+  "question": "Who deciphered Egyptian hieroglyphs using the Rosetta Stone and what was his nationality?",
+  "expect_all": [
+   "Champollion"
+  ],
+  "expect_any": [
+   "French",
+   "France"
+  ]
+ },
+ {
+  "id": 819,
+  "category": "how_why",
+  "question": "Why do humans have different blood types?",
+  "expect_all": [],
+  "expect_any": [
+   "antigens",
+   "genetic",
+   "inherited",
+   "proteins",
+   "immune",
+   "red blood cells"
+  ]
+ },
+ {
+  "id": 820,
+  "category": "how_why",
+  "question": "How do birds build their nests?",
+  "expect_all": [],
+  "expect_any": [
+   "twigs",
+   "mud",
+   "grass",
+   "weaving",
+   "materials",
+   "beak",
+   "sticks"
+  ]
+ },
+ {
+  "id": 919,
+  "category": "how_why",
+  "question": "Why do humans have eyebrows?",
+  "expect_all": [],
+  "expect_any": [
+   "sweat",
+   "eyes",
+   "protect",
+   "moisture",
+   "expression"
+  ]
+ },
+ {
+  "id": 943,
+  "category": "history_dates",
+  "question": "In what year did the Soviet Union collapse?",
+  "expect_all": [],
+  "expect_any": [
+   "1991"
+  ]
+ },
+ {
+  "id": 978,
+  "category": "science_facts",
+  "question": "How many minutes are there in one full week?",
+  "expect_all": [],
+  "expect_any": [
+   "10,080",
+   "10080"
+  ]
+ },
+ {
+  "id": 992,
+  "category": "history_dates",
+  "question": "Who was the first Emperor of Rome?",
+  "expect_all": [],
+  "expect_any": [
+   "Augustus"
+  ]
+ }
+]

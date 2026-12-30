@@ -1,0 +1,216 @@
+[
+ {
+  "id": 301,
+  "category": "coding",
+  "question": "How do I undo git add before committing?",
+  "expect_all": [],
+  "expect_any": [
+   "git reset",
+   "restore --staged"
+  ]
+ },
+ {
+  "id": 302,
+  "category": "coding",
+  "question": "docker: permission denied while trying to connect to the Docker daemon socket",
+  "expect_all": [],
+  "expect_any": [
+   "usermod",
+   "docker group",
+   "sudo"
+  ]
+ },
+ {
+  "id": 303,
+  "category": "coding",
+  "question": "How to read a CSV file into a pandas DataFrame",
+  "expect_all": [],
+  "expect_any": [
+   "read_csv"
+  ]
+ },
+ {
+  "id": 304,
+  "category": "cli_library",
+  "question": "tar command to extract a .tar.gz file",
+  "expect_all": [],
+  "expect_any": [
+   "-xzf",
+   "-xvzf",
+   "xzf",
+   "xvf"
+  ]
+ },
+ {
+  "id": 305,
+  "category": "general_fact",
+  "question": "Which vitamin does human skin produce in sunlight?",
+  "expect_all": [],
+  "expect_any": [
+   "vitamin D"
+  ]
+ },
+ {
+  "id": 306,
+  "category": "how_why",
+  "question": "Why do your ears pop on a plane?",
+  "expect_all": [],
+  "expect_any": [
+   "Eustachian"
+  ]
+ },
+ {
+  "id": 307,
+  "category": "how_why",
+  "question": "How does HTTPS keep data secure?",
+  "expect_all": [],
+  "expect_any": [
+   "TLS",
+   "encrypt"
+  ]
+ },
+ {
+  "id": 308,
+  "category": "multi_part",
+  "question": "Who wrote the novel Dracula and where was he born?",
+  "expect_all": [
+   "Stoker"
+  ],
+  "expect_any": [
+   "Dublin",
+   "Clontarf",
+   "Ireland"
+  ]
+ },
+ {
+  "id": 309,
+  "category": "comparison",
+  "question": "Which is bigger by population, Tokyo or Delhi?",
+  "expect_all": [
+   "Tokyo",
+   "Delhi"
+  ],
+  "expect_any": [
+   "million"
+  ]
+ },
+ {
+  "id": 310,
+  "category": "comparison",
+  "question": "SQL vs NoSQL databases, when should I use each?",
+  "expect_all": [
+   "NoSQL"
+  ],
+  "expect_any": [
+   "schema",
+   "relational"
+  ]
+ },
+ {
+  "id": 311,
+  "category": "office_holder",
+  "question": "Who is the president of Bolivia?",
+  "expect_all": [],
+  "expect_any": [
+   "Rodrigo Paz",
+   "Paz Pereira"
+  ],
+  "time_varying": true
+ },
+ {
+  "id": 312,
+  "category": "office_holder",
+  "question": "Who runs Japan as prime minister these days?",
+  "expect_all": [],
+  "expect_any": [
+   "Takaichi"
+  ],
+  "time_varying": true
+ },
+ {
+  "id": 313,
+  "category": "news",
+  "question": "Catch me up on the latest tariff news",
+  "expect_all": [
+   "published",
+   "tariff"
+  ],
+  "expect_any": [],
+  "time_varying": true
+ },
+ {
+  "id": 314,
+  "category": "news",
+  "question": "Why are people talking about Iran today?",
+  "expect_all": [
+   "published",
+   "Iran"
+  ],
+  "expect_any": [],
+  "time_varying": true
+ },
+ {
+  "id": 315,
+  "category": "weather",
+  "question": "Do I need an umbrella in London today?",
+  "expect_all": [
+   "London"
+  ],
+  "expect_any": [
+   "°C",
+   "km/h"
+  ],
+  "time_varying": true
+ },
+ {
+  "id": 316,
+  "category": "time_fx",
+  "question": "convert 100 euros to British pounds",
+  "expect_all": [
+   "GBP"
+  ],
+  "expect_any": [
+   "100 EUR"
+  ],
+  "time_varying": true
+ },
+ {
+  "id": 317,
+  "category": "version",
+  "question": "which Go version is current",
+  "expect_all": [],
+  "expect_any": [
+   "1.27",
+   "1.26."
+  ],
+  "time_varying": true
+ },
+ {
+  "id": 318,
+  "category": "price",
+  "question": "How much is Amazon Prime per year in the US?",
+  "expect_all": [],
+  "expect_any": [
+   "$139"
+  ],
+  "time_varying": true
+ },
+ {
+  "id": 319,
+  "category": "niche_fact",
+  "question": "What is the collective noun for a group of flamingos?",
+  "expect_all": [],
+  "expect_any": [
+   "flamboyance"
+  ]
+ },
+ {
+  "id": 320,
+  "category": "niche_fact",
+  "question": "In which year was the first email sent by Ray Tomlinson?",
+  "expect_all": [
+   "1971"
+  ],
+  "expect_any": []
+ }
+]

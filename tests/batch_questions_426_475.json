@@ -1,0 +1,526 @@
+[
+ {
+  "id": 426,
+  "category": "multi_part",
+  "question": "Who wrote The Odyssey and in which language was it originally written?",
+  "expect_all": [
+   "Homer"
+  ],
+  "expect_any": [
+   "Greek",
+   "Ancient Greek"
+  ]
+ },
+ {
+  "id": 427,
+  "category": "multi_part",
+  "question": "What is the capital of Pakistan and what is its main port city?",
+  "expect_all": [
+   "Islamabad"
+  ],
+  "expect_any": [
+   "Karachi"
+  ]
+ },
+ {
+  "id": 428,
+  "category": "multi_part",
+  "question": "Who invented the radio and what was his nationality?",
+  "expect_all": [
+   "Marconi"
+  ],
+  "expect_any": [
+   "Italian"
+  ]
+ },
+ {
+  "id": 429,
+  "category": "multi_part",
+  "question": "What is the largest island in the world and which country is it part of?",
+  "expect_all": [
+   "Greenland"
+  ],
+  "expect_any": [
+   "Denmark",
+   "Danish"
+  ]
+ },
+ {
+  "id": 430,
+  "category": "multi_part",
+  "question": "Who composed the opera The Magic Flute and in what century did he live?",
+  "expect_all": [
+   "Mozart"
+  ],
+  "expect_any": [
+   "18th",
+   "1791",
+   "eighteenth"
+  ]
+ },
+ {
+  "id": 431,
+  "category": "multi_part",
+  "question": "Who discovered the tomb of Tutankhamun and in what year was it discovered?",
+  "expect_all": [
+   "Carter"
+  ],
+  "expect_any": [
+   "1922"
+  ]
+ },
+ {
+  "id": 432,
+  "category": "multi_part",
+  "question": "What is the capital of Lithuania and what is its currency?",
+  "expect_all": [
+   "Vilnius"
+  ],
+  "expect_any": [
+   "euro"
+  ]
+ },
+ {
+  "id": 433,
+  "category": "multi_part",
+  "question": "Who wrote A Brief History of Time and what was his nationality?",
+  "expect_all": [
+   "Hawking"
+  ],
+  "expect_any": [
+   "British",
+   "English"
+  ]
+ },
+ {
+  "id": 434,
+  "category": "multi_part",
+  "question": "The Andes mountains are on which continent and in which country is Machu Picchu located?",
+  "expect_all": [
+   "South America"
+  ],
+  "expect_any": [
+   "Peru"
+  ]
+ },
+ {
+  "id": 435,
+  "category": "multi_part",
+  "question": "Who painted Girl with a Pearl Earring and what was his nationality?",
+  "expect_all": [
+   "Vermeer"
+  ],
+  "expect_any": [
+   "Dutch"
+  ]
+ },
+ {
+  "id": 436,
+  "category": "multi_part",
+  "question": "What is the smallest planet in the solar system and what is its position from the Sun?",
+  "expect_all": [
+   "Mercury"
+  ],
+  "expect_any": [
+   "first",
+   "closest"
+  ]
+ },
+ {
+  "id": 437,
+  "category": "multi_part",
+  "question": "Who wrote the novel Moby-Dick and in what century was it published?",
+  "expect_all": [
+   "Melville"
+  ],
+  "expect_any": [
+   "19th",
+   "1851",
+   "nineteenth"
+  ]
+ },
+ {
+  "id": 438,
+  "category": "multi_part",
+  "question": "What is the main language of Brazil and what is its capital?",
+  "expect_all": [
+   "Portuguese"
+  ],
+  "expect_any": [
+   "Brasilia",
+   "Bras\u00edlia"
+  ]
+ },
+ {
+  "id": 439,
+  "category": "multi_part",
+  "question": "Which chemical element has the symbol Na and what is its atomic number?",
+  "expect_all": [
+   "sodium"
+  ],
+  "expect_any": [
+   "11"
+  ]
+ },
+ {
+  "id": 440,
+  "category": "how_why",
+  "question": "How do penguins stay warm in cold Antarctic conditions?",
+  "expect_all": [],
+  "expect_any": [
+   "blubber",
+   "huddle",
+   "fat",
+   "feathers"
+  ]
+ },
+ {
+  "id": 441,
+  "category": "how_why",
+  "question": "Why do we see the Sun rise in the east?",
+  "expect_all": [],
+  "expect_any": [
+   "rotation",
+   "rotates",
+   "spins"
+  ]
+ },
+ {
+  "id": 442,
+  "category": "how_why",
+  "question": "How do trees help to clean the air?",
+  "expect_all": [],
+  "expect_any": [
+   "carbon dioxide",
+   "photosynthesis",
+   "absorb",
+   "oxygen"
+  ]
+ },
+ {
+  "id": 443,
+  "category": "how_why",
+  "question": "Why do many birds fly in a V formation?",
+  "expect_all": [],
+  "expect_any": [
+   "energy",
+   "drag",
+   "aerodynamic"
+  ]
+ },
+ {
+  "id": 444,
+  "category": "how_why",
+  "question": "Why can you see your breath on a cold day?",
+  "expect_all": [],
+  "expect_any": [
+   "condensation",
+   "condenses",
+   "water vapour",
+   "water vapor"
+  ]
+ },
+ {
+  "id": 445,
+  "category": "how_why",
+  "question": "How does a caterpillar turn into a butterfly?",
+  "expect_all": [],
+  "expect_any": [
+   "metamorphosis",
+   "chrysalis",
+   "pupa",
+   "cocoon"
+  ]
+ },
+ {
+  "id": 446,
+  "category": "how_why",
+  "question": "Why is it colder at high altitudes than at sea level?",
+  "expect_all": [],
+  "expect_any": [
+   "pressure",
+   "thinner",
+   "expands",
+   "less dense"
+  ]
+ },
+ {
+  "id": 447,
+  "category": "how_why",
+  "question": "How do earthworms help the soil?",
+  "expect_all": [],
+  "expect_any": [
+   "aerate",
+   "nutrients",
+   "tunnels",
+   "fertilise",
+   "fertilize"
+  ]
+ },
+ {
+  "id": 448,
+  "category": "how_why",
+  "question": "How do our ears help us keep our balance?",
+  "expect_all": [],
+  "expect_any": [
+   "semicircular canals",
+   "inner ear",
+   "fluid"
+  ]
+ },
+ {
+  "id": 449,
+  "category": "how_why",
+  "question": "Why does a spinning top eventually fall over?",
+  "expect_all": [],
+  "expect_any": [
+   "friction",
+   "gravity"
+  ]
+ },
+ {
+  "id": 450,
+  "category": "science_facts",
+  "question": "How many legs does a spider have?",
+  "expect_all": [],
+  "expect_any": [
+   "eight",
+   "8 legs"
+  ]
+ },
+ {
+  "id": 451,
+  "category": "science_facts",
+  "question": "What is the scientific study of living things called?",
+  "expect_all": [],
+  "expect_any": [
+   "biology"
+  ]
+ },
+ {
+  "id": 452,
+  "category": "science_facts",
+  "question": "Which part of a cell contains its DNA?",
+  "expect_all": [],
+  "expect_any": [
+   "nucleus"
+  ]
+ },
+ {
+  "id": 453,
+  "category": "science_facts",
+  "question": "What is the approximate speed of sound in air in metres per second?",
+  "expect_all": [],
+  "expect_any": [
+   "343",
+   "340"
+  ]
+ },
+ {
+  "id": 454,
+  "category": "science_facts",
+  "question": "What is the largest species of shark?",
+  "expect_all": [],
+  "expect_any": [
+   "whale shark"
+  ]
+ },
+ {
+  "id": 455,
+  "category": "science_facts",
+  "question": "Which blood vessels carry blood away from the heart?",
+  "expect_all": [],
+  "expect_any": [
+   "arteries"
+  ]
+ },
+ {
+  "id": 456,
+  "category": "current_stable",
+  "question": "Who is the King of Malaysia?",
+  "expect_all": [],
+  "expect_any": [
+   "Ibrahim",
+   "Ibrahim Iskandar"
+  ]
+ },
+ {
+  "id": 457,
+  "category": "current_stable",
+  "question": "Who is the Emir of Qatar?",
+  "expect_all": [],
+  "expect_any": [
+   "Tamim"
+  ]
+ },
+ {
+  "id": 458,
+  "category": "current_stable",
+  "question": "Who is the Emir of Kuwait?",
+  "expect_all": [],
+  "expect_any": [
+   "Mishal"
+  ]
+ },
+ {
+  "id": 459,
+  "category": "current_stable",
+  "question": "Who is the King of Bahrain?",
+  "expect_all": [],
+  "expect_any": [
+   "Hamad"
+  ]
+ },
+ {
+  "id": 460,
+  "category": "current_stable",
+  "question": "Who is the Governor-General of Australia?",
+  "expect_all": [],
+  "expect_any": [
+   "Mostyn",
+   "Sam Mostyn"
+  ]
+ },
+ {
+  "id": 461,
+  "category": "sports_facts",
+  "question": "In tennis, what is a score of zero points called?",
+  "expect_all": [],
+  "expect_any": [
+   "love"
+  ]
+ },
+ {
+  "id": 462,
+  "category": "sports_facts",
+  "question": "Lord's Cricket Ground is the home ground of which sport?",
+  "expect_all": [],
+  "expect_any": [
+   "cricket"
+  ]
+ },
+ {
+  "id": 463,
+  "category": "sports_facts",
+  "question": "How long is an Olympic-size swimming pool in metres?",
+  "expect_all": [],
+  "expect_any": [
+   "50"
+  ]
+ },
+ {
+  "id": 464,
+  "category": "sports_facts",
+  "question": "In which sport do competitors fight in a ring wearing gloves?",
+  "expect_all": [],
+  "expect_any": [
+   "boxing"
+  ]
+ },
+ {
+  "id": 465,
+  "category": "sports_facts",
+  "question": "Which sport uses the terms strike and spare?",
+  "expect_all": [],
+  "expect_any": [
+   "bowling",
+   "ten-pin bowling",
+   "tenpin bowling"
+  ]
+ },
+ {
+  "id": 466,
+  "category": "history_dates",
+  "question": "In what year did the Great Depression begin?",
+  "expect_all": [],
+  "expect_any": [
+   "1929"
+  ]
+ },
+ {
+  "id": 467,
+  "category": "history_dates",
+  "question": "Who founded the Mongol Empire?",
+  "expect_all": [],
+  "expect_any": [
+   "Genghis Khan"
+  ]
+ },
+ {
+  "id": 468,
+  "category": "history_dates",
+  "question": "In what year did the Vietnam War end?",
+  "expect_all": [],
+  "expect_any": [
+   "1975"
+  ]
+ },
+ {
+  "id": 469,
+  "category": "history_dates",
+  "question": "Who was the British monarch during World War I?",
+  "expect_all": [],
+  "expect_any": [
+   "George V"
+  ]
+ },
+ {
+  "id": 470,
+  "category": "lead_word_traps",
+  "question": "In bowling, what is a turkey?",
+  "expect_all": [],
+  "expect_any": [
+   "three strikes",
+   "three consecutive strikes"
+  ]
+ },
+ {
+  "id": 471,
+  "category": "lead_word_traps",
+  "question": "In British English, what part of a car is the boot?",
+  "expect_all": [],
+  "expect_any": [
+   "trunk",
+   "luggage compartment",
+   "storage compartment"
+  ]
+ },
+ {
+  "id": 472,
+  "category": "lead_word_traps",
+  "question": "In British food terminology, what is a chip?",
+  "expect_all": [],
+  "expect_any": [
+   "french fries",
+   "fried potato",
+   "French fries"
+  ]
+ },
+ {
+  "id": 473,
+  "category": "lead_word_traps",
+  "question": "A pupil is a student in which kind of institution?",
+  "expect_all": [],
+  "expect_any": [
+   "school"
+  ]
+ },
+ {
+  "id": 474,
+  "category": "technology_facts",
+  "question": "In what year was the first email sent?",
+  "expect_all": [],
+  "expect_any": [
+   "1971"
+  ]
+ },
+ {
+  "id": 475,
+  "category": "capitals_geography",
+  "question": "What is the capital of Kazakhstan?",
+  "expect_all": [],
+  "expect_any": [
+   "Astana"
+  ]
+ }
+]

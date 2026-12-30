@@ -1,0 +1,47 @@
+# Web search
+
+## Routes
+
+| Question | Source | Without `SERPER_API_KEY` |
+|---|---|---|
+| Common US yearly tax limits | table shipped with the package, citing irs.gov | same |
+| Weather | Open-Meteo | same |
+| News | Google News through Serper, else RSS | RSS (BBC, NPR, Guardian) |
+| Time, exchange rate, software release | Open-Meteo, Frankfurter, endoflife.date | same |
+| Package version | PyPI, npm registry and their download statistics | same |
+| Research papers | arXiv | same |
+| Crypto price | CoinGecko | same |
+| Places, videos, job listings | Serper | web search |
+| Stock, ETF and index quotes | Yahoo Finance, then the Serper answer box | Yahoo Finance |
+| Scores and standings | ESPN, then the Serper answer box | ESPN |
+| Programming how-tos | web search plus Stack Exchange | same |
+| Everything else | Bing, Wikipedia and any keyed sources | Bing and Wikipedia |
+
+Routing is rule-based. Each route can be turned off under `[routes]`. A company
+name becomes a ticker only on a clear match.
+
+Some yearly figures (401k/403b, IRA, HSA, health FSA, standard deduction, gift
+exclusion) are answered from
+[`yearly_limits.json`](../src/thrifty_search/yearly_limits.json), which covers
+tax years 2025 and 2026, records its source and check date, and makes no
+request. A question with no year means the current year. A question the table
+does not cover goes to web search, where a figure is named only when sources tie
+it to the asked quantity, coverage and year; otherwise the reply says none is
+confirmed.
+
+The Yahoo Finance and ESPN endpoints are **unofficial** and may change, refuse
+requests or be restricted by those sites' terms. Turn them off with
+`[routes] yahoo = false` and `espn = false`.
+
+## When search fails
+
+If the normal search fails, runs out of time, finds nothing or finds only
+off-topic records, the server answers from an old cache entry (marked `STALE`,
+not for time-sensitive questions) or from backup sources, and says so in
+`notice`. With `[fallback] scrape = true` (default) it also reads up to four
+candidate pages and returns matching passages. That page reader sends its own
+user agent, obeys `robots.txt`, and skips pages that refuse it.
+
+Page fetching is limited to http and https on public addresses, checked after
+every redirect, and to 2 MB per page. Behind an HTTP proxy the proxy makes the
+connection, so only the name lookup is checked.

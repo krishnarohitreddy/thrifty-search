@@ -1,0 +1,232 @@
+[
+ {
+  "id": 501,
+  "category": "coding",
+  "question": "How to revert a commit that has already been pushed",
+  "expect_all": [],
+  "expect_any": [
+   "git revert"
+  ]
+ },
+ {
+  "id": 502,
+  "category": "coding",
+  "question": "IndentationError: unexpected indent - how to fix",
+  "expect_all": [],
+  "expect_any": [
+   "spaces",
+   "tabs"
+  ]
+ },
+ {
+  "id": 503,
+  "category": "coding",
+  "question": "SQL query to find duplicate rows in a table",
+  "expect_all": [],
+  "expect_any": [
+   "HAVING"
+  ]
+ },
+ {
+  "id": 504,
+  "category": "cli_library",
+  "question": "ripgrep how to search only python files",
+  "expect_all": [],
+  "expect_any": [
+   "-t py",
+   "--type py",
+   "-tpy",
+   "--glob",
+   "-g '*.py'"
+  ]
+ },
+ {
+  "id": 505,
+  "category": "general_fact",
+  "question": "What colour is a giraffe's tongue?",
+  "expect_all": [],
+  "expect_any": [
+   "purple",
+   "blue",
+   "black"
+  ]
+ },
+ {
+  "id": 506,
+  "category": "how_why",
+  "question": "Why does bread rise?",
+  "expect_all": [],
+  "expect_any": [
+   "carbon dioxide",
+   "yeast"
+  ]
+ },
+ {
+  "id": 507,
+  "category": "how_why",
+  "question": "How do airplanes generate lift?",
+  "expect_all": [],
+  "expect_any": [
+   "pressure",
+   "airfoil",
+   "wing"
+  ]
+ },
+ {
+  "id": 508,
+  "category": "multi_part",
+  "question": "Who discovered radium and what Nobel Prizes did she win?",
+  "expect_all": [
+   "Curie"
+  ],
+  "expect_any": [
+   "1903",
+   "1911"
+  ]
+ },
+ {
+  "id": 509,
+  "category": "comparison",
+  "question": "Which has more calories, an avocado or a banana?",
+  "expect_all": [
+   "avocado",
+   "banana"
+  ],
+  "expect_any": [
+   "160",
+   "89",
+   "105",
+   "234",
+   "240",
+   "322"
+  ]
+ },
+ {
+  "id": 510,
+  "category": "comparison",
+  "question": "REST versus GraphQL for APIs",
+  "expect_all": [
+   "GraphQL",
+   "REST"
+  ],
+  "expect_any": [
+   "endpoint",
+   "over-fetch",
+   "query"
+  ]
+ },
+ {
+  "id": 511,
+  "category": "office_holder",
+  "question": "Who is Ireland's head of state at the moment?",
+  "expect_all": [],
+  "expect_any": [
+   "Connolly"
+  ],
+  "time_varying": true
+ },
+ {
+  "id": 512,
+  "category": "office_holder",
+  "question": "Who leads NATO as secretary general?",
+  "expect_all": [],
+  "expect_any": [
+   "Rutte"
+  ],
+  "time_varying": true
+ },
+ {
+  "id": 513,
+  "category": "news",
+  "question": "news about artificial intelligence regulation",
+  "expect_all": [
+   "published"
+  ],
+  "expect_any": [
+   "AI",
+   "artificial intelligence"
+  ],
+  "time_varying": true
+ },
+ {
+  "id": 514,
+  "category": "news",
+  "question": "How is the US economy doing according to the latest news?",
+  "expect_all": [
+   "published"
+  ],
+  "expect_any": [
+   "econom",
+   "inflation",
+   "jobs"
+  ],
+  "time_varying": true
+ },
+ {
+  "id": 515,
+  "category": "weather",
+  "question": "weather forecast for Reykjavik this week",
+  "expect_all": [
+   "Reykjav"
+  ],
+  "expect_any": [
+   "°C"
+  ],
+  "time_varying": true
+ },
+ {
+  "id": 516,
+  "category": "time_fx",
+  "question": "USD to INR exchange rate today",
+  "expect_all": [
+   "INR"
+  ],
+  "expect_any": [
+   "1 USD"
+  ],
+  "time_varying": true
+ },
+ {
+  "id": 517,
+  "category": "version",
+  "question": "Kubernetes latest stable release",
+  "expect_all": [],
+  "expect_any": [
+   "1.35",
+   "1.36",
+   "1.37"
+  ],
+  "time_varying": true
+ },
+ {
+  "id": 518,
+  "category": "price",
+  "question": "How much is a Nintendo Switch 2?",
+  "expect_all": [],
+  "expect_any": [
+   "$449",
+   "$499",
+   "449.99",
+   "499.99"
+  ],
+  "time_varying": true
+ },
+ {
+  "id": 519,
+  "category": "niche_fact",
+  "question": "What is the chemical name of the compound that makes chili peppers hot?",
+  "expect_all": [],
+  "expect_any": [
+   "capsaicin"
+  ]
+ },
+ {
+  "id": 520,
+  "category": "niche_fact",
+  "question": "Which planet has a day longer than its year?",
+  "expect_all": [
+   "Venus"
+  ],
+  "expect_any": []
+ }
+]

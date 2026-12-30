@@ -1,0 +1,71 @@
+# Configuration
+
+## Config file
+
+Copy [`config.example.toml`](../config.example.toml), which lists every setting
+with its default. The first file found wins:
+
+1. `$THRIFTY_SEARCH_CONFIG`
+2. `./thrifty-search.toml` (the server's working directory, which your MCP client
+   chooses)
+3. `thrifty-search.toml` in the source tree (editable or source runs)
+4. `$XDG_CONFIG_HOME/thrifty-search/thrifty-search.toml`
+   (default `~/.config/thrifty-search/thrifty-search.toml`)
+5. `~/.thrifty-search.toml`
+
+Built-in defaults are overridden by the file, and the file by environment
+variables. A bad file or value logs a warning and falls back to the default.
+
+`[sources] rotation` has no effect in the running server, which keeps engine
+rotation off unless `THRIFTY_SEARCH_ROTATION=1`.
+
+## Environment variables
+
+### Keys
+
+| Variable | Used for |
+|---|---|
+| `SERPER_API_KEY` | Serper web search and shopping |
+| `BRAVE_API_KEY` | Brave web search |
+| `THRIFTY_SEARCH_BRAVE_API_KEY` | Same; takes precedence over `BRAVE_API_KEY` |
+| `TAVILY_API_KEY` | Tavily web search |
+| `EXA_API_KEY` | Exa web search |
+| `ANTHROPIC_API_KEY` | Pro tier |
+| `LLM_PLANNER_API_KEY`, `OPENAI_API_KEY` | LLM query planner (the first set wins) |
+
+### Behaviour
+
+| Variable | Default | Effect |
+|---|---|---|
+| `THRIFTY_SEARCH_TIER` | `core` | `pro` turns on the LLM assists |
+| `LLM_ASSIST` | unset | `on` or `off`; overrides the tier |
+| `LLM_ASSIST_LOG` | unset | JSONL file of assist token counts and estimated cost |
+| `LLM_PLANNER_MODE` | `auto` | `auto`, `rules`, `llm` or `file` |
+| `LLM_PLANNER_BASE_URL`, `OPENAI_BASE_URL` | `https://api.openai.com/v1` | OpenAI-compatible endpoint |
+| `LLM_PLANNER_MODEL` | `gpt-4o-mini` | Planner model |
+| `LLM_PLANNER_PLANS_FILE` | `tests/offline_plans.json` in the source tree | Plans for `file` mode |
+| `THRIFTY_SEARCH_DEADLINE_S` | `15` | Time budget for `web_search` |
+| `THRIFTY_SEARCH_PRODUCT_DETAIL` | unset | `1` returns every product field |
+| `THRIFTY_SEARCH_ROTATION` | off | `1` alternates the free engines |
+| `THRIFTY_SEARCH_BING_INTERVAL` | `0.5` | Minimum seconds between Bing calls (rotation) |
+| `THRIFTY_SEARCH_BRAVE_INTERVAL` | `0.5` | Same for Brave |
+
+### Paths and transport
+
+| Variable | Default | Effect |
+|---|---|---|
+| `THRIFTY_SEARCH_CONFIG` | unset | Config file |
+| `XDG_CONFIG_HOME` | `~/.config` | Base of the per-user config path |
+| `THRIFTY_SEARCH_HOME` | `~/.cache/thrifty-search` | State directory |
+| `THRIFTY_SEARCH_CACHE_DIR` | state directory | Cache directory |
+| `THRIFTY_SEARCH_LOG` | `requests.jsonl` in the state directory | Request log |
+| `THRIFTY_SEARCH_LOG_MAX_DAYS` | `30` | Days of history kept in the request log |
+| `THRIFTY_SEARCH_LOG_MAX_MB` | `5` | Size limit of the request log |
+| `THRIFTY_SEARCH_CACHE_MAX_DAYS` | `7` | Age at which cache entries are deleted |
+| `THRIFTY_SEARCH_CACHE_MAX_MB` | `100` | Size limit of the cache |
+| `THRIFTY_SEARCH_TRANSPORT` | `stdio` | `stdio` or `streamable-http` (also `--transport`) |
+
+The HTTP transport has no authentication. Do not expose it to a network.
+
+Standard proxy variables (`http_proxy`, `https_proxy`, `no_proxy`) are honoured
+by the HTTP client.

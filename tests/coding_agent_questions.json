@@ -1,0 +1,627 @@
+[
+    {
+        "category": "coding_agent",
+        "expect_all": [
+            "pip"
+        ],
+        "expect_any": [
+            "pip install requests",
+            "python -m pip install",
+            "pip install"
+        ],
+        "id": 2001,
+        "question": "ModuleNotFoundError: No module named 'requests' in Python — how to fix",
+        "subcategory": "errors"
+    },
+    {
+        "category": "coding_agent",
+        "expect_all": [
+            "ERESOLVE"
+        ],
+        "expect_any": [
+            "--legacy-peer-deps",
+            "legacy-peer-deps",
+            "--force"
+        ],
+        "id": 2002,
+        "question": "npm error code ERESOLVE unable to resolve dependency tree",
+        "subcategory": "errors"
+    },
+    {
+        "category": "coding_agent",
+        "expect_all": [
+            "TS2307"
+        ],
+        "expect_any": [
+            "@types",
+            "declare module",
+            "type declarations"
+        ],
+        "id": 2003,
+        "question": "TypeScript error TS2307 Cannot find module or its corresponding type declarations",
+        "subcategory": "errors"
+    },
+    {
+        "category": "coding_agent",
+        "expect_all": [],
+        "expect_any": [
+            "git init",
+            "initialize"
+        ],
+        "id": 2004,
+        "question": "fatal: not a git repository (or any of the parent directories): .git — what causes this and how to fix",
+        "subcategory": "errors"
+    },
+    {
+        "category": "coding_agent",
+        "expect_all": [
+            "KeyError"
+        ],
+        "expect_any": [
+            ".get(",
+            "does not exist",
+            "missing key",
+            "setdefault"
+        ],
+        "id": 2005,
+        "question": "Python KeyError when accessing a dictionary key that does not exist — how to avoid it",
+        "subcategory": "errors"
+    },
+    {
+        "category": "coding_agent",
+        "expect_all": [],
+        "expect_any": [
+            "optional chaining",
+            "?.",
+            "is undefined"
+        ],
+        "id": 2006,
+        "question": "JavaScript TypeError: Cannot read properties of undefined — what causes it and how to prevent it",
+        "subcategory": "errors"
+    },
+    {
+        "category": "coding_agent",
+        "expect_all": [
+            "port"
+        ],
+        "expect_any": [
+            "already allocated",
+            "already in use",
+            "another process"
+        ],
+        "id": 2007,
+        "question": "docker: Bind for 0.0.0.0:8080 failed: port is already allocated",
+        "subcategory": "errors"
+    },
+    {
+        "category": "coding_agent",
+        "expect_all": [],
+        "expect_any": [
+            "pg_hba.conf",
+            "password authentication",
+            "wrong password"
+        ],
+        "id": 2008,
+        "question": "psql FATAL: password authentication failed for user postgres — causes and fix",
+        "subcategory": "errors"
+    },
+    {
+        "category": "coding_agent",
+        "expect_all": [
+            "CrashLoopBackOff"
+        ],
+        "expect_any": [
+            "restarting",
+            "back-off",
+            "kubectl logs",
+            "crash"
+        ],
+        "id": 2009,
+        "question": "Kubernetes pod CrashLoopBackOff — what does it mean and how to debug it",
+        "subcategory": "errors"
+    },
+    {
+        "category": "coding_agent",
+        "expect_all": [],
+        "expect_any": [
+            "key prop",
+            "key attribute",
+            "unique \"key\""
+        ],
+        "id": 2010,
+        "question": "React Warning: Each child in a list should have a unique key — how to fix",
+        "subcategory": "errors"
+    },
+    {
+        "category": "coding_agent",
+        "expect_all": [
+            "pandas"
+        ],
+        "expect_any": [
+            "dropna"
+        ],
+        "id": 2011,
+        "question": "pandas DataFrame remove rows with missing NaN values — which method",
+        "subcategory": "api_facts"
+    },
+    {
+        "category": "coding_agent",
+        "expect_all": [
+            "reduce"
+        ],
+        "expect_any": [
+            "initialValue",
+            "initial value"
+        ],
+        "id": 2012,
+        "question": "JavaScript Array reduce method initial value parameter explained",
+        "subcategory": "api_facts"
+    },
+    {
+        "category": "coding_agent",
+        "expect_all": [
+            "useEffect"
+        ],
+        "expect_any": [
+            "cleanup",
+            "unmount"
+        ],
+        "id": 2013,
+        "question": "React useEffect cleanup function — when is it called",
+        "subcategory": "api_facts"
+    },
+    {
+        "category": "coding_agent",
+        "expect_all": [
+            "5432"
+        ],
+        "expect_any": [
+            "5432"
+        ],
+        "id": 2014,
+        "question": "What is the default port for PostgreSQL",
+        "subcategory": "api_facts"
+    },
+    {
+        "category": "coding_agent",
+        "expect_all": [
+            "6379"
+        ],
+        "expect_any": [
+            "6379"
+        ],
+        "id": 2015,
+        "question": "What is the default port for Redis",
+        "subcategory": "api_facts"
+    },
+    {
+        "category": "coding_agent",
+        "expect_all": [],
+        "expect_any": [
+            "Global Interpreter Lock"
+        ],
+        "id": 2016,
+        "question": "Python what does the GIL stand for",
+        "subcategory": "api_facts"
+    },
+    {
+        "category": "coding_agent",
+        "expect_all": [],
+        "expect_any": [
+            "process.env"
+        ],
+        "id": 2017,
+        "question": "Node.js read environment variables in code",
+        "subcategory": "api_facts"
+    },
+    {
+        "category": "coding_agent",
+        "expect_all": [],
+        "expect_any": [
+            "GRANT"
+        ],
+        "id": 2018,
+        "question": "SQL command used to give a user privileges on a table",
+        "subcategory": "api_facts"
+    },
+    {
+        "category": "coding_agent",
+        "expect_all": [
+            "FastAPI"
+        ],
+        "expect_any": [
+            "Depends",
+            "dependency injection"
+        ],
+        "id": 2019,
+        "question": "FastAPI dependency injection with Depends — how it works",
+        "subcategory": "api_facts"
+    },
+    {
+        "category": "coding_agent",
+        "expect_all": [],
+        "expect_any": [
+            "201 Created",
+            "201"
+        ],
+        "id": 2020,
+        "question": "Which HTTP status code means Created",
+        "subcategory": "api_facts"
+    },
+    {
+        "category": "coding_agent",
+        "expect_all": [],
+        "expect_any": [
+            "Python 3.8",
+            "3.8"
+        ],
+        "id": 2021,
+        "question": "Which Python version introduced the walrus operator :=",
+        "subcategory": "versions"
+    },
+    {
+        "category": "coding_agent",
+        "expect_all": [],
+        "expect_any": [
+            "Python 3.6",
+            "3.6"
+        ],
+        "id": 2022,
+        "question": "Which Python version introduced f-strings",
+        "subcategory": "versions"
+    },
+    {
+        "category": "coding_agent",
+        "expect_all": [
+            "Hooks"
+        ],
+        "expect_any": [
+            "16.8"
+        ],
+        "id": 2023,
+        "question": "React Hooks were introduced in which React version",
+        "subcategory": "versions"
+    },
+    {
+        "category": "coding_agent",
+        "expect_all": [],
+        "expect_any": [
+            "Python 3.10",
+            "3.10"
+        ],
+        "id": 2024,
+        "question": "Which Python version added the match statement",
+        "subcategory": "versions"
+    },
+    {
+        "category": "coding_agent",
+        "expect_all": [
+            "TypeScript"
+        ],
+        "expect_any": [
+            "2012"
+        ],
+        "id": 2025,
+        "question": "TypeScript programming language first released in which year",
+        "subcategory": "versions"
+    },
+    {
+        "category": "coding_agent",
+        "expect_all": [],
+        "expect_any": [
+            "Java 8",
+            "Java SE 8"
+        ],
+        "id": 2026,
+        "question": "Which Java version introduced lambda expressions",
+        "subcategory": "versions"
+    },
+    {
+        "category": "coding_agent",
+        "expect_all": [
+            "HTTP/2"
+        ],
+        "expect_any": [
+            "7540",
+            "RFC 7540"
+        ],
+        "id": 2027,
+        "question": "HTTP/2 was published as which RFC number",
+        "subcategory": "versions"
+    },
+    {
+        "category": "coding_agent",
+        "expect_all": [
+            "Docker"
+        ],
+        "expect_any": [
+            "2013"
+        ],
+        "id": 2028,
+        "question": "Docker container platform first released in which year",
+        "subcategory": "versions"
+    },
+    {
+        "category": "coding_agent",
+        "expect_all": [
+            "Git"
+        ],
+        "expect_any": [
+            "2005"
+        ],
+        "id": 2029,
+        "question": "Git version control system first released in which year",
+        "subcategory": "versions"
+    },
+    {
+        "category": "coding_agent",
+        "expect_all": [
+            "fetch"
+        ],
+        "expect_any": [
+            "Node 18",
+            "Node.js 18",
+            "Node 21",
+            "Node.js 21",
+            "v18"
+        ],
+        "id": 2030,
+        "question": "Which Node.js version first shipped the native fetch API enabled by default",
+        "subcategory": "versions"
+    },
+    {
+        "category": "coding_agent",
+        "expect_all": [
+            "git"
+        ],
+        "expect_any": [
+            "reset --soft",
+            "--soft HEAD",
+            "git reset"
+        ],
+        "id": 2031,
+        "question": "git undo last commit but keep the changes",
+        "subcategory": "cli_config"
+    },
+    {
+        "category": "coding_agent",
+        "expect_all": [
+            "kubectl"
+        ],
+        "expect_any": [
+            "rollout restart"
+        ],
+        "id": 2032,
+        "question": "kubectl restart a deployment to pick up new pods",
+        "subcategory": "cli_config"
+    },
+    {
+        "category": "coding_agent",
+        "expect_all": [
+            "docker"
+        ],
+        "expect_any": [
+            "container prune",
+            "docker prune",
+            "prune"
+        ],
+        "id": 2033,
+        "question": "docker remove all stopped containers command",
+        "subcategory": "cli_config"
+    },
+    {
+        "category": "coding_agent",
+        "expect_all": [
+            "npm"
+        ],
+        "expect_any": [
+            "save-exact",
+            "--save-exact"
+        ],
+        "id": 2034,
+        "question": "npm install save exact version without caret range in package.json",
+        "subcategory": "cli_config"
+    },
+    {
+        "category": "coding_agent",
+        "expect_all": [
+            "pip"
+        ],
+        "expect_any": [
+            "-r requirements.txt",
+            "pip install -r"
+        ],
+        "id": 2035,
+        "question": "pip install packages from a requirements.txt file",
+        "subcategory": "cli_config"
+    },
+    {
+        "category": "coding_agent",
+        "expect_all": [
+            "Dockerfile"
+        ],
+        "expect_any": [
+            "ENV"
+        ],
+        "id": 2036,
+        "question": "Dockerfile set an environment variable — which instruction",
+        "subcategory": "cli_config"
+    },
+    {
+        "category": "coding_agent",
+        "expect_all": [],
+        "expect_any": [
+            "git config user.name",
+            "git config --global user.name",
+            "user.email"
+        ],
+        "id": 2037,
+        "question": "git set user name and email config command",
+        "subcategory": "cli_config"
+    },
+    {
+        "category": "coding_agent",
+        "expect_all": [
+            "tar"
+        ],
+        "expect_any": [
+            "tar -x",
+            "-xzf",
+            "-xvzf",
+            "-xz"
+        ],
+        "id": 2038,
+        "question": "extract a tar.gz archive from the Linux command line",
+        "subcategory": "cli_config"
+    },
+    {
+        "category": "coding_agent",
+        "expect_all": [],
+        "expect_any": [
+            "\"type\": \"module\"",
+            "\"type\":\"module\"",
+            "type module"
+        ],
+        "id": 2039,
+        "question": "Node.js enable ES modules with package.json type module setting",
+        "subcategory": "cli_config"
+    },
+    {
+        "category": "coding_agent",
+        "expect_all": [],
+        "expect_any": [
+            "lsof -i",
+            "ss -tulpn",
+            "ss -tuln",
+            "netstat",
+            "fuser"
+        ],
+        "id": 2040,
+        "question": "find which process is listening on a port in Linux",
+        "subcategory": "cli_config"
+    },
+    {
+        "category": "coding_agent",
+        "expect_all": [
+            "Moment"
+        ],
+        "expect_any": [
+            "Luxon",
+            "Day.js",
+            "date-fns"
+        ],
+        "id": 2041,
+        "question": "moment.js is in maintenance mode — what libraries does the Moment project recommend instead",
+        "subcategory": "migrations"
+    },
+    {
+        "category": "coding_agent",
+        "expect_all": [
+            "Python 2"
+        ],
+        "expect_any": [
+            "2020",
+            "January 1, 2020"
+        ],
+        "id": 2042,
+        "question": "Python 2 end of life — in which year did support end",
+        "subcategory": "migrations"
+    },
+    {
+        "category": "coding_agent",
+        "expect_all": [],
+        "expect_any": [
+            "Dart Sass",
+            "dart-sass",
+            "sass"
+        ],
+        "id": 2043,
+        "question": "node-sass is deprecated — what replaced it",
+        "subcategory": "migrations"
+    },
+    {
+        "category": "coding_agent",
+        "expect_all": [],
+        "expect_any": [
+            "docker compose",
+            "Compose V2"
+        ],
+        "id": 2044,
+        "question": "Docker Compose V1 deprecated — what is the Compose V2 command",
+        "subcategory": "migrations"
+    },
+    {
+        "category": "coding_agent",
+        "expect_all": [],
+        "expect_any": [
+            "Vite",
+            "Next.js",
+            "Remix"
+        ],
+        "id": 2045,
+        "question": "Create React App is deprecated — what do the React docs recommend using instead",
+        "subcategory": "migrations"
+    },
+    {
+        "category": "coding_agent",
+        "expect_all": [
+            "AngularJS"
+        ],
+        "expect_any": [
+            "Angular 2",
+            "Angular"
+        ],
+        "id": 2046,
+        "question": "AngularJS was succeeded by which framework",
+        "subcategory": "migrations"
+    },
+    {
+        "category": "coding_agent",
+        "expect_all": [
+            "MD5"
+        ],
+        "expect_any": [
+            "SHA-256",
+            "SHA-2",
+            "bcrypt",
+            "SHA-512"
+        ],
+        "id": 2047,
+        "question": "MD5 hash is deprecated for security — what should be used instead",
+        "subcategory": "migrations"
+    },
+    {
+        "category": "coding_agent",
+        "expect_all": [],
+        "expect_any": [
+            "MyISAM"
+        ],
+        "id": 2048,
+        "question": "MySQL InnoDB became the default storage engine replacing which engine",
+        "subcategory": "migrations"
+    },
+    {
+        "category": "coding_agent",
+        "expect_all": [
+            "TLS"
+        ],
+        "expect_any": [
+            "TLS 1.2",
+            "TLS 1.3"
+        ],
+        "id": 2049,
+        "question": "TLS 1.0 and TLS 1.1 are deprecated — what is the minimum recommended TLS version",
+        "subcategory": "migrations"
+    },
+    {
+        "category": "coding_agent",
+        "expect_all": [],
+        "expect_any": [
+            "Microsoft Edge",
+            "Edge"
+        ],
+        "id": 2050,
+        "question": "Internet Explorer 11 was retired — which Microsoft browser replaced it",
+        "subcategory": "migrations"
+    }
+]

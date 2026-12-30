@@ -1,0 +1,2777 @@
+[
+ {
+  "id": 1,
+  "category": "capitals_geography",
+  "question": "What is the capital of Australia?",
+  "expect_all": [],
+  "expect_any": [
+   "Canberra"
+  ]
+ },
+ {
+  "id": 2,
+  "category": "capitals_geography",
+  "question": "What is the capital of Japan?",
+  "expect_all": [],
+  "expect_any": [
+   "Tokyo"
+  ]
+ },
+ {
+  "id": 3,
+  "category": "capitals_geography",
+  "question": "What is the capital of Canada?",
+  "expect_all": [],
+  "expect_any": [
+   "Ottawa"
+  ]
+ },
+ {
+  "id": 4,
+  "category": "capitals_geography",
+  "question": "What is the capital of Brazil?",
+  "expect_all": [],
+  "expect_any": [
+   "Brasilia",
+   "Bras\u00edlia"
+  ]
+ },
+ {
+  "id": 5,
+  "category": "capitals_geography",
+  "question": "What is the capital of Egypt?",
+  "expect_all": [],
+  "expect_any": [
+   "Cairo"
+  ]
+ },
+ {
+  "id": 6,
+  "category": "capitals_geography",
+  "question": "What is the capital of Norway?",
+  "expect_all": [],
+  "expect_any": [
+   "Oslo"
+  ]
+ },
+ {
+  "id": 7,
+  "category": "capitals_geography",
+  "question": "What is the capital of Poland?",
+  "expect_all": [],
+  "expect_any": [
+   "Warsaw"
+  ]
+ },
+ {
+  "id": 8,
+  "category": "capitals_geography",
+  "question": "What is the capital of Thailand?",
+  "expect_all": [],
+  "expect_any": [
+   "Bangkok"
+  ]
+ },
+ {
+  "id": 9,
+  "category": "capitals_geography",
+  "question": "What is the capital of Kenya?",
+  "expect_all": [],
+  "expect_any": [
+   "Nairobi"
+  ]
+ },
+ {
+  "id": 10,
+  "category": "capitals_geography",
+  "question": "What is the capital of Switzerland?",
+  "expect_all": [],
+  "expect_any": [
+   "Bern"
+  ]
+ },
+ {
+  "id": 11,
+  "category": "capitals_geography",
+  "question": "What is the largest ocean on Earth?",
+  "expect_all": [],
+  "expect_any": [
+   "Pacific"
+  ]
+ },
+ {
+  "id": 12,
+  "category": "capitals_geography",
+  "question": "Which river flows through Egypt?",
+  "expect_all": [],
+  "expect_any": [
+   "Nile"
+  ]
+ },
+ {
+  "id": 13,
+  "category": "capitals_geography",
+  "question": "What is the largest hot desert in the world?",
+  "expect_all": [],
+  "expect_any": [
+   "Sahara"
+  ]
+ },
+ {
+  "id": 14,
+  "category": "capitals_geography",
+  "question": "Mount Everest lies on the border of Nepal and which other country?",
+  "expect_all": [],
+  "expect_any": [
+   "China"
+  ]
+ },
+ {
+  "id": 15,
+  "category": "capitals_geography",
+  "question": "What is the capital of Iceland?",
+  "expect_all": [],
+  "expect_any": [
+   "Reykjavik",
+   "Reykjav\u00edk"
+  ]
+ },
+ {
+  "id": 16,
+  "category": "science_facts",
+  "question": "What is the boiling point of water at sea level in Celsius?",
+  "expect_all": [],
+  "expect_any": [
+   "100"
+  ]
+ },
+ {
+  "id": 17,
+  "category": "science_facts",
+  "question": "What is the chemical symbol for gold?",
+  "expect_all": [],
+  "expect_any": [
+   "Au"
+  ]
+ },
+ {
+  "id": 18,
+  "category": "science_facts",
+  "question": "What is the speed of light in a vacuum in kilometres per second?",
+  "expect_all": [],
+  "expect_any": [
+   "299792",
+   "299,792",
+   "299 792",
+   "300,000",
+   "300000"
+  ]
+ },
+ {
+  "id": 19,
+  "category": "science_facts",
+  "question": "What is the chemical formula for water?",
+  "expect_all": [],
+  "expect_any": [
+   "H2O",
+   "H\u2082O"
+  ]
+ },
+ {
+  "id": 20,
+  "category": "science_facts",
+  "question": "Which planet is closest to the Sun?",
+  "expect_all": [],
+  "expect_any": [
+   "Mercury"
+  ]
+ },
+ {
+  "id": 21,
+  "category": "science_facts",
+  "question": "What is the largest planet in our solar system?",
+  "expect_all": [],
+  "expect_any": [
+   "Jupiter"
+  ]
+ },
+ {
+  "id": 22,
+  "category": "science_facts",
+  "question": "Photosynthesis in plants produces which gas?",
+  "expect_all": [],
+  "expect_any": [
+   "oxygen",
+   "O2"
+  ]
+ },
+ {
+  "id": 23,
+  "category": "science_facts",
+  "question": "How many bones are in the adult human body?",
+  "expect_all": [],
+  "expect_any": [
+   "206"
+  ]
+ },
+ {
+  "id": 24,
+  "category": "science_facts",
+  "question": "What shape is a DNA molecule?",
+  "expect_all": [],
+  "expect_any": [
+   "double helix"
+  ]
+ },
+ {
+  "id": 25,
+  "category": "science_facts",
+  "question": "Which force keeps the planets in orbit around the Sun?",
+  "expect_all": [],
+  "expect_any": [
+   "gravity",
+   "gravitational"
+  ]
+ },
+ {
+  "id": 26,
+  "category": "science_facts",
+  "question": "What is the hardest naturally occurring mineral?",
+  "expect_all": [],
+  "expect_any": [
+   "diamond"
+  ]
+ },
+ {
+  "id": 27,
+  "category": "science_facts",
+  "question": "Which gas do plants absorb from the air for photosynthesis?",
+  "expect_all": [],
+  "expect_any": [
+   "carbon dioxide",
+   "CO2",
+   "CO\u2082"
+  ]
+ },
+ {
+  "id": 28,
+  "category": "science_facts",
+  "question": "What is the first element on the periodic table?",
+  "expect_all": [],
+  "expect_any": [
+   "hydrogen"
+  ]
+ },
+ {
+  "id": 29,
+  "category": "science_facts",
+  "question": "What does the Earth revolve around?",
+  "expect_all": [],
+  "expect_any": [
+   "Sun"
+  ]
+ },
+ {
+  "id": 30,
+  "category": "science_facts",
+  "question": "Which organ pumps blood around the human body?",
+  "expect_all": [],
+  "expect_any": [
+   "heart"
+  ]
+ },
+ {
+  "id": 31,
+  "category": "history_dates",
+  "question": "What year did Apollo 11 land on the Moon?",
+  "expect_all": [],
+  "expect_any": [
+   "1969"
+  ]
+ },
+ {
+  "id": 32,
+  "category": "history_dates",
+  "question": "In what year did World War II end?",
+  "expect_all": [],
+  "expect_any": [
+   "1945"
+  ]
+ },
+ {
+  "id": 33,
+  "category": "history_dates",
+  "question": "Who was the first President of the United States?",
+  "expect_all": [],
+  "expect_any": [
+   "George Washington"
+  ]
+ },
+ {
+  "id": 34,
+  "category": "history_dates",
+  "question": "In what year did the Berlin Wall fall?",
+  "expect_all": [],
+  "expect_any": [
+   "1989"
+  ]
+ },
+ {
+  "id": 35,
+  "category": "history_dates",
+  "question": "In what year did the Titanic sink?",
+  "expect_all": [],
+  "expect_any": [
+   "1912"
+  ]
+ },
+ {
+  "id": 36,
+  "category": "history_dates",
+  "question": "In what year was the United States Declaration of Independence adopted?",
+  "expect_all": [],
+  "expect_any": [
+   "1776"
+  ]
+ },
+ {
+  "id": 37,
+  "category": "history_dates",
+  "question": "What writing system did the ancient Egyptians use?",
+  "expect_all": [],
+  "expect_any": [
+   "hieroglyph"
+  ]
+ },
+ {
+  "id": 38,
+  "category": "history_dates",
+  "question": "Julius Caesar was a leader of which ancient state?",
+  "expect_all": [],
+  "expect_any": [
+   "Rome",
+   "Roman"
+  ]
+ },
+ {
+  "id": 39,
+  "category": "history_dates",
+  "question": "In what year did World War I begin?",
+  "expect_all": [],
+  "expect_any": [
+   "1914"
+  ]
+ },
+ {
+  "id": 40,
+  "category": "history_dates",
+  "question": "In what year did the Wright brothers make their first powered flight?",
+  "expect_all": [],
+  "expect_any": [
+   "1903"
+  ]
+ },
+ {
+  "id": 41,
+  "category": "history_dates",
+  "question": "In what year did India gain independence from Britain?",
+  "expect_all": [],
+  "expect_any": [
+   "1947"
+  ]
+ },
+ {
+  "id": 42,
+  "category": "history_dates",
+  "question": "In what year did the French Revolution begin?",
+  "expect_all": [],
+  "expect_any": [
+   "1789"
+  ]
+ },
+ {
+  "id": 43,
+  "category": "history_dates",
+  "question": "Who painted the Mona Lisa?",
+  "expect_all": [],
+  "expect_any": [
+   "Leonardo"
+  ]
+ },
+ {
+  "id": 44,
+  "category": "history_dates",
+  "question": "The Great Wall is located in which country?",
+  "expect_all": [],
+  "expect_any": [
+   "China"
+  ]
+ },
+ {
+  "id": 45,
+  "category": "history_dates",
+  "question": "In what year did the American Civil War end?",
+  "expect_all": [],
+  "expect_any": [
+   "1865"
+  ]
+ },
+ {
+  "id": 46,
+  "category": "comparisons",
+  "question": "Which is taller, the Burj Khalifa or the Shanghai Tower?",
+  "expect_all": [],
+  "expect_any": [
+   "Burj Khalifa"
+  ]
+ },
+ {
+  "id": 47,
+  "category": "comparisons",
+  "question": "Which planet is larger, Jupiter or Saturn?",
+  "expect_all": [],
+  "expect_any": [
+   "Jupiter"
+  ]
+ },
+ {
+  "id": 48,
+  "category": "comparisons",
+  "question": "Which ocean is larger, the Pacific or the Atlantic?",
+  "expect_all": [],
+  "expect_any": [
+   "Pacific"
+  ]
+ },
+ {
+  "id": 49,
+  "category": "comparisons",
+  "question": "Which travels faster, light or sound?",
+  "expect_all": [],
+  "expect_any": [
+   "light"
+  ]
+ },
+ {
+  "id": 50,
+  "category": "comparisons",
+  "question": "Which is heavier, a kilogram of steel or a kilogram of feathers?",
+  "expect_all": [],
+  "expect_any": [
+   "same",
+   "equal",
+   "neither"
+  ]
+ },
+ {
+  "id": 51,
+  "category": "comparisons",
+  "question": "Which planet is closer to the Sun, Mercury or Venus?",
+  "expect_all": [],
+  "expect_any": [
+   "Mercury"
+  ]
+ },
+ {
+  "id": 52,
+  "category": "comparisons",
+  "question": "Which country is bigger by land area, Russia or Canada?",
+  "expect_all": [],
+  "expect_any": [
+   "Russia"
+  ]
+ },
+ {
+  "id": 53,
+  "category": "comparisons",
+  "question": "Which is taller, the Eiffel Tower or the Statue of Liberty?",
+  "expect_all": [],
+  "expect_any": [
+   "Eiffel"
+  ]
+ },
+ {
+  "id": 54,
+  "category": "comparisons",
+  "question": "Which has more legs, a spider or an insect?",
+  "expect_all": [],
+  "expect_any": [
+   "spider"
+  ]
+ },
+ {
+  "id": 55,
+  "category": "comparisons",
+  "question": "Which animal is faster, a cheetah or a horse?",
+  "expect_all": [],
+  "expect_any": [
+   "cheetah"
+  ]
+ },
+ {
+  "id": 56,
+  "category": "comparisons",
+  "question": "Which has more sides, a hexagon or a pentagon?",
+  "expect_all": [],
+  "expect_any": [
+   "hexagon"
+  ]
+ },
+ {
+  "id": 57,
+  "category": "comparisons",
+  "question": "Which is hotter, the surface of the Sun or the surface of the Moon?",
+  "expect_all": [],
+  "expect_any": [
+   "Sun"
+  ]
+ },
+ {
+  "id": 58,
+  "category": "multi_part",
+  "question": "Who painted the Mona Lisa and in what century was it painted?",
+  "expect_all": [
+   "Leonardo"
+  ],
+  "expect_any": [
+   "16th",
+   "1503",
+   "1506",
+   "sixteenth"
+  ]
+ },
+ {
+  "id": 59,
+  "category": "multi_part",
+  "question": "Who was the first President of the United States and in which state was he born?",
+  "expect_all": [
+   "George Washington"
+  ],
+  "expect_any": [
+   "Virginia",
+   "Westmoreland"
+  ]
+ },
+ {
+  "id": 60,
+  "category": "multi_part",
+  "question": "What is the capital of France and what language is mainly spoken there?",
+  "expect_all": [
+   "Paris",
+   "French"
+  ],
+  "expect_any": []
+ },
+ {
+  "id": 61,
+  "category": "multi_part",
+  "question": "Who wrote Pride and Prejudice and what was her nationality?",
+  "expect_all": [
+   "Jane Austen"
+  ],
+  "expect_any": [
+   "English",
+   "British"
+  ]
+ },
+ {
+  "id": 62,
+  "category": "multi_part",
+  "question": "How high is Mount Everest and on which continent is it?",
+  "expect_all": [
+   "Asia"
+  ],
+  "expect_any": [
+   "8848",
+   "8849",
+   "8,848",
+   "8,849"
+  ]
+ },
+ {
+  "id": 63,
+  "category": "multi_part",
+  "question": "Who is credited with inventing the telephone and in which country was he born?",
+  "expect_all": [
+   "Bell"
+  ],
+  "expect_any": [
+   "Scotland",
+   "Scottish"
+  ]
+ },
+ {
+  "id": 64,
+  "category": "multi_part",
+  "question": "What is the currency of Japan and what is its capital?",
+  "expect_all": [
+   "yen",
+   "Tokyo"
+  ],
+  "expect_any": []
+ },
+ {
+  "id": 65,
+  "category": "multi_part",
+  "question": "What is the largest mammal in the world and what does it mainly eat?",
+  "expect_all": [
+   "blue whale",
+   "krill"
+  ],
+  "expect_any": []
+ },
+ {
+  "id": 66,
+  "category": "multi_part",
+  "question": "Who wrote Romeo and Juliet and in what century did he write it?",
+  "expect_all": [
+   "Shakespeare"
+  ],
+  "expect_any": [
+   "16th",
+   "1590",
+   "sixteenth"
+  ]
+ },
+ {
+  "id": 67,
+  "category": "multi_part",
+  "question": "In which direction does the Sun rise and in which direction does it set?",
+  "expect_all": [
+   "east",
+   "west"
+  ],
+  "expect_any": []
+ },
+ {
+  "id": 68,
+  "category": "multi_part",
+  "question": "What are the three primary colours of light?",
+  "expect_all": [
+   "red",
+   "green",
+   "blue"
+  ],
+  "expect_any": []
+ },
+ {
+  "id": 69,
+  "category": "multi_part",
+  "question": "What is the capital of Australia and what is its largest city?",
+  "expect_all": [
+   "Canberra",
+   "Sydney"
+  ],
+  "expect_any": []
+ },
+ {
+  "id": 70,
+  "category": "definitions",
+  "question": "What is photosynthesis?",
+  "expect_all": [],
+  "expect_any": [
+   "sunlight",
+   "glucose",
+   "oxygen"
+  ]
+ },
+ {
+  "id": 71,
+  "category": "definitions",
+  "question": "What is gravity?",
+  "expect_all": [],
+  "expect_any": [
+   "force",
+   "attract"
+  ]
+ },
+ {
+  "id": 72,
+  "category": "definitions",
+  "question": "What is a volcano?",
+  "expect_all": [],
+  "expect_any": [
+   "lava",
+   "magma",
+   "erupt"
+  ]
+ },
+ {
+  "id": 73,
+  "category": "definitions",
+  "question": "What is democracy?",
+  "expect_all": [],
+  "expect_any": [
+   "people",
+   "vote",
+   "citizen"
+  ]
+ },
+ {
+  "id": 74,
+  "category": "definitions",
+  "question": "What is an atom?",
+  "expect_all": [],
+  "expect_any": [
+   "smallest",
+   "unit",
+   "element"
+  ]
+ },
+ {
+  "id": 75,
+  "category": "definitions",
+  "question": "What is an ecosystem?",
+  "expect_all": [],
+  "expect_any": [
+   "organism",
+   "environment",
+   "community"
+  ]
+ },
+ {
+  "id": 76,
+  "category": "definitions",
+  "question": "What is a fossil?",
+  "expect_all": [],
+  "expect_any": [
+   "remains",
+   "preserved",
+   "prehistoric"
+  ]
+ },
+ {
+  "id": 77,
+  "category": "definitions",
+  "question": "What is a magnet?",
+  "expect_all": [],
+  "expect_any": [
+   "attract",
+   "magnetic",
+   "iron"
+  ]
+ },
+ {
+  "id": 78,
+  "category": "definitions",
+  "question": "What is a vaccine?",
+  "expect_all": [],
+  "expect_any": [
+   "immune",
+   "immunity",
+   "protect"
+  ]
+ },
+ {
+  "id": 79,
+  "category": "definitions",
+  "question": "What is the internet?",
+  "expect_all": [],
+  "expect_any": [
+   "network",
+   "computers"
+  ]
+ },
+ {
+  "id": 80,
+  "category": "how_why",
+  "question": "Why is the sky blue?",
+  "expect_all": [],
+  "expect_any": [
+   "scatter",
+   "Rayleigh"
+  ]
+ },
+ {
+  "id": 81,
+  "category": "how_why",
+  "question": "Why do we have seasons on Earth?",
+  "expect_all": [],
+  "expect_any": [
+   "tilt",
+   "axis"
+  ]
+ },
+ {
+  "id": 82,
+  "category": "how_why",
+  "question": "How do bees make honey?",
+  "expect_all": [],
+  "expect_any": [
+   "nectar"
+  ]
+ },
+ {
+  "id": 83,
+  "category": "how_why",
+  "question": "Why does the Moon shine at night?",
+  "expect_all": [],
+  "expect_any": [
+   "reflect",
+   "sunlight"
+  ]
+ },
+ {
+  "id": 84,
+  "category": "how_why",
+  "question": "How do plants make their own food?",
+  "expect_all": [],
+  "expect_any": [
+   "photosynthesis"
+  ]
+ },
+ {
+  "id": 85,
+  "category": "how_why",
+  "question": "Why does ice float on water?",
+  "expect_all": [],
+  "expect_any": [
+   "dense",
+   "density"
+  ]
+ },
+ {
+  "id": 86,
+  "category": "how_why",
+  "question": "How is a rainbow formed?",
+  "expect_all": [],
+  "expect_any": [
+   "refract",
+   "droplet",
+   "sunlight"
+  ]
+ },
+ {
+  "id": 87,
+  "category": "how_why",
+  "question": "Why are leaves green?",
+  "expect_all": [],
+  "expect_any": [
+   "chlorophyll"
+  ]
+ },
+ {
+  "id": 88,
+  "category": "how_why",
+  "question": "How does vaccination protect you from disease?",
+  "expect_all": [],
+  "expect_any": [
+   "immune"
+  ]
+ },
+ {
+  "id": 89,
+  "category": "how_why",
+  "question": "Why do we see lightning before we hear thunder?",
+  "expect_all": [],
+  "expect_any": [
+   "light travels faster",
+   "light is faster",
+   "faster than sound"
+  ]
+ },
+ {
+  "id": 90,
+  "category": "sports_facts",
+  "question": "Which country has won the most FIFA World Cup titles?",
+  "expect_all": [],
+  "expect_any": [
+   "Brazil"
+  ]
+ },
+ {
+  "id": 91,
+  "category": "sports_facts",
+  "question": "How often are the Olympic Games held?",
+  "expect_all": [],
+  "expect_any": [
+   "four years",
+   "4 years",
+   "every four"
+  ]
+ },
+ {
+  "id": 92,
+  "category": "sports_facts",
+  "question": "On what surface is Wimbledon tennis played?",
+  "expect_all": [],
+  "expect_any": [
+   "grass"
+  ]
+ },
+ {
+  "id": 93,
+  "category": "sports_facts",
+  "question": "Who invented basketball?",
+  "expect_all": [],
+  "expect_any": [
+   "Naismith"
+  ]
+ },
+ {
+  "id": 94,
+  "category": "sports_facts",
+  "question": "How long is a marathon in kilometres?",
+  "expect_all": [],
+  "expect_any": [
+   "42"
+  ]
+ },
+ {
+  "id": 95,
+  "category": "sports_facts",
+  "question": "How many players does a football (soccer) team have on the field at once?",
+  "expect_all": [],
+  "expect_any": [
+   "11",
+   "eleven"
+  ]
+ },
+ {
+  "id": 96,
+  "category": "sports_facts",
+  "question": "In what year were the first modern Olympic Games held?",
+  "expect_all": [],
+  "expect_any": [
+   "1896"
+  ]
+ },
+ {
+  "id": 97,
+  "category": "sports_facts",
+  "question": "The Super Bowl is the championship game of which sport?",
+  "expect_all": [],
+  "expect_any": [
+   "American football",
+   "football"
+  ]
+ },
+ {
+  "id": 98,
+  "category": "sports_facts",
+  "question": "The Tour de France is a race in which sport?",
+  "expect_all": [],
+  "expect_any": [
+   "cycling",
+   "bicycle",
+   "bike"
+  ]
+ },
+ {
+  "id": 99,
+  "category": "sports_facts",
+  "question": "Which country won the Cricket World Cup in 2019?",
+  "expect_all": [],
+  "expect_any": [
+   "England"
+  ]
+ },
+ {
+  "id": 100,
+  "category": "technology_facts",
+  "question": "Who invented the World Wide Web?",
+  "expect_all": [],
+  "expect_any": [
+   "Berners-Lee",
+   "Berners Lee"
+  ]
+ },
+ {
+  "id": 101,
+  "category": "technology_facts",
+  "question": "What does CPU stand for in computing?",
+  "expect_all": [],
+  "expect_any": [
+   "Central Processing Unit"
+  ]
+ },
+ {
+  "id": 102,
+  "category": "technology_facts",
+  "question": "Who is regarded as the first computer programmer?",
+  "expect_all": [],
+  "expect_any": [
+   "Ada Lovelace",
+   "Lovelace"
+  ]
+ },
+ {
+  "id": 103,
+  "category": "technology_facts",
+  "question": "What does HTTP stand for?",
+  "expect_all": [],
+  "expect_any": [
+   "HyperText Transfer",
+   "Hypertext Transfer"
+  ]
+ },
+ {
+  "id": 104,
+  "category": "technology_facts",
+  "question": "Which programming language was created by Guido van Rossum?",
+  "expect_all": [],
+  "expect_any": [
+   "Python"
+  ]
+ },
+ {
+  "id": 105,
+  "category": "technology_facts",
+  "question": "What does AI stand for?",
+  "expect_all": [],
+  "expect_any": [
+   "Artificial Intelligence"
+  ]
+ },
+ {
+  "id": 106,
+  "category": "technology_facts",
+  "question": "In what year was the first iPhone released?",
+  "expect_all": [],
+  "expect_any": [
+   "2007"
+  ]
+ },
+ {
+  "id": 107,
+  "category": "technology_facts",
+  "question": "In what year was Microsoft founded?",
+  "expect_all": [],
+  "expect_any": [
+   "1975"
+  ]
+ },
+ {
+  "id": 108,
+  "category": "technology_facts",
+  "question": "In what year was Google founded?",
+  "expect_all": [],
+  "expect_any": [
+   "1998"
+  ]
+ },
+ {
+  "id": 109,
+  "category": "technology_facts",
+  "question": "What is RAM in a computer used for?",
+  "expect_all": [],
+  "expect_any": [
+   "memory"
+  ]
+ },
+ {
+  "id": 110,
+  "category": "current_stable",
+  "question": "Who is the Secretary-General of the United Nations?",
+  "expect_all": [],
+  "expect_any": [
+   "Guterres"
+  ]
+ },
+ {
+  "id": 111,
+  "category": "current_stable",
+  "question": "Who is the President of France?",
+  "expect_all": [],
+  "expect_any": [
+   "Macron"
+  ]
+ },
+ {
+  "id": 112,
+  "category": "current_stable",
+  "question": "Who is the Prime Minister of the United Kingdom?",
+  "expect_all": [],
+  "expect_any": [
+   "Starmer"
+  ]
+ },
+ {
+  "id": 113,
+  "category": "current_stable",
+  "question": "Who is the Chancellor of Germany?",
+  "expect_all": [],
+  "expect_any": [
+   "Merz"
+  ]
+ },
+ {
+  "id": 114,
+  "category": "current_stable",
+  "question": "Who is the chief executive officer of Microsoft?",
+  "expect_all": [],
+  "expect_any": [
+   "Nadella"
+  ]
+ },
+ {
+  "id": 115,
+  "category": "current_stable",
+  "question": "Who is the current Pope of the Catholic Church?",
+  "expect_all": [],
+  "expect_any": [
+   "Leo"
+  ]
+ },
+ {
+  "id": 116,
+  "category": "lead_word_traps",
+  "question": "What is the current capital of Australia?",
+  "expect_all": [],
+  "expect_any": [
+   "Canberra"
+  ]
+ },
+ {
+  "id": 117,
+  "category": "lead_word_traps",
+  "question": "What unit is used to measure electric current?",
+  "expect_all": [],
+  "expect_any": [
+   "ampere",
+   "amp"
+  ]
+ },
+ {
+  "id": 118,
+  "category": "lead_word_traps",
+  "question": "Who co-founded Apple Inc together with Steve Jobs?",
+  "expect_all": [],
+  "expect_any": [
+   "Wozniak"
+  ]
+ },
+ {
+  "id": 119,
+  "category": "lead_word_traps",
+  "question": "How many Earth days does Mercury take to orbit the Sun?",
+  "expect_all": [],
+  "expect_any": [
+   "88"
+  ]
+ },
+ {
+  "id": 120,
+  "category": "lead_word_traps",
+  "question": "How tall is the Shanghai Tower in metres?",
+  "expect_all": [],
+  "expect_any": [
+   "632"
+  ]
+ },
+ {
+  "id": 121,
+  "category": "lead_word_traps",
+  "question": "In the United States, the senior year of high school is which grade?",
+  "expect_all": [],
+  "expect_any": [
+   "12",
+   "twelfth",
+   "twelfth grade",
+   "grade 12"
+  ]
+ },
+ {
+  "id": 122,
+  "category": "lead_word_traps",
+  "question": "Which country shares its name with a bird traditionally eaten at Thanksgiving?",
+  "expect_all": [],
+  "expect_any": [
+   "Turkey"
+  ]
+ },
+ {
+  "id": 123,
+  "category": "lead_word_traps",
+  "question": "Most of the Amazon rainforest is located in which country?",
+  "expect_all": [],
+  "expect_any": [
+   "Brazil"
+  ]
+ },
+ {
+  "id": 124,
+  "category": "lead_word_traps",
+  "question": "What colour is a Granny Smith apple?",
+  "expect_all": [],
+  "expect_any": [
+   "green"
+  ]
+ },
+ {
+  "id": 125,
+  "category": "lead_word_traps",
+  "question": "Java is an island in which country?",
+  "expect_all": [],
+  "expect_any": [
+   "Indonesia"
+  ]
+ },
+ {
+  "category": "lead_word_traps",
+  "expect_all": [],
+  "expect_any": [
+   "flight",
+   "flying",
+   "fly"
+  ],
+  "id": 126,
+  "question": "A bat is the only mammal capable of what?"
+ },
+ {
+  "category": "lead_word_traps",
+  "expect_all": [],
+  "expect_any": [
+   "lifting",
+   "lift",
+   "hoist"
+  ],
+  "id": 127,
+  "question": "What is a crane used for on a construction site?"
+ },
+ {
+  "category": "lead_word_traps",
+  "expect_all": [],
+  "expect_any": [
+   "hot water",
+   "geothermal",
+   "water"
+  ],
+  "id": 128,
+  "question": "A hot spring is a natural source of what?"
+ },
+ {
+  "category": "lead_word_traps",
+  "expect_all": [],
+  "expect_any": [
+   "elephant seal",
+   "southern elephant seal"
+  ],
+  "id": 129,
+  "question": "What is the largest seal species in the world?"
+ },
+ {
+  "category": "lead_word_traps",
+  "expect_all": [],
+  "expect_any": [
+   "date palm",
+   "palm"
+  ],
+  "id": 130,
+  "question": "Dates, the sweet fruit, grow on which type of tree?"
+ },
+ {
+  "category": "lead_word_traps",
+  "expect_all": [],
+  "expect_any": [
+   "2",
+   "two"
+  ],
+  "id": 131,
+  "question": "What is the smallest prime number?"
+ },
+ {
+  "category": "lead_word_traps",
+  "expect_all": [],
+  "expect_any": [
+   "tablet",
+   "computer",
+   "laptop"
+  ],
+  "id": 132,
+  "question": "Microsoft Surface is a line of what type of devices?"
+ },
+ {
+  "category": "lead_word_traps",
+  "expect_all": [],
+  "expect_any": [
+   "riverbank",
+   "bank"
+  ],
+  "id": 133,
+  "question": "What is the land alongside a river called?"
+ },
+ {
+  "category": "multi_part",
+  "expect_all": [
+   "Lewis Carroll"
+  ],
+  "expect_any": [
+   "Charles Dodgson",
+   "Dodgson"
+  ],
+  "id": 134,
+  "question": "Who wrote Alice's Adventures in Wonderland and what was his real name?"
+ },
+ {
+  "category": "multi_part",
+  "expect_all": [
+   "Rome"
+  ],
+  "expect_any": [
+   "euro",
+   "Euro"
+  ],
+  "id": 135,
+  "question": "What is the capital of Italy and what is its currency?"
+ },
+ {
+  "category": "multi_part",
+  "expect_all": [
+   "Fleming"
+  ],
+  "expect_any": [
+   "Scotland",
+   "Scottish"
+  ],
+  "id": 136,
+  "question": "Who discovered penicillin and in which country was he born?"
+ },
+ {
+  "category": "multi_part",
+  "expect_all": [
+   "3",
+   "three"
+  ],
+  "expect_any": [
+   "180"
+  ],
+  "id": 137,
+  "question": "How many sides does a triangle have and how many degrees do its interior angles sum to?"
+ },
+ {
+  "category": "multi_part",
+  "expect_all": [
+   "Marie Curie"
+  ],
+  "expect_any": [
+   "Physics",
+   "physics"
+  ],
+  "id": 138,
+  "question": "Who was the first woman to win a Nobel Prize and in which field did she first win it?"
+ },
+ {
+  "category": "multi_part",
+  "expect_all": [
+   "Fe"
+  ],
+  "expect_any": [
+   "26"
+  ],
+  "id": 139,
+  "question": "What is the chemical symbol for iron and what is its atomic number?"
+ },
+ {
+  "category": "multi_part",
+  "expect_all": [
+   "Van Gogh"
+  ],
+  "expect_any": [
+   "Netherlands",
+   "Dutch",
+   "Holland"
+  ],
+  "id": 140,
+  "question": "Who painted The Starry Night and in which country was he born?"
+ },
+ {
+  "category": "multi_part",
+  "expect_all": [
+   "Dickens"
+  ],
+  "expect_any": [
+   "19th",
+   "1838",
+   "1837",
+   "nineteenth"
+  ],
+  "id": 141,
+  "question": "Who wrote Oliver Twist and in what century was it first published?"
+ },
+ {
+  "category": "sports_facts",
+  "expect_all": [],
+  "expect_any": [
+   "5",
+   "five"
+  ],
+  "id": 142,
+  "question": "How many rings are on the Olympic flag?"
+ },
+ {
+  "category": "sports_facts",
+  "expect_all": [],
+  "expect_any": [
+   "Uruguay"
+  ],
+  "id": 143,
+  "question": "Which country hosted the first FIFA World Cup in 1930?"
+ },
+ {
+  "category": "sports_facts",
+  "expect_all": [],
+  "expect_any": [
+   "5",
+   "five"
+  ],
+  "id": 144,
+  "question": "How many players does a basketball team have on the court at once?"
+ },
+ {
+  "category": "sports_facts",
+  "expect_all": [],
+  "expect_any": [
+   "Stanley Cup"
+  ],
+  "id": 145,
+  "question": "What trophy is awarded to the winner of the NHL championship?"
+ },
+ {
+  "category": "sports_facts",
+  "expect_all": [],
+  "expect_any": [
+   "18",
+   "eighteen"
+  ],
+  "id": 146,
+  "question": "How many holes are played in a standard round of golf?"
+ },
+ {
+  "category": "sports_facts",
+  "expect_all": [],
+  "expect_any": [
+   "Phelps",
+   "Michael Phelps"
+  ],
+  "id": 147,
+  "question": "Which swimmer has won the most Olympic gold medals?"
+ },
+ {
+  "category": "science_facts",
+  "expect_all": [],
+  "expect_any": [
+   "Na"
+  ],
+  "id": 148,
+  "question": "What is the chemical symbol for sodium?"
+ },
+ {
+  "category": "science_facts",
+  "expect_all": [],
+  "expect_any": [
+   "4",
+   "four"
+  ],
+  "id": 149,
+  "question": "How many chambers does the human heart have?"
+ },
+ {
+  "category": "science_facts",
+  "expect_all": [],
+  "expect_any": [
+   "nitrogen",
+   "Nitrogen"
+  ],
+  "id": 150,
+  "question": "Which gas makes up most of Earth's atmosphere?"
+ },
+ {
+  "category": "science_facts",
+  "expect_all": [],
+  "expect_any": [
+   "32"
+  ],
+  "id": 151,
+  "question": "What is the freezing point of water in Fahrenheit?"
+ },
+ {
+  "category": "science_facts",
+  "expect_all": [],
+  "expect_any": [
+   "newton",
+   "Newton"
+  ],
+  "id": 152,
+  "question": "What is the standard unit of force?"
+ },
+ {
+  "category": "science_facts",
+  "expect_all": [],
+  "expect_any": [
+   "8",
+   "eight"
+  ],
+  "id": 153,
+  "question": "How many planets are in our solar system?"
+ },
+ {
+  "category": "history_dates",
+  "expect_all": [],
+  "expect_any": [
+   "1961"
+  ],
+  "id": 154,
+  "question": "In what year was the Berlin Wall built?"
+ },
+ {
+  "category": "history_dates",
+  "expect_all": [],
+  "expect_any": [
+   "Churchill",
+   "Winston Churchill"
+  ],
+  "id": 155,
+  "question": "Who was the British prime minister for most of World War II?"
+ },
+ {
+  "category": "history_dates",
+  "expect_all": [],
+  "expect_any": [
+   "1991"
+  ],
+  "id": 156,
+  "question": "In what year did the Soviet Union dissolve?"
+ },
+ {
+  "category": "history_dates",
+  "expect_all": [],
+  "expect_any": [
+   "Augustus",
+   "Octavian"
+  ],
+  "id": 157,
+  "question": "Who was the first emperor of Rome?"
+ },
+ {
+  "category": "history_dates",
+  "expect_all": [],
+  "expect_any": [
+   "1440",
+   "1440s",
+   "1450"
+  ],
+  "id": 158,
+  "question": "Around what year did Johannes Gutenberg develop his movable-type printing press?"
+ },
+ {
+  "category": "history_dates",
+  "expect_all": [],
+  "expect_any": [
+   "1867"
+  ],
+  "id": 159,
+  "question": "In what year did Canada become a country through Confederation?"
+ },
+ {
+  "category": "current_stable",
+  "expect_all": [],
+  "expect_any": [
+   "Xi Jinping"
+  ],
+  "id": 160,
+  "question": "Who is the President of China?"
+ },
+ {
+  "category": "current_stable",
+  "expect_all": [],
+  "expect_any": [
+   "Modi",
+   "Narendra Modi"
+  ],
+  "id": 161,
+  "question": "Who is the Prime Minister of India?"
+ },
+ {
+  "category": "current_stable",
+  "expect_all": [],
+  "expect_any": [
+   "Tim Cook",
+   "Cook"
+  ],
+  "id": 162,
+  "question": "Who is the chief executive officer of Apple?"
+ },
+ {
+  "category": "current_stable",
+  "expect_all": [],
+  "expect_any": [
+   "Charles III",
+   "King Charles"
+  ],
+  "id": 163,
+  "question": "Who is the King of the United Kingdom?"
+ },
+ {
+  "category": "how_why",
+  "expect_all": [],
+  "expect_any": [
+   "carbon dioxide",
+   "CO2",
+   "gas"
+  ],
+  "id": 164,
+  "question": "Why does bread rise when it is baked with yeast?"
+ },
+ {
+  "category": "how_why",
+  "expect_all": [],
+  "expect_any": [
+   "atmosphere",
+   "atmospheric"
+  ],
+  "id": 165,
+  "question": "Why do stars appear to twinkle?"
+ },
+ {
+  "category": "how_why",
+  "expect_all": [],
+  "expect_any": [
+   "minerals",
+   "salt",
+   "rivers",
+   "rocks"
+  ],
+  "id": 166,
+  "question": "Why is the ocean salty?"
+ },
+ {
+  "category": "how_why",
+  "expect_all": [],
+  "expect_any": [
+   "reflect",
+   "light",
+   "ice crystals"
+  ],
+  "id": 167,
+  "question": "Why does snow appear white?"
+ },
+ {
+  "category": "technology_facts",
+  "expect_all": [],
+  "expect_any": [
+   "Universal Serial Bus"
+  ],
+  "id": 168,
+  "question": "What does USB stand for in computing?"
+ },
+ {
+  "category": "technology_facts",
+  "expect_all": [],
+  "expect_any": [
+   "1994"
+  ],
+  "id": 169,
+  "question": "In what year was Amazon founded?"
+ },
+ {
+  "category": "technology_facts",
+  "expect_all": [],
+  "expect_any": [
+   "Torvalds",
+   "Linus Torvalds"
+  ],
+  "id": 170,
+  "question": "Who created the Linux kernel?"
+ },
+ {
+  "category": "technology_facts",
+  "expect_all": [],
+  "expect_any": [
+   "Global Positioning System"
+  ],
+  "id": 171,
+  "question": "What does GPS stand for?"
+ },
+ {
+  "category": "capitals_geography",
+  "expect_all": [],
+  "expect_any": [
+   "Seoul"
+  ],
+  "id": 172,
+  "question": "What is the capital of South Korea?"
+ },
+ {
+  "category": "capitals_geography",
+  "expect_all": [],
+  "expect_any": [
+   "Buenos Aires"
+  ],
+  "id": 173,
+  "question": "What is the capital of Argentina?"
+ },
+ {
+  "category": "comparisons",
+  "expect_all": [],
+  "expect_any": [
+   "Kilimanjaro"
+  ],
+  "id": 174,
+  "question": "Which is taller, Mount Kilimanjaro or Mount Fuji?"
+ },
+ {
+  "category": "definitions",
+  "expect_all": [],
+  "expect_any": [
+   "stars",
+   "star",
+   "gravity"
+  ],
+  "id": 175,
+  "question": "What is a galaxy?"
+ },
+ {
+  "category": "multi_part",
+  "expect_all": [
+   "Mark Twain"
+  ],
+  "expect_any": [
+   "Missouri"
+  ],
+  "id": 176,
+  "question": "Who wrote The Adventures of Tom Sawyer and in which US state was he born?"
+ },
+ {
+  "category": "multi_part",
+  "expect_all": [
+   "Herschel"
+  ],
+  "expect_any": [
+   "1781"
+  ],
+  "id": 177,
+  "question": "Who discovered the planet Uranus and in what year was it discovered?"
+ },
+ {
+  "category": "multi_part",
+  "expect_all": [
+   "Lima"
+  ],
+  "expect_any": [
+   "South America"
+  ],
+  "id": 178,
+  "question": "What is the capital of Peru and on which continent is it located?"
+ },
+ {
+  "category": "multi_part",
+  "expect_all": [
+   "3776",
+   "3,776",
+   "3775",
+   "3,775"
+  ],
+  "expect_any": [
+   "Japan"
+  ],
+  "id": 179,
+  "question": "How high is Mount Fuji in metres and in which country is it located?"
+ },
+ {
+  "category": "multi_part",
+  "expect_all": [
+   "Diesel"
+  ],
+  "expect_any": [
+   "German",
+   "Germany"
+  ],
+  "id": 180,
+  "question": "Who invented the diesel engine and what was his nationality?"
+ },
+ {
+  "category": "multi_part",
+  "expect_all": [
+   "Pb"
+  ],
+  "expect_any": [
+   "82"
+  ],
+  "id": 181,
+  "question": "What is the chemical symbol for lead and what is its atomic number?"
+ },
+ {
+  "category": "multi_part",
+  "expect_all": [
+   "Shelley"
+  ],
+  "expect_any": [
+   "London"
+  ],
+  "id": 182,
+  "question": "Who wrote Frankenstein and in which city was she born?"
+ },
+ {
+  "category": "multi_part",
+  "expect_all": [
+   "Madrid"
+  ],
+  "expect_any": [
+   "euro",
+   "Euro"
+  ],
+  "id": 183,
+  "question": "What is the capital of Spain and what is its currency?"
+ },
+ {
+  "category": "multi_part",
+  "expect_all": [
+   "Gagarin"
+  ],
+  "expect_any": [
+   "1961"
+  ],
+  "id": 184,
+  "question": "Who was the first person in space and in what year did his flight take place?"
+ },
+ {
+  "category": "multi_part",
+  "expect_all": [
+   "Michelangelo"
+  ],
+  "expect_any": [
+   "16th",
+   "1508",
+   "1512",
+   "sixteenth"
+  ],
+  "id": 185,
+  "question": "Who painted the ceiling of the Sistine Chapel and in what century was it painted?"
+ },
+ {
+  "category": "how_why",
+  "expect_all": [],
+  "expect_any": [
+   "food",
+   "warmer",
+   "warmth"
+  ],
+  "id": 186,
+  "question": "Why do many birds migrate in winter?"
+ },
+ {
+  "category": "how_why",
+  "expect_all": [],
+  "expect_any": [
+   "conduct",
+   "conductor",
+   "conductivity"
+  ],
+  "id": 187,
+  "question": "Why does metal feel colder than wood at the same temperature?"
+ },
+ {
+  "category": "how_why",
+  "expect_all": [],
+  "expect_any": [
+   "gills"
+  ],
+  "id": 188,
+  "question": "How do fish extract oxygen from water?"
+ },
+ {
+  "category": "how_why",
+  "expect_all": [],
+  "expect_any": [
+   "phases",
+   "sunlight",
+   "illuminated"
+  ],
+  "id": 189,
+  "question": "Why does the Moon appear to change shape during the month?"
+ },
+ {
+  "category": "how_why",
+  "expect_all": [],
+  "expect_any": [
+   "gas",
+   "chemical",
+   "irritant"
+  ],
+  "id": 190,
+  "question": "Why do onions make your eyes water when you cut them?"
+ },
+ {
+  "category": "how_why",
+  "expect_all": [],
+  "expect_any": [
+   "magnetic",
+   "magnetism"
+  ],
+  "id": 191,
+  "question": "How does a compass needle know which way is north?"
+ },
+ {
+  "category": "how_why",
+  "expect_all": [],
+  "expect_any": [
+   "hemoglobin",
+   "haemoglobin"
+  ],
+  "id": 192,
+  "question": "Why is human blood red?"
+ },
+ {
+  "category": "science_facts",
+  "expect_all": [],
+  "expect_any": [
+   "Ag"
+  ],
+  "id": 193,
+  "question": "What is the chemical symbol for silver?"
+ },
+ {
+  "category": "science_facts",
+  "expect_all": [],
+  "expect_any": [
+   "32",
+   "thirty-two",
+   "thirty two"
+  ],
+  "id": 194,
+  "question": "How many teeth does a typical adult human have?"
+ },
+ {
+  "category": "science_facts",
+  "expect_all": [],
+  "expect_any": [
+   "ohm",
+   "Ohm"
+  ],
+  "id": 195,
+  "question": "What is the standard unit of electrical resistance?"
+ },
+ {
+  "category": "science_facts",
+  "expect_all": [],
+  "expect_any": [
+   "Mars"
+  ],
+  "id": 196,
+  "question": "Which planet is known as the Red Planet?"
+ },
+ {
+  "category": "science_facts",
+  "expect_all": [],
+  "expect_any": [
+   "8",
+   "eight"
+  ],
+  "id": 197,
+  "question": "How many sides does an octagon have?"
+ },
+ {
+  "category": "science_facts",
+  "expect_all": [],
+  "expect_any": [
+   "Sun",
+   "sun",
+   "solar"
+  ],
+  "id": 198,
+  "question": "What is the main source of energy for the Earth?"
+ },
+ {
+  "category": "science_facts",
+  "expect_all": [],
+  "expect_any": [
+   "K"
+  ],
+  "id": 199,
+  "question": "What is the chemical symbol for potassium?"
+ },
+ {
+  "category": "current_stable",
+  "expect_all": [],
+  "expect_any": [
+   "Putin",
+   "Vladimir Putin"
+  ],
+  "id": 200,
+  "question": "Who is the President of Russia?"
+ },
+ {
+  "category": "current_stable",
+  "expect_all": [],
+  "expect_any": [
+   "Naruhito",
+   "Emperor Naruhito"
+  ],
+  "id": 201,
+  "question": "Who is the Emperor of Japan?"
+ },
+ {
+  "category": "current_stable",
+  "expect_all": [],
+  "expect_any": [
+   "Musk",
+   "Elon Musk"
+  ],
+  "id": 202,
+  "question": "Who is the chief executive officer of Tesla?"
+ },
+ {
+  "category": "current_stable",
+  "expect_all": [],
+  "expect_any": [
+   "Infantino",
+   "Gianni Infantino"
+  ],
+  "id": 203,
+  "question": "Who is the President of FIFA?"
+ },
+ {
+  "category": "current_stable",
+  "expect_all": [],
+  "expect_any": [
+   "Tedros",
+   "Ghebreyesus",
+   "Tedros Adhanom Ghebreyesus"
+  ],
+  "id": 204,
+  "question": "Who is the Director-General of the World Health Organization?"
+ },
+ {
+  "category": "current_stable",
+  "expect_all": [],
+  "expect_any": [
+   "Felipe VI",
+   "King Felipe",
+   "Felipe"
+  ],
+  "id": 205,
+  "question": "Who is the King of Spain?"
+ },
+ {
+  "category": "history_dates",
+  "expect_all": [],
+  "expect_any": [
+   "1939"
+  ],
+  "id": 206,
+  "question": "In what year did World War II begin?"
+ },
+ {
+  "category": "history_dates",
+  "expect_all": [],
+  "expect_any": [
+   "Earhart",
+   "Amelia Earhart"
+  ],
+  "id": 207,
+  "question": "Who was the first woman to fly solo across the Atlantic Ocean?"
+ },
+ {
+  "category": "history_dates",
+  "expect_all": [],
+  "expect_any": [
+   "1945"
+  ],
+  "id": 208,
+  "question": "In what year was the United Nations founded?"
+ },
+ {
+  "category": "history_dates",
+  "expect_all": [],
+  "expect_any": [
+   "Hillary",
+   "Edmund Hillary"
+  ],
+  "id": 209,
+  "question": "Who, together with Tenzing Norgay, was one of the first two people confirmed to have reached the summit of Mount Everest?"
+ },
+ {
+  "category": "history_dates",
+  "expect_all": [],
+  "expect_any": [
+   "1666"
+  ],
+  "id": 210,
+  "question": "In what year was the Great Fire of London?"
+ },
+ {
+  "category": "sports_facts",
+  "expect_all": [],
+  "expect_any": [
+   "15",
+   "fifteen"
+  ],
+  "id": 211,
+  "question": "How many players does a rugby union team have on the field at once?"
+ },
+ {
+  "category": "sports_facts",
+  "expect_all": [],
+  "expect_any": [
+   "West Indies"
+  ],
+  "id": 212,
+  "question": "Which team won the first Cricket World Cup in 1975?"
+ },
+ {
+  "category": "sports_facts",
+  "expect_all": [],
+  "expect_any": [
+   "Claret Jug"
+  ],
+  "id": 213,
+  "question": "What trophy is awarded to the winner of The Open Championship in golf?"
+ },
+ {
+  "category": "sports_facts",
+  "expect_all": [],
+  "expect_any": [
+   "badminton",
+   "Badminton"
+  ],
+  "id": 214,
+  "question": "Which sport uses a shuttlecock?"
+ },
+ {
+  "category": "sports_facts",
+  "expect_all": [],
+  "expect_any": [
+   "Brazil",
+   "Rio de Janeiro",
+   "Rio"
+  ],
+  "id": 215,
+  "question": "Which country hosted the 2016 Summer Olympic Games?"
+ },
+ {
+  "category": "lead_word_traps",
+  "expect_all": [],
+  "expect_any": [
+   "frequency"
+  ],
+  "id": 216,
+  "question": "In music, the pitch of a sound is a measure of what property of the sound wave?"
+ },
+ {
+  "category": "lead_word_traps",
+  "expect_all": [],
+  "expect_any": [
+   "fiction",
+   "prose"
+  ],
+  "id": 217,
+  "question": "A novel is a long work of what type of writing?"
+ },
+ {
+  "category": "lead_word_traps",
+  "expect_all": [],
+  "expect_any": [
+   "amount of substance",
+   "amount",
+   "substance"
+  ],
+  "id": 218,
+  "question": "In chemistry, a mole is a unit used to measure what?"
+ },
+ {
+  "category": "lead_word_traps",
+  "expect_all": [],
+  "expect_any": [
+   "energy"
+  ],
+  "id": 219,
+  "question": "In physics, a wave transfers what from one place to another without transferring matter?"
+ },
+ {
+  "category": "lead_word_traps",
+  "expect_all": [],
+  "expect_any": [
+   "input",
+   "pointing"
+  ],
+  "id": 220,
+  "question": "A computer mouse is an example of what type of device?"
+ },
+ {
+  "category": "technology_facts",
+  "expect_all": [],
+  "expect_any": [
+   "Paul Allen",
+   "Allen"
+  ],
+  "id": 221,
+  "question": "Who co-founded Microsoft together with Bill Gates?"
+ },
+ {
+  "category": "technology_facts",
+  "expect_all": [],
+  "expect_any": [
+   "HyperText Markup Language",
+   "Hypertext Markup Language"
+  ],
+  "id": 222,
+  "question": "What does HTML stand for in web development?"
+ },
+ {
+  "category": "technology_facts",
+  "expect_all": [],
+  "expect_any": [
+   "2004"
+  ],
+  "id": 223,
+  "question": "In what year was Facebook founded?"
+ },
+ {
+  "category": "capitals_geography",
+  "expect_all": [],
+  "expect_any": [
+   "Wellington"
+  ],
+  "id": 224,
+  "question": "What is the capital of New Zealand?"
+ },
+ {
+  "category": "comparisons",
+  "expect_all": [],
+  "expect_any": [
+   "Everest",
+   "Mount Everest"
+  ],
+  "id": 225,
+  "question": "Which mountain is higher, Mount Everest or K2?"
+ },
+ {
+  "category": "multi_part",
+  "expect_all": [
+   "Picasso"
+  ],
+  "expect_any": [
+   "20th",
+   "twentieth",
+   "1937"
+  ],
+  "id": 226,
+  "question": "Who painted Guernica and in what century was it painted?"
+ },
+ {
+  "category": "multi_part",
+  "expect_all": [
+   "Africa"
+  ],
+  "expect_any": [
+   "Atlantic"
+  ],
+  "id": 227,
+  "question": "The Congo River is on which continent and into which ocean does it flow?"
+ },
+ {
+  "category": "multi_part",
+  "expect_all": [
+   "Cervantes"
+  ],
+  "expect_any": [
+   "Spain",
+   "Spanish"
+  ],
+  "id": 228,
+  "question": "Who wrote Don Quixote and in which country was he born?"
+ },
+ {
+  "category": "multi_part",
+  "expect_all": [
+   "Argentina"
+  ],
+  "expect_any": [
+   "6961",
+   "6,961",
+   "6960",
+   "6,960",
+   "6959",
+   "6,959"
+  ],
+  "id": 229,
+  "question": "In which country is Mount Aconcagua and how high is it in metres?"
+ },
+ {
+  "category": "multi_part",
+  "expect_all": [
+   "Nobel",
+   "Alfred Nobel"
+  ],
+  "expect_any": [
+   "1867"
+  ],
+  "id": 230,
+  "question": "Who invented dynamite and in what year did he invent it?"
+ },
+ {
+  "category": "multi_part",
+  "expect_all": [
+   "Jupiter"
+  ],
+  "expect_any": [
+   "fifth",
+   "5th",
+   "5"
+  ],
+  "id": 231,
+  "question": "Which planet has the Great Red Spot storm and what is its position from the Sun?"
+ },
+ {
+  "category": "multi_part",
+  "expect_all": [
+   "Vivaldi"
+  ],
+  "expect_any": [
+   "Italian",
+   "Italy"
+  ],
+  "id": 232,
+  "question": "Who composed The Four Seasons and what was his nationality?"
+ },
+ {
+  "category": "multi_part",
+  "expect_all": [
+   "Magellan"
+  ],
+  "expect_any": [
+   "16th",
+   "sixteenth",
+   "1519",
+   "1522"
+  ],
+  "id": 233,
+  "question": "Whose expedition first sailed around the world and in what century did it take place?"
+ },
+ {
+  "category": "multi_part",
+  "expect_all": [
+   "He"
+  ],
+  "expect_any": [
+   "noble gas",
+   "noble gases",
+   "inert"
+  ],
+  "id": 234,
+  "question": "What is the chemical symbol for helium and what group of gases does it belong to?"
+ },
+ {
+  "category": "multi_part",
+  "expect_all": [
+   "Vienna"
+  ],
+  "expect_any": [
+   "German"
+  ],
+  "id": 235,
+  "question": "What is the capital of Austria and what language is mainly spoken there?"
+ },
+ {
+  "category": "multi_part",
+  "expect_all": [
+   "Cavendish"
+  ],
+  "expect_any": [
+   "1766"
+  ],
+  "id": 236,
+  "question": "Who is credited with discovering hydrogen and in what year was it discovered?"
+ },
+ {
+  "category": "multi_part",
+  "expect_all": [
+   "Canadiens",
+   "Montreal Canadiens"
+  ],
+  "expect_any": [
+   "24",
+   "twenty-four",
+   "twenty four"
+  ],
+  "id": 237,
+  "question": "Which NHL team has won the most Stanley Cups and how many have they won?"
+ },
+ {
+  "category": "how_why",
+  "expect_all": [],
+  "expect_any": [
+   "rotation",
+   "rotates",
+   "rotating"
+  ],
+  "id": 238,
+  "question": "Why does the Earth experience day and night?"
+ },
+ {
+  "category": "how_why",
+  "expect_all": [],
+  "expect_any": [
+   "chlorophyll"
+  ],
+  "id": 239,
+  "question": "Why do leaves change colour in autumn?"
+ },
+ {
+  "category": "how_why",
+  "expect_all": [],
+  "expect_any": [
+   "lift"
+  ],
+  "id": 240,
+  "question": "How do aeroplanes stay up in the air?"
+ },
+ {
+  "category": "how_why",
+  "expect_all": [],
+  "expect_any": [
+   "less dense",
+   "density",
+   "hot air rises",
+   "lighter"
+  ],
+  "id": 241,
+  "question": "Why does a hot air balloon rise?"
+ },
+ {
+  "category": "how_why",
+  "expect_all": [],
+  "expect_any": [
+   "inner ear",
+   "balance"
+  ],
+  "id": 242,
+  "question": "Why do you feel dizzy after spinning around quickly?"
+ },
+ {
+  "category": "how_why",
+  "expect_all": [],
+  "expect_any": [
+   "roots",
+   "root"
+  ],
+  "id": 243,
+  "question": "How do plants absorb water from the soil?"
+ },
+ {
+  "category": "how_why",
+  "expect_all": [],
+  "expect_any": [
+   "gravity",
+   "gravitational",
+   "Moon"
+  ],
+  "id": 244,
+  "question": "Why do ocean tides occur?"
+ },
+ {
+  "category": "how_why",
+  "expect_all": [],
+  "expect_any": [
+   "vibration",
+   "vibrations",
+   "vibrating"
+  ],
+  "id": 245,
+  "question": "How is sound produced?"
+ },
+ {
+  "category": "current_stable",
+  "expect_all": [],
+  "expect_any": [
+   "Vajiralongkorn",
+   "Rama X",
+   "Maha Vajiralongkorn"
+  ],
+  "id": 246,
+  "question": "Who is the King of Thailand?"
+ },
+ {
+  "category": "current_stable",
+  "expect_all": [],
+  "expect_any": [
+   "Tharman",
+   "Tharman Shanmugaratnam",
+   "Shanmugaratnam"
+  ],
+  "id": 247,
+  "question": "Who is the President of Singapore?"
+ },
+ {
+  "category": "current_stable",
+  "expect_all": [],
+  "expect_any": [
+   "Coventry",
+   "Kirsty Coventry"
+  ],
+  "id": 248,
+  "question": "Who is the President of the International Olympic Committee?"
+ },
+ {
+  "category": "current_stable",
+  "expect_all": [],
+  "expect_any": [
+   "Georgieva",
+   "Kristalina Georgieva"
+  ],
+  "id": 249,
+  "question": "Who is the Managing Director of the International Monetary Fund?"
+ },
+ {
+  "category": "current_stable",
+  "expect_all": [],
+  "expect_any": [
+   "Salman",
+   "King Salman",
+   "Salman bin Abdulaziz"
+  ],
+  "id": 250,
+  "question": "Who is the King of Saudi Arabia?"
+ },
+ {
+  "category": "current_stable",
+  "expect_all": [],
+  "expect_any": [
+   "Mohammed VI",
+   "Mohammed",
+   "King Mohammed"
+  ],
+  "id": 251,
+  "question": "Who is the King of Morocco?"
+ },
+ {
+  "category": "science_facts",
+  "expect_all": [],
+  "expect_any": [
+   "Sn"
+  ],
+  "id": 252,
+  "question": "What is the chemical symbol for tin?"
+ },
+ {
+  "category": "science_facts",
+  "expect_all": [],
+  "expect_any": [
+   "7",
+   "seven"
+  ],
+  "id": 253,
+  "question": "How many continents are there on Earth?"
+ },
+ {
+  "category": "science_facts",
+  "expect_all": [],
+  "expect_any": [
+   "watt",
+   "Watt"
+  ],
+  "id": 254,
+  "question": "What is the standard unit of electric power?"
+ },
+ {
+  "category": "science_facts",
+  "expect_all": [],
+  "expect_any": [
+   "red blood cells",
+   "red blood cell",
+   "erythrocytes"
+  ],
+  "id": 255,
+  "question": "Which type of blood cells carry oxygen around the body?"
+ },
+ {
+  "category": "science_facts",
+  "expect_all": [],
+  "expect_any": [
+   "skin"
+  ],
+  "id": 256,
+  "question": "What is the largest organ of the human body?"
+ },
+ {
+  "category": "science_facts",
+  "expect_all": [],
+  "expect_any": [
+   "212"
+  ],
+  "id": 257,
+  "question": "What is the boiling point of water in Fahrenheit at sea level?"
+ },
+ {
+  "category": "sports_facts",
+  "expect_all": [],
+  "expect_any": [
+   "9",
+   "nine"
+  ],
+  "id": 258,
+  "question": "How many players does a baseball team have on the field at once?"
+ },
+ {
+  "category": "sports_facts",
+  "expect_all": [],
+  "expect_any": [
+   "London"
+  ],
+  "id": 259,
+  "question": "Which city hosted the 2012 Summer Olympic Games?"
+ },
+ {
+  "category": "sports_facts",
+  "expect_all": [],
+  "expect_any": [
+   "sailing",
+   "yachting",
+   "yacht racing"
+  ],
+  "id": 260,
+  "question": "The America's Cup is a trophy contested in which sport?"
+ },
+ {
+  "category": "sports_facts",
+  "expect_all": [],
+  "expect_any": [
+   "Djokovic",
+   "Novak Djokovic"
+  ],
+  "id": 261,
+  "question": "Which men's tennis player has won the most Grand Slam singles titles?"
+ },
+ {
+  "category": "sports_facts",
+  "expect_all": [],
+  "expect_any": [
+   "6",
+   "six"
+  ],
+  "id": 262,
+  "question": "How many points is a touchdown worth in American football?"
+ },
+ {
+  "category": "history_dates",
+  "expect_all": [],
+  "expect_any": [
+   "1215"
+  ],
+  "id": 263,
+  "question": "In what year was the Magna Carta signed?"
+ },
+ {
+  "category": "history_dates",
+  "expect_all": [],
+  "expect_any": [
+   "Amundsen",
+   "Roald Amundsen"
+  ],
+  "id": 264,
+  "question": "Who was the first person to reach the South Pole?"
+ },
+ {
+  "category": "history_dates",
+  "expect_all": [],
+  "expect_any": [
+   "1901"
+  ],
+  "id": 265,
+  "question": "In what year did Australia become a federation?"
+ },
+ {
+  "category": "history_dates",
+  "expect_all": [],
+  "expect_any": [
+   "1950"
+  ],
+  "id": 266,
+  "question": "In what year did the Korean War begin?"
+ },
+ {
+  "category": "history_dates",
+  "expect_all": [],
+  "expect_any": [
+   "Qin Shi Huang",
+   "Shi Huang",
+   "Qin Shihuang"
+  ],
+  "id": 267,
+  "question": "Who was the first emperor of a unified China?"
+ },
+ {
+  "category": "lead_word_traps",
+  "expect_all": [],
+  "expect_any": [
+   "wrinkle",
+   "creases",
+   "press",
+   "smooth"
+  ],
+  "id": 268,
+  "question": "What is an electric iron used for on clothes?"
+ },
+ {
+  "category": "lead_word_traps",
+  "expect_all": [],
+  "expect_any": [
+   "outer covering",
+   "outer layer",
+   "covering",
+   "protective layer",
+   "trunk"
+  ],
+  "id": 269,
+  "question": "What is bark on a tree?"
+ },
+ {
+  "category": "lead_word_traps",
+  "expect_all": [],
+  "expect_any": [
+   "golf ball",
+   "ball"
+  ],
+  "id": 270,
+  "question": "What is a golf club used to hit?"
+ },
+ {
+  "category": "lead_word_traps",
+  "expect_all": [],
+  "expect_any": [
+   "agriculture",
+   "farming",
+   "harvest"
+  ],
+  "id": 271,
+  "question": "In Roman mythology, Saturn was the god of what?"
+ },
+ {
+  "category": "technology_facts",
+  "expect_all": [],
+  "expect_any": [
+   "Digital Versatile Disc",
+   "Digital Video Disc"
+  ],
+  "id": 272,
+  "question": "What does DVD stand for?"
+ },
+ {
+  "category": "technology_facts",
+  "expect_all": [],
+  "expect_any": [
+   "2001"
+  ],
+  "id": 273,
+  "question": "In what year was Wikipedia launched?"
+ },
+ {
+  "category": "capitals_geography",
+  "expect_all": [],
+  "expect_any": [
+   "Helsinki"
+  ],
+  "id": 274,
+  "question": "What is the capital of Finland?"
+ },
+ {
+  "category": "comparisons",
+  "expect_all": [],
+  "expect_any": [
+   "South Pole"
+  ],
+  "id": 275,
+  "question": "Which is colder on average, the North Pole or the South Pole?"
+ }
+]

@@ -1,0 +1,191 @@
+[
+ {
+  "category": "multi_part",
+  "question": "Who wrote the novel Dracula and where was he born?",
+  "expect_all": [
+   "Stoker"
+  ],
+  "expect_any": [
+   "Dublin",
+   "Clontarf",
+   "Ireland"
+  ],
+  "id": 1
+ },
+ {
+  "category": "how_why",
+  "question": "How do noise cancelling headphones work?",
+  "expect_all": [],
+  "expect_any": [
+   "anti-noise",
+   "opposite",
+   "inverted",
+   "out of phase",
+   "destructive"
+  ],
+  "id": 2
+ },
+ {
+  "category": "coding_agent",
+  "question": "pandas DataFrame remove rows with missing NaN values — which method",
+  "expect_all": [
+   "pandas"
+  ],
+  "expect_any": [
+   "dropna"
+  ],
+  "id": 3
+ },
+ {
+  "category": "lead_word_traps",
+  "question": "A peanut is not really a nut; what kind of plant food is it?",
+  "expect_all": [],
+  "expect_any": [
+   "legume",
+   "pea family",
+   "bean"
+  ],
+  "id": 4
+ },
+ {
+  "category": "science_facts",
+  "question": "How many legs does a crab have?",
+  "expect_all": [],
+  "expect_any": [
+   "ten"
+  ],
+  "id": 5
+ },
+ {
+  "category": "current_stable",
+  "question": "Who is the Archbishop of Canterbury?",
+  "expect_all": [],
+  "expect_any": [
+   "Mullally",
+   "Sarah Mullally"
+  ],
+  "id": 6
+ },
+ {
+  "category": "sports_facts",
+  "question": "How many points is a goal worth in Australian rules football?",
+  "expect_all": [],
+  "expect_any": [
+   "six"
+  ],
+  "id": 7
+ },
+ {
+  "category": "history_dates",
+  "question": "In what year was the Magna Carta signed?",
+  "expect_all": [],
+  "expect_any": [
+   "1215"
+  ],
+  "id": 8
+ },
+ {
+  "category": "price",
+  "question": "What is the annual price of a Costco Gold Star membership?",
+  "expect_all": [],
+  "expect_any": [
+   "$65"
+  ],
+  "time_varying": true,
+  "id": 9
+ },
+ {
+  "category": "coding",
+  "question": "KeyError in Python dictionary how to avoid it",
+  "expect_all": [],
+  "expect_any": [
+   ".get(",
+   "defaultdict"
+  ],
+  "id": 10
+ },
+ {
+  "category": "cli_library",
+  "question": "How to create a virtual environment with uv?",
+  "expect_all": [
+   "uv venv"
+  ],
+  "expect_any": [],
+  "id": 11
+ },
+ {
+  "category": "technology_facts",
+  "question": "What does the abbreviation PDF stand for in computing?",
+  "expect_all": [],
+  "expect_any": [
+   "Portable Document Format"
+  ],
+  "id": 12
+ },
+ {
+  "category": "niche_fact",
+  "question": "What was the original name of New York City under Dutch rule?",
+  "expect_all": [
+   "New Amsterdam"
+  ],
+  "expect_any": [],
+  "id": 13
+ },
+ {
+  "category": "comparison",
+  "question": "git merge vs git rebase: what's the difference?",
+  "expect_all": [
+   "rebase",
+   "merge"
+  ],
+  "expect_any": [
+   "history",
+   "commit"
+  ],
+  "id": 14
+ },
+ {
+  "category": "general_fact",
+  "question": "What language has the most native speakers in the world?",
+  "expect_all": [],
+  "expect_any": [
+   "Mandarin"
+  ],
+  "id": 15
+ },
+ {
+  "category": "news",
+  "question": "How is the US economy doing according to the latest news?",
+  "expect_all": [
+   "published"
+  ],
+  "expect_any": [
+   "econom",
+   "inflation",
+   "jobs"
+  ],
+  "time_varying": true,
+  "id": 16
+ },
+ {
+  "category": "comparisons",
+  "question": "Which is heavier, a kilogram of steel or a kilogram of feathers?",
+  "expect_all": [],
+  "expect_any": [
+   "same",
+   "equal",
+   "neither"
+  ],
+  "id": 17
+ },
+ {
+  "category": "office_holder",
+  "question": "Who is Ireland's head of state at the moment?",
+  "expect_all": [],
+  "expect_any": [
+   "Connolly"
+  ],
+  "time_varying": true,
+  "id": 18
+ }
+]

@@ -1,0 +1,217 @@
+[
+ {
+  "id": 701,
+  "category": "coding",
+  "question": "How do I delete a remote git branch?",
+  "expect_all": [
+   "push"
+  ],
+  "expect_any": [
+   "--delete",
+   ":branch"
+  ]
+ },
+ {
+  "id": 702,
+  "category": "coding",
+  "question": "Python 'list index out of range' error what does it mean",
+  "expect_all": [],
+  "expect_any": [
+   "len(",
+   "index"
+  ]
+ },
+ {
+  "id": 703,
+  "category": "coding",
+  "question": "How to copy a file from a remote server using ssh",
+  "expect_all": [],
+  "expect_any": [
+   "scp",
+   "rsync"
+  ]
+ },
+ {
+  "id": 704,
+  "category": "cli_library",
+  "question": "How do I list all docker containers including stopped ones?",
+  "expect_all": [],
+  "expect_any": [
+   "ps -a",
+   "ps --all",
+   "ls -a"
+  ]
+ },
+ {
+  "id": 705,
+  "category": "general_fact",
+  "question": "Which ocean is the Mariana Trench in?",
+  "expect_all": [],
+  "expect_any": [
+   "Pacific"
+  ]
+ },
+ {
+  "id": 706,
+  "category": "how_why",
+  "question": "Why do onions make you cry?",
+  "expect_all": [],
+  "expect_any": [
+   "sulfur",
+   "sulphur",
+   "syn-propanethial",
+   "enzyme"
+  ]
+ },
+ {
+  "id": 707,
+  "category": "how_why",
+  "question": "How does a microwave oven heat food?",
+  "expect_all": [],
+  "expect_any": [
+   "water molecules"
+  ]
+ },
+ {
+  "id": 708,
+  "category": "multi_part",
+  "question": "What is the capital of Kazakhstan and what currency do they use?",
+  "expect_all": [
+   "Astana",
+   "tenge"
+  ],
+  "expect_any": []
+ },
+ {
+  "id": 709,
+  "category": "comparison",
+  "question": "Which is older, Oxford University or the Aztec Empire?",
+  "expect_all": [
+   "Oxford"
+  ],
+  "expect_any": [
+   "1096",
+   "1428",
+   "1325"
+  ]
+ },
+ {
+  "id": 710,
+  "category": "comparison",
+  "question": "Difference between Python list and tuple",
+  "expect_all": [
+   "tuple",
+   "list"
+  ],
+  "expect_any": [
+   "immutable",
+   "mutable"
+  ]
+ },
+ {
+  "id": 711,
+  "category": "office_holder",
+  "question": "Who is the Dutch prime minister?",
+  "expect_all": [],
+  "expect_any": [
+   "Jetten"
+  ],
+  "time_varying": true
+ },
+ {
+  "id": 712,
+  "category": "office_holder",
+  "question": "Who is the administrator of NASA?",
+  "expect_all": [],
+  "expect_any": [
+   "Isaacman"
+  ],
+  "time_varying": true
+ },
+ {
+  "id": 713,
+  "category": "news",
+  "question": "Tell me the biggest stories in technology right now",
+  "expect_all": [
+   "published"
+  ],
+  "expect_any": [],
+  "time_varying": true
+ },
+ {
+  "id": 714,
+  "category": "news",
+  "question": "what's happening with climate change lately",
+  "expect_all": [
+   "published"
+  ],
+  "expect_any": [
+   "climate"
+  ],
+  "time_varying": true
+ },
+ {
+  "id": 715,
+  "category": "weather",
+  "question": "What's the weather like in Nairobi today?",
+  "expect_all": [
+   "Nairobi"
+  ],
+  "expect_any": [
+   "°C"
+  ],
+  "time_varying": true
+ },
+ {
+  "id": 716,
+  "category": "time_fx",
+  "question": "how much is 1 Swiss franc in US dollars",
+  "expect_all": [
+   "USD"
+  ],
+  "expect_any": [
+   "1 CHF"
+  ],
+  "time_varying": true
+ },
+ {
+  "id": 717,
+  "category": "version",
+  "question": "current Ubuntu version",
+  "expect_all": [],
+  "expect_any": [
+   "26.04",
+   "26.10"
+  ],
+  "time_varying": true
+ },
+ {
+  "id": 718,
+  "category": "price",
+  "question": "GitHub Copilot Pro price per month",
+  "expect_all": [],
+  "expect_any": [
+   "$10"
+  ],
+  "time_varying": true
+ },
+ {
+  "id": 719,
+  "category": "niche_fact",
+  "question": "What is the deepest canyon in the Americas found in Peru?",
+  "expect_all": [],
+  "expect_any": [
+   "Cotahuasi",
+   "Colca"
+  ]
+ },
+ {
+  "id": 720,
+  "category": "niche_fact",
+  "question": "What is a group of porcupines called?",
+  "expect_all": [],
+  "expect_any": [
+   "prickle"
+  ]
+ }
+]

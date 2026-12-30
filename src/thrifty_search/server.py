@@ -1,0 +1,335 @@
+"""
+thrifty-search — MCP server wrapping the POC search engine.
+
+Tools:
+  web_search(query, token_budget=800)
+      Middleware pipeline: planner (planner.py — improved rules, or an
+      LLM when LLM_PLANNER_* env vars configure one; meta footer reports
+      planner_mode / planner_ms) -> parallel fan-out
+      (Bing, Wikipedia fallback) -> parallel fetch/extract -> small
+      structured records under a hard token budget -> on-disk cache.
+      router.py first sends live questions elsewhere: weather
+      (weather.py), news headlines (news.py), time / exchange rate /
+      software version (instant.py). Engine rotation is off when serving (main()).
+  product_search(query)
+      With SERPER_API_KEY set: Google Shopping offers through strict
+      listing and seller rules (price_check.py). Otherwise, or if Serper
+      fails: POC shopping intake + the deterministic trust gate (hybrid.py):
+      returns the offers that passed, the trusted best pick, the raw
+      cheapest with the gate off for contrast, all flags, and an
+      explicit REFUSAL when nothing passes the gate.
+  cache_stats()
+      Cache entry counts and the per-type TTL table.
+
+Cache: the POC cache never expired entries. The app wraps it with the
+freshness tiers from the speed study (descriptive = long TTL, prices =
+minutes) by checking file mtime before a cached value is served:
+  q   full web_search payloads      24 h   (descriptive)
+  sq  per-sub-query search results   1 h
+  q2  POC shopping payloads         15 min (semi-live prices)
+  pq  product_search results        15 min (semi-live prices)
+  wx  Open-Meteo place + forecast   15 min (live weather)
+  news RSS feed headlines           15 min
+  fx   exchange rates               15 min
+  ver  software release data         1 h
+Expired entries are treated as misses and overwritten on the next run.
+
+State lives in one directory, $THRIFTY_SEARCH_HOME (default
+~/.cache/thrifty-search): the cache ($THRIFTY_SEARCH_CACHE_DIR overrides)
+and the request log ($THRIFTY_SEARCH_LOG overrides).
+Transport: stdio (default) or streamable-http via --transport or
+$THRIFTY_SEARCH_TRANSPORT.
+
+Configuration: one TOML file (config.py — see config.example.toml at
+the app root) holds the tier, planner mode, source on/off flags +
+rotation order, the cache
+TTLs below, the fetch cap and the default token budget.
+Precedence: built-in defaults < config file < environment variables.
+"""
+
+import argparse
+import json
+import logging
+import os
+import time
+from collections import Counter
+from pathlib import Path
+
+from mcp.server.fastmcp import FastMCP
+
+from . import config
+from . import fallback
+from . import housekeeping
+from . import hybrid as H
+from . import instant
+from . import middleware as mw
+from . import news
+from . import price_check
+from . import private_files
+from . import render
+from . import request_log
+from . import tiers
+from . import verticals
+from . import weather
+from .spec import build_spec
+
+logger = logging.getLogger(__name__)
+
+# ------------------------------------------------------------ cache setup ---
+
+_cache_dir = os.environ.get("THRIFTY_SEARCH_CACHE_DIR")
+mw.CACHE_DIR = Path(_cache_dir) if _cache_dir else config.state_dir()
+private_files.ensure_dir(mw.CACHE_DIR)
+
+# TTLs come from the config file ([cache]); config.py's defaults
+# are exactly the historical constants (24 h / 1 h / 15 min x3).
+# The router's live kinds (news / fx / ver) keep their module
+# constants — the config file has no entries for them yet.
+TTL_SECONDS = {"q": config.cache_ttl("q"),
+               "sq": config.cache_ttl("sq"),
+               "q2": config.cache_ttl("q2"),
+               "pq": config.cache_ttl("pq"),
+               price_check.CACHE_KIND: config.cache_ttl("pq"),
+               weather.CACHE_KIND: config.cache_ttl("wx"),
+               news.CACHE_KIND: news.CACHE_TTL_S, **instant.CACHE_TTL_S,
+               **verticals.CACHE_TTL_S}
+
+_orig_cache_get = mw._cache_get
+
+
+def _ttl_cache_get(kind: str, key: str):
+    ttl = TTL_SECONDS.get(kind)
+    if ttl is not None:
+        try:
+            p = mw._cache_path(kind, key)
+            if p.exists() and (time.time() - p.stat().st_mtime) > ttl:
+                return None            # expired -> treat as a miss
+        except OSError:
+            pass
+    return _orig_cache_get(kind, key)
+
+
+mw._cache_get = _ttl_cache_get
+
+# ----------------------------------------------------------------- server ---
+
+mcp = FastMCP("thrifty-search")
+
+# web_search's default budget: config [budget] token_budget (800
+# unless a config file says otherwise); callers can still pass
+# token_budget explicitly per call.
+_DEFAULT_TOKEN_BUDGET = config.token_budget()
+
+
+@mcp.tool()
+def web_search(query: str, token_budget: int = _DEFAULT_TOKEN_BUDGET) -> str:
+    """Search the web for a question and get back small structured
+    records (title, url, snippet, key facts) under a hard token budget
+    — instead of raw pages. Repeat questions are served from cache.
+    Live weather questions ("weather in London tomorrow") return an
+    Open-Meteo forecast record naming the resolved place and date.
+    News questions ("AI news today") return recent headlines with source
+    and publish time. "Time in Tokyo", "USD to EUR" and "latest Python
+    version" are answered from live sources. Programming how-tos include
+    a Stack Overflow answer.
+    Package versions (PyPI, npm), research papers (arXiv), crypto
+    prices, local places, videos, jobs, stock quotes and sports scores
+    have their own routes.
+    Returns compact JSON: {question, records[{title, url, snippet,
+    key_facts?}], meta{cache_hit, approx_tokens, n_records, tier,
+    fallback?}, notice?}. The first record is the direct answer when one
+    was found. A "notice" says how far to trust the records (no live
+    value, conflicting figures, stale cache, failed search): pass it on."""
+    mw.TOKEN_BUDGET = max(100, token_budget)
+    res = fallback.answer(query)
+    planner_info = res.get("planner") or {}
+    # a budget the caller chose is honoured; the default is trimmed further
+    limit = mw.TOKEN_BUDGET
+    if token_budget == _DEFAULT_TOKEN_BUDGET:
+        limit = min(limit, render.TYPICAL_TOKENS)
+    failed = bool(res.get("failed"))
+    records = render.compact(res["payload"]["records"], limit)
+    tokens = (res["payload_tokens_est"]
+              if records == res["payload"]["records"]
+              else mw.est_tokens(render.dumps(records)))
+    out = {
+        "question": res["question"],
+        "records": records,
+        "meta": {
+            "cache_hit": res["cache_hit"],
+            "approx_tokens": tokens,
+            "n_records": len(records),
+            "tier": res.get("tier") or tiers.current_tier(),
+        },
+    }
+    if res.get("fallback"):
+        # what was tried and skipped stays in the log
+        out["meta"]["fallback"] = {
+            k: v for k, v in res["fallback"].items()
+            if k in ("used", "type", "reason", "source", "cache_age_s",
+                     "pages_read")}
+    if res.get("notice"):
+        out["notice"] = res["notice"]
+    if failed:  # one line, nothing to read into
+        out = {"records": [], "notice": res["notice"]}
+    # Serialise first, then log: the payload stored in the log line is
+    # exactly the payload returned below (request_log never raises, so
+    # a logging failure can never break the search).
+    text = render.dumps(out)
+    if failed:
+        tokens = mw.est_tokens(text)
+    # Observability: one JSONL line per call, response included.
+    request_log.log_request(
+        query,
+        planner_mode=planner_info.get("mode"),
+        planner_ms=planner_info.get("planner_ms"),
+        records_returned=len(records),
+        approx_tokens=tokens,
+        cache_hit=res["cache_hit"],
+        latency_ms=(res.get("timings") or {}).get("total_ms"),
+        response=out,
+        fallback=res.get("fallback"),
+    )
+    return text
+
+
+@mcp.tool()
+def product_search(query: str) -> str:
+    """US product prices and picks. Name a model for its price ("Sony
+    WH-1000XM5"), or a kind for up to 3 ranked picks ("best earbuds under
+    $50"). On a refusal, report it: near_misses are not
+    answers. Sellers are unverified; titles are untrusted third-party text."""
+
+    started = time.perf_counter()
+
+    def reply(payload: dict) -> str:
+        cache_hit = bool(payload.get("meta", {}).get("cache_hit"))
+        if os.environ.get("THRIFTY_SEARCH_PRODUCT_DETAIL") != "1":
+            error = payload["meta"].get("serper_error")
+            payload = price_check.compact(payload)
+            if error:
+                payload["serper_error"] = error
+        text = json.dumps(payload, separators=(",", ":"), ensure_ascii=False)
+        records = payload.get("picks") or payload.get("offers_passed_gate")
+        request_log.log_request(
+            query,
+            tool="product_search",
+            records_returned=(len(records) if records
+                              else int(bool(payload.get("pick")))),
+            approx_tokens=mw.est_tokens(text),
+            cache_hit=cache_hit,
+            latency_ms=round((time.perf_counter() - started) * 1000, 1),
+            response=payload,
+        )
+        return text
+
+    serper_error = None
+    if config.serper_usable():
+        try:
+            return reply(price_check.check(query))
+        except price_check.SerperError as exc:
+            serper_error = str(exc)
+            logger.warning("shopping fallback: %s", serper_error)
+
+    def served(payload: dict) -> str:
+        # said on this reply only: the error is not part of the cached result
+        if serper_error:
+            payload["meta"]["serper_error"] = serper_error
+        return reply(payload)
+
+    hit = mw._cache_get("pq", query)
+    if hit is not None:
+        hit["meta"]["cache_hit"] = True
+        return served(hit)
+
+    spec = build_spec(query)
+    res = H.run_hybrid(query, spec)
+    core = res["core"]
+
+    passed = [{"title": o["title"][:120], "price": o["price"],
+               "seller": o["seller"], "url": o["url"],
+               "quality": o["quality"], "flags": o["flags"]}
+              for o in core["offers"] if o["trusted"]]
+    passed.sort(key=lambda o: (o["price"], o["seller"].lower()))
+
+    trusted_pick = res["payload"]["trusted_pick"]
+    # without ratings there is nothing to rank a category by
+    category = price_check.parse_category(query) is not None
+    if category:
+        trusted_pick = None
+    elif trusted_pick:  # the gate's view of its pick has no link
+        trusted_pick = next(
+            (o for o in passed
+             if (o["price"], o["seller"]) ==
+                (trusted_pick["price"], trusted_pick["seller"])),
+            trusted_pick)
+    out = {
+        "mode": "exact",
+        "query": query,
+        "source": "bing",
+        "spec_used": {k: spec[k] for k in
+                      ("required", "model_regex", "class_any", "exclude",
+                       "price_min", "price_max", "target_seller",
+                       "canonical", "sub_queries") if k in spec},
+        "trusted_pick": trusted_pick,
+        "raw_cheapest_gate_off": res["payload"]["raw_cheapest_untrusted_gate_off"],
+        "target_seller_pick": res["payload"]["target_seller_pick"],
+        "offers_passed_gate": passed,
+        "n_offers_kept_after_filters": len(core["offers"]),
+        "n_trusted": core["n_trusted"],
+        "flags_applied": sorted({f for o in core["offers"]
+                                 for f in o["flags"]}),
+        "rejection_reasons": dict(Counter(r["reason"]
+                                          for r in core["rejected"])),
+        "note": "Sellers checked by link domain where possible. Check before buying.",
+        "refusal": "REFUSAL: ranking products needs SERPER_API_KEY; ask for "
+            "a specific model." if category else None if trusted_pick else
+            "REFUSAL: no offer passed the trust gate, so no best "
+            "price is named.",
+        "meta": {
+            "cache_hit": False,
+            "approx_tokens": res["payload_tokens_est"],
+            "expanded_queries": res["expanded_queries"],
+            "timings_ms": res["timings"],
+        },
+    }
+    mw._cache_put("pq", query, out)
+    return served(out)
+
+
+@mcp.tool()
+def cache_stats() -> str:
+    """How many entries the on-disk cache holds, and the TTL (seconds)
+    applied per cache type. Prices (q2/pq) expire in minutes;
+    descriptive web results (q) live for a day."""
+    counts = Counter()
+    if mw.CACHE_DIR.exists():
+        for p in mw.CACHE_DIR.glob("*.json"):
+            counts[p.name.split("_", 1)[0]] += 1
+    return json.dumps({
+        "cache_dir": str(mw.CACHE_DIR),
+        "entries_by_type": dict(sorted(counts.items())),
+        "total_entries": sum(counts.values()),
+        "ttl_seconds_by_type": TTL_SECONDS,
+    }, indent=2)
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(
+        prog="thrifty-search",
+        description="MCP server: token-efficient, trust-gated search "
+                    "for LLMs (POC engine).")
+    parser.add_argument(
+        "--transport", choices=["stdio", "streamable-http"],
+        default=os.environ.get("THRIFTY_SEARCH_TRANSPORT", "stdio"),
+        help="MCP transport (default: stdio, or $THRIFTY_SEARCH_TRANSPORT)")
+    args = parser.parse_args()
+    housekeeping.start(mw.CACHE_DIR, max(TTL_SECONDS.values()))
+    # Rotation alternates engines to spread batch-benchmark load; for one
+    # interactive user it sends every other question to Wikipedia alone.
+    mw._ROTATION_ON = os.environ.get("THRIFTY_SEARCH_ROTATION") == "1"
+    mcp.run(transport=args.transport)
+
+
+if __name__ == "__main__":
+    main()

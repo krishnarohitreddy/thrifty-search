@@ -1,0 +1,216 @@
+[
+ {
+  "id": 201,
+  "category": "coding",
+  "question": "How to remove a file from git tracking but keep it on disk",
+  "expect_all": [],
+  "expect_any": [
+   "--cached"
+  ]
+ },
+ {
+  "id": 202,
+  "category": "coding",
+  "question": "ModuleNotFoundError: No module named 'yaml' - which package do I install?",
+  "expect_all": [],
+  "expect_any": [
+   "pyyaml",
+   "PyYAML"
+  ]
+ },
+ {
+  "id": 203,
+  "category": "coding",
+  "question": "How do I center a div horizontally and vertically with CSS?",
+  "expect_all": [],
+  "expect_any": [
+   "justify-content",
+   "place-items",
+   "place-content"
+  ]
+ },
+ {
+  "id": 204,
+  "category": "cli_library",
+  "question": "How do I see which process is listening on port 8080 on my mac?",
+  "expect_all": [],
+  "expect_any": [
+   "lsof"
+  ]
+ },
+ {
+  "id": 205,
+  "category": "general_fact",
+  "question": "What is the smallest country in the world by area?",
+  "expect_all": [],
+  "expect_any": [
+   "Vatican"
+  ]
+ },
+ {
+  "id": 206,
+  "category": "how_why",
+  "question": "Why does salt melt ice on roads?",
+  "expect_all": [],
+  "expect_any": [
+   "freezing point"
+  ]
+ },
+ {
+  "id": 207,
+  "category": "how_why",
+  "question": "How does a vaccine train the immune system?",
+  "expect_all": [],
+  "expect_any": [
+   "antibod",
+   "memory"
+  ]
+ },
+ {
+  "id": 208,
+  "category": "multi_part",
+  "question": "When was the Eiffel Tower completed and how tall is it?",
+  "expect_all": [
+   "1889"
+  ],
+  "expect_any": [
+   "330",
+   "300 m",
+   "312"
+  ]
+ },
+ {
+  "id": 209,
+  "category": "comparison",
+  "question": "Is Mercury or Venus hotter?",
+  "expect_all": [
+   "Venus"
+  ],
+  "expect_any": [
+   "464",
+   "465",
+   "867",
+   "hottest"
+  ]
+ },
+ {
+  "id": 210,
+  "category": "comparison",
+  "question": "git merge vs git rebase: what's the difference?",
+  "expect_all": [
+   "rebase",
+   "merge"
+  ],
+  "expect_any": [
+   "history",
+   "commit"
+  ]
+ },
+ {
+  "id": 211,
+  "category": "office_holder",
+  "question": "Who is the current chair of the Federal Reserve?",
+  "expect_all": [],
+  "expect_any": [
+   "Warsh"
+  ],
+  "time_varying": true
+ },
+ {
+  "id": 212,
+  "category": "office_holder",
+  "question": "Who's the mayor of New York City?",
+  "expect_all": [],
+  "expect_any": [
+   "Mamdani"
+  ],
+  "time_varying": true
+ },
+ {
+  "id": 213,
+  "category": "news",
+  "question": "Any updates on the war in Gaza?",
+  "expect_all": [
+   "published"
+  ],
+  "expect_any": [
+   "Gaza"
+  ],
+  "time_varying": true
+ },
+ {
+  "id": 214,
+  "category": "news",
+  "question": "what happened with OpenAI this week",
+  "expect_all": [
+   "published",
+   "OpenAI"
+  ],
+  "expect_any": [],
+  "time_varying": true
+ },
+ {
+  "id": 215,
+  "category": "weather",
+  "question": "how cold is it going to be in Chicago tonight",
+  "expect_all": [
+   "Chicago"
+  ],
+  "expect_any": [
+   "°F"
+  ],
+  "time_varying": true
+ },
+ {
+  "id": 216,
+  "category": "time_fx",
+  "question": "What time is it in Mumbai right now?",
+  "expect_all": [
+   "Kolkata"
+  ],
+  "expect_any": [
+   "+05:30"
+  ],
+  "time_varying": true
+ },
+ {
+  "id": 217,
+  "category": "version",
+  "question": "latest nodejs LTS version",
+  "expect_all": [],
+  "expect_any": [
+   "26.",
+   "24."
+  ],
+  "time_varying": true
+ },
+ {
+  "id": 218,
+  "category": "price",
+  "question": "What is the annual price of a Costco Gold Star membership?",
+  "expect_all": [],
+  "expect_any": [
+   "$65"
+  ],
+  "time_varying": true
+ },
+ {
+  "id": 219,
+  "category": "niche_fact",
+  "question": "What is the fear of long words called?",
+  "expect_all": [],
+  "expect_any": [
+   "hippopotomonstrosesquip",
+   "sesquipedalophobia"
+  ]
+ },
+ {
+  "id": 220,
+  "category": "niche_fact",
+  "question": "Which country has a flag that is not rectangular or square?",
+  "expect_all": [
+   "Nepal"
+  ],
+  "expect_any": []
+ }
+]

@@ -1,0 +1,557 @@
+[
+ {
+  "id": 951,
+  "category": "multi_part",
+  "question": "What is the capital of Myanmar and what is its currency?",
+  "expect_all": [
+   "Naypyidaw",
+   "Naypyitaw"
+  ],
+  "expect_any": [
+   "kyat"
+  ]
+ },
+ {
+  "id": 952,
+  "category": "multi_part",
+  "question": "What is the capital of Sri Lanka and what is its currency?",
+  "expect_all": [
+   "rupee"
+  ],
+  "expect_any": [
+   "Kotte",
+   "Colombo",
+   "Sri Jayawardenepura"
+  ]
+ },
+ {
+  "id": 953,
+  "category": "multi_part",
+  "question": "Who wrote the novel Dracula and in what year was it published?",
+  "expect_all": [
+   "Stoker"
+  ],
+  "expect_any": [
+   "1897"
+  ]
+ },
+ {
+  "id": 954,
+  "category": "multi_part",
+  "question": "What is the largest country in Africa by area and what is its capital?",
+  "expect_all": [
+   "Algeria"
+  ],
+  "expect_any": [
+   "Algiers"
+  ]
+ },
+ {
+  "id": 955,
+  "category": "multi_part",
+  "question": "Who was the first person to orbit the Earth and in what year did he do it?",
+  "expect_all": [
+   "Gagarin"
+  ],
+  "expect_any": [
+   "1961"
+  ]
+ },
+ {
+  "id": 956,
+  "category": "multi_part",
+  "question": "What is the main ingredient in the Spanish dish paella and in which region of Spain did it originate?",
+  "expect_all": [
+   "rice"
+  ],
+  "expect_any": [
+   "Valencia"
+  ]
+ },
+ {
+  "id": 957,
+  "category": "multi_part",
+  "question": "What is the second-largest island in the Caribbean and which two countries share it?",
+  "expect_all": [
+   "Hispaniola"
+  ],
+  "expect_any": [
+   "Dominican Republic",
+   "Haiti"
+  ]
+ },
+ {
+  "id": 958,
+  "category": "multi_part",
+  "question": "Who composed the opera Carmen and what was his nationality?",
+  "expect_all": [
+   "Bizet"
+  ],
+  "expect_any": [
+   "French",
+   "France"
+  ]
+ },
+ {
+  "id": 959,
+  "category": "multi_part",
+  "question": "What is the capital of Iceland and what is its currency?",
+  "expect_all": [
+   "Reykjavik",
+   "Reykjav\u00edk"
+  ],
+  "expect_any": [
+   "kr\u00f3na",
+   "krona"
+  ]
+ },
+ {
+  "id": 960,
+  "category": "multi_part",
+  "question": "Who discovered the planet Uranus and in what year did he discover it?",
+  "expect_all": [
+   "Herschel"
+  ],
+  "expect_any": [
+   "1781"
+  ]
+ },
+ {
+  "id": 961,
+  "category": "multi_part",
+  "question": "What is the largest species of penguin and on which continent does it live?",
+  "expect_all": [
+   "Emperor"
+  ],
+  "expect_any": [
+   "Antarctica"
+  ]
+ },
+ {
+  "id": 962,
+  "category": "multi_part",
+  "question": "Who became President of South Africa in 1994 and how many years had he spent in prison?",
+  "expect_all": [
+   "Mandela"
+  ],
+  "expect_any": [
+   "27",
+   "twenty-seven"
+  ]
+ },
+ {
+  "id": 963,
+  "category": "multi_part",
+  "question": "What is the capital of Bhutan and what is its currency?",
+  "expect_all": [
+   "Thimphu"
+  ],
+  "expect_any": [
+   "ngultrum"
+  ]
+ },
+ {
+  "id": 964,
+  "category": "multi_part",
+  "question": "Who sculpted the marble statue of David in Florence and in what century was it completed?",
+  "expect_all": [
+   "Michelangelo"
+  ],
+  "expect_any": [
+   "16th",
+   "sixteenth"
+  ]
+ },
+ {
+  "id": 965,
+  "category": "how_why",
+  "question": "Why do people have fingernails?",
+  "expect_all": [],
+  "expect_any": [
+   "protect",
+   "grip",
+   "fingertip",
+   "scratch",
+   "support"
+  ]
+ },
+ {
+  "id": 966,
+  "category": "how_why",
+  "question": "Why do you get pins and needles in a foot that has fallen asleep?",
+  "expect_all": [],
+  "expect_any": [
+   "nerve",
+   "blood",
+   "pressure",
+   "circulation",
+   "compressed"
+  ]
+ },
+ {
+  "id": 967,
+  "category": "how_why",
+  "question": "Why do dogs pant on hot days?",
+  "expect_all": [],
+  "expect_any": [
+   "cool",
+   "sweat",
+   "temperature",
+   "heat",
+   "evaporat"
+  ]
+ },
+ {
+  "id": 968,
+  "category": "how_why",
+  "question": "Why do people not feel the Earth spinning?",
+  "expect_all": [],
+  "expect_any": [
+   "constant",
+   "smooth",
+   "steady",
+   "atmosphere",
+   "same speed"
+  ]
+ },
+ {
+  "id": 969,
+  "category": "how_why",
+  "question": "Why do ants follow each other in long lines?",
+  "expect_all": [],
+  "expect_any": [
+   "pheromone",
+   "trail",
+   "scent",
+   "smell",
+   "chemical"
+  ]
+ },
+ {
+  "id": 970,
+  "category": "how_why",
+  "question": "Why do human beings have two eyes instead of one?",
+  "expect_all": [],
+  "expect_any": [
+   "depth",
+   "binocular",
+   "distance",
+   "three-dimensional",
+   "3D",
+   "perception"
+  ]
+ },
+ {
+  "id": 971,
+  "category": "how_why",
+  "question": "Why does hot air rise above cold air?",
+  "expect_all": [],
+  "expect_any": [
+   "less dense",
+   "density",
+   "expand",
+   "lighter",
+   "rises"
+  ]
+ },
+ {
+  "id": 972,
+  "category": "how_why",
+  "question": "Why can owls see so well in the dark?",
+  "expect_all": [],
+  "expect_any": [
+   "pupil",
+   "rod",
+   "reflect",
+   "large eyes",
+   "light"
+  ]
+ },
+ {
+  "id": 973,
+  "category": "how_why",
+  "question": "Why do people shiver when they are very cold?",
+  "expect_all": [],
+  "expect_any": [
+   "muscle",
+   "heat",
+   "warm",
+   "generate",
+   "contract"
+  ]
+ },
+ {
+  "id": 974,
+  "category": "how_why",
+  "question": "Why does the full Moon sometimes look much bigger when it is near the horizon?",
+  "expect_all": [],
+  "expect_any": [
+   "illusion",
+   "brain",
+   "compar",
+   "perceiv",
+   "trick"
+  ]
+ },
+ {
+  "id": 975,
+  "category": "science_facts",
+  "question": "How many sides does a hexagon have?",
+  "expect_all": [],
+  "expect_any": [
+   "six",
+   "6"
+  ]
+ },
+ {
+  "id": 976,
+  "category": "science_facts",
+  "question": "What is the chemical symbol for lead?",
+  "expect_all": [],
+  "expect_any": [
+   "Pb"
+  ]
+ },
+ {
+  "id": 977,
+  "category": "science_facts",
+  "question": "Which is the only mammal capable of true flight?",
+  "expect_all": [],
+  "expect_any": [
+   "bat"
+  ]
+ },
+ {
+  "id": 978,
+  "category": "science_facts",
+  "question": "How many minutes are there in one full week?",
+  "expect_all": [],
+  "expect_any": [
+   "10,080",
+   "10080"
+  ]
+ },
+ {
+  "id": 979,
+  "category": "science_facts",
+  "question": "What is the dense central core of an atom called?",
+  "expect_all": [],
+  "expect_any": [
+   "nucleus"
+  ]
+ },
+ {
+  "id": 980,
+  "category": "science_facts",
+  "question": "What is the name of the galaxy in which our solar system is located?",
+  "expect_all": [],
+  "expect_any": [
+   "Milky Way"
+  ]
+ },
+ {
+  "id": 981,
+  "category": "current_stable",
+  "question": "Who is the Prime Minister of Poland?",
+  "expect_all": [],
+  "expect_any": [
+   "Tusk",
+   "Donald Tusk"
+  ]
+ },
+ {
+  "id": 982,
+  "category": "current_stable",
+  "question": "Who is the Prime Minister of Italy?",
+  "expect_all": [],
+  "expect_any": [
+   "Meloni",
+   "Giorgia Meloni"
+  ]
+ },
+ {
+  "id": 983,
+  "category": "current_stable",
+  "question": "Who is the President of Argentina?",
+  "expect_all": [],
+  "expect_any": [
+   "Milei",
+   "Javier Milei"
+  ]
+ },
+ {
+  "id": 984,
+  "category": "current_stable",
+  "question": "Who is the President of Poland?",
+  "expect_all": [],
+  "expect_any": [
+   "Nawrocki",
+   "Karol Nawrocki"
+  ]
+ },
+ {
+  "id": 985,
+  "category": "current_stable",
+  "question": "Who is the Prime Minister of Spain?",
+  "expect_all": [],
+  "expect_any": [
+   "S\u00e1nchez",
+   "Sanchez",
+   "Pedro S\u00e1nchez",
+   "Pedro Sanchez"
+  ]
+ },
+ {
+  "id": 986,
+  "category": "sports_facts",
+  "question": "In which sport do competitors race around a velodrome?",
+  "expect_all": [],
+  "expect_any": [
+   "cycling",
+   "track cycling"
+  ]
+ },
+ {
+  "id": 987,
+  "category": "sports_facts",
+  "question": "How many players are there in a cricket team on the field?",
+  "expect_all": [],
+  "expect_any": [
+   "11",
+   "eleven"
+  ]
+ },
+ {
+  "id": 988,
+  "category": "sports_facts",
+  "question": "Approximately how many kilometres long is a marathon?",
+  "expect_all": [],
+  "expect_any": [
+   "42",
+   "42.195",
+   "42.2"
+  ]
+ },
+ {
+  "id": 989,
+  "category": "sports_facts",
+  "question": "Which sport is often called 'the beautiful game'?",
+  "expect_all": [],
+  "expect_any": [
+   "football",
+   "soccer"
+  ]
+ },
+ {
+  "id": 990,
+  "category": "sports_facts",
+  "question": "In a best-of-five-sets tennis match, how many sets must a player win to win the match?",
+  "expect_all": [],
+  "expect_any": [
+   "3",
+   "three"
+  ]
+ },
+ {
+  "id": 991,
+  "category": "history_dates",
+  "question": "In what year did the Second World War begin?",
+  "expect_all": [],
+  "expect_any": [
+   "1939"
+  ]
+ },
+ {
+  "id": 992,
+  "category": "history_dates",
+  "question": "Who was the first Emperor of Rome?",
+  "expect_all": [],
+  "expect_any": [
+   "Augustus"
+  ]
+ },
+ {
+  "id": 993,
+  "category": "history_dates",
+  "question": "In what year did Johannes Gutenberg develop his printing press?",
+  "expect_all": [],
+  "expect_any": [
+   "1440",
+   "1439",
+   "1440s",
+   "around 1440"
+  ]
+ },
+ {
+  "id": 994,
+  "category": "history_dates",
+  "question": "In what year did New Zealand become the first country in the world to grant women the vote?",
+  "expect_all": [],
+  "expect_any": [
+   "1893"
+  ]
+ },
+ {
+  "id": 995,
+  "category": "lead_word_traps",
+  "question": "A Bombay duck is not really a duck; what kind of animal is it?",
+  "expect_all": [],
+  "expect_any": [
+   "fish",
+   "lizardfish"
+  ]
+ },
+ {
+  "id": 996,
+  "category": "lead_word_traps",
+  "question": "A ladybird is not really a bird; what kind of animal is it?",
+  "expect_all": [],
+  "expect_any": [
+   "beetle",
+   "insect"
+  ]
+ },
+ {
+  "id": 997,
+  "category": "lead_word_traps",
+  "question": "A sea cucumber is not really a vegetable; what kind of animal is it?",
+  "expect_all": [],
+  "expect_any": [
+   "echinoderm",
+   "invertebrate",
+   "marine animal",
+   "sea star"
+  ]
+ },
+ {
+  "id": 998,
+  "category": "lead_word_traps",
+  "question": "A water bear is not really a bear; what kind of animal is it?",
+  "expect_all": [],
+  "expect_any": [
+   "tardigrade",
+   "microscopic",
+   "micro-animal",
+   "micro animal"
+  ]
+ },
+ {
+  "id": 999,
+  "category": "technology_facts",
+  "question": "What does the abbreviation HTTP stand for?",
+  "expect_all": [],
+  "expect_any": [
+   "HyperText Transfer Protocol",
+   "Hypertext Transfer Protocol"
+  ]
+ },
+ {
+  "id": 1000,
+  "category": "capitals_geography",
+  "question": "What is the capital of Croatia?",
+  "expect_all": [],
+  "expect_any": [
+   "Zagreb"
+  ]
+ }
+]

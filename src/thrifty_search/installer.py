@@ -1,0 +1,427 @@
+"""`./setup.sh`: install, register with Claude Code and replace its web search.
+
+Standard library only, and it must run on an older system Python, because it
+runs before anything is installed. Everything it changes is listed first and
+recorded in a state file, so `--uninstall` removes only what it added.
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import os
+import shutil
+import subprocess
+import sys
+import tempfile
+import time
+from pathlib import Path
+
+NAME = "thrifty-search"
+KEY = "SERPER_API_KEY"
+DENY = "WebSearch"
+STATE_FILE = "thrifty-search-setup.json"
+START = "<!-- thrifty-search:start -->"
+END = "<!-- thrifty-search:end -->"
+BLOCK = f"""{START}
+# Web search
+
+For web searches use the `thrifty-search` MCP server:
+`mcp__thrifty-search__web_search` and `mcp__thrifty-search__product_search`.
+The built-in WebSearch is turned off.
+{END}
+"""
+
+
+class SetupError(Exception):
+    """Setup cannot continue; the message says why and what to do."""
+
+
+def config_dir() -> Path:
+    env = os.environ.get("CLAUDE_CONFIG_DIR")
+    return Path(env).expanduser() if env else Path.home() / ".claude"
+
+
+def claude_json() -> Path:
+    """Where Claude Code keeps user-scope MCP servers."""
+    if os.environ.get("CLAUDE_CONFIG_DIR"):
+        return config_dir() / ".claude.json"
+    return Path.home() / ".claude.json"
+
+
+def read_json(path: Path) -> dict:
+    try:
+        text = path.read_text(encoding="utf-8")
+    except FileNotFoundError:
+        return {}
+    except (OSError, UnicodeDecodeError) as exc:
+        raise SetupError(f"cannot read {path}: {exc}") from exc
+    if not text.strip():
+        return {}
+    try:
+        data = json.loads(text)
+    except ValueError as exc:
+        raise SetupError(f"{path} is not valid JSON, so nothing was changed. "
+                         "Fix it and run again.") from exc
+    if not isinstance(data, dict):
+        raise SetupError(f"{path} does not hold a JSON object; not changed")
+    return data
+
+
+def read_settings(path: Path) -> dict:
+    data = read_json(path)
+    permissions = data.get("permissions", {})
+    if (not isinstance(permissions, dict)
+            or not isinstance(permissions.get("deny", []), list)):
+        raise SetupError(f"{path}: permissions.deny is not a list; not changed")
+    return data
+
+
+def read_text(path: Path) -> str:
+    try:
+        return path.read_text(encoding="utf-8")
+    except FileNotFoundError:
+        return ""
+    except (OSError, UnicodeDecodeError) as exc:
+        raise SetupError(f"cannot read {path}: {exc}") from exc
+
+
+def write_file(path: Path, text: str, backup: bool = True) -> None:
+    """Atomically write `text`, keeping the mode, a symlink and a backup."""
+    target = path.resolve()
+    target.parent.mkdir(parents=True, exist_ok=True)
+    mode = 0o600
+    if target.exists():
+        mode = target.stat().st_mode & 0o777
+        if backup:
+            stamp = time.strftime("%Y%m%d-%H%M%S")
+            copy = target.with_name(f"{target.name}.thrifty-backup-{stamp}")
+            if not copy.exists():
+                shutil.copy2(target, copy)
+                print(f"backup: {copy}")
+    fd, name = tempfile.mkstemp(dir=target.parent, suffix=".tmp")
+    temporary = Path(name)
+    try:
+        with os.fdopen(fd, "w", encoding="utf-8") as fh:
+            fh.write(text)
+        temporary.chmod(mode)
+        temporary.replace(target)
+    finally:
+        if temporary.exists():
+            temporary.unlink()
+
+
+def write_json(path: Path, data: dict, backup: bool = True) -> None:
+    write_file(path, json.dumps(data, indent=2, ensure_ascii=False) + "\n",
+               backup)
+
+
+def without_block(text: str, path: Path) -> str:
+    """`text` with our marked block removed."""
+    start = text.find(START)
+    if start < 0:
+        return text
+    end = text.find(END, start)
+    if end < 0:
+        raise SetupError(f"{path} has {START} without {END}; fix it first")
+    before, after = text[:start], text[end + len(END):].lstrip("\n")
+    if not after:
+        before = before.rstrip("\n") + "\n" if before.strip() else ""
+    return before + after
+
+
+def with_block(text: str, path: Path) -> str:
+    if START in text:
+        without_block(text, path)  # rejects a broken block
+        start, end = text.index(START), text.index(END) + len(END)
+        return text[:start] + BLOCK.rstrip("\n") + text[end:]
+    if not text:
+        return BLOCK
+    return text.rstrip("\n") + "\n\n" + BLOCK
+
+
+def run(*command: str) -> str:
+    """Run a command and return its output. Arguments may hold a key, so they
+    are never included in the error."""
+    done = subprocess.run(command, capture_output=True, text=True,
+                          check=False)
+    if done.returncode:
+        detail = (done.stderr or done.stdout).strip()
+        secret = os.environ.get(KEY)
+        if secret:
+            detail = detail.replace(secret, "***")
+        raise SetupError(f"`{Path(command[0]).name} {command[1]}` failed: "
+                         f"{detail}")
+    return done.stdout
+
+
+def package_tool() -> str:
+    for tool in ("uv", "pipx"):
+        if shutil.which(tool):
+            return tool
+    raise SetupError(
+        "neither uv nor pipx is installed. Install one, then run this again:\n"
+        "  uv:   https://docs.astral.sh/uv/getting-started/installation/\n"
+        "  pipx: https://pipx.pypa.io/stable/installation/")
+
+
+def bin_dir(tool: str) -> Path:
+    if tool == "uv":
+        return Path(run("uv", "tool", "dir", "--bin").strip())
+    return Path(run("pipx", "environment", "--value", "PIPX_BIN_DIR").strip())
+
+
+def is_installed(tool: str) -> bool:
+    listing = run("uv", "tool", "list") if tool == "uv" else run(
+        "pipx", "list", "--short")
+    return any(line.split()[:1] == [NAME] for line in listing.splitlines())
+
+
+def install_package(tool: str, repo: Path) -> None:
+    if tool == "uv":
+        run("uv", "tool", "install", "--force", "--reinstall",
+            "--python", ">=3.11", str(repo))
+    else:
+        run("pipx", "install", "--force", str(repo))
+
+
+def is_ours(entry: object) -> bool:
+    return (isinstance(entry, dict)
+            and isinstance(entry.get("command"), str)
+            and Path(entry["command"]).name == NAME)
+
+
+def user_entry() -> dict | None:
+    servers = read_json(claude_json()).get("mcpServers")
+    return servers.get(NAME) if isinstance(servers, dict) else None
+
+
+def other_search_servers() -> tuple[list[str], bool]:
+    """Names of other search servers, and whether a project overrides ours."""
+    data = read_json(claude_json())
+    projects = data.get("projects")
+    scopes = [data.get("mcpServers")]
+    local = []
+    if isinstance(projects, dict):
+        local = [p.get("mcpServers") for p in projects.values()
+                 if isinstance(p, dict)]
+    names = {name for servers in scopes + local if isinstance(servers, dict)
+             for name in servers if "search" in name.lower() and name != NAME}
+    overridden = any(isinstance(s, dict) and NAME in s for s in local)
+    return sorted(names), overridden
+
+
+def register(entry: dict) -> None:
+    """Make `entry` the user-scope server called thrifty-search."""
+    previous = user_entry()
+    if previous == entry:
+        return
+
+    def add(server: dict) -> None:
+        env = [f"{k}={v}" for k, v in (server.get("env") or {}).items()]
+        run("claude", "mcp", "add", "--scope", "user", NAME,
+            *(["--env", *env] if env else []), "--", server["command"],
+            *server.get("args", []))
+
+    if previous is not None:
+        run("claude", "mcp", "remove", "--scope", "user", NAME)
+    try:
+        add(entry)
+    except SetupError:
+        if previous is not None:
+            add(previous)
+        raise
+
+
+def confirm(question: str) -> bool:
+    try:
+        return input(f"{question} [y/N] ").strip().lower() in ("y", "yes")
+    except EOFError:
+        return False
+
+
+def install(args: argparse.Namespace, repo: Path) -> int:
+    settings_path = config_dir() / "settings.json"
+    memory_path = config_dir() / "CLAUDE.md"
+    state_path = config_dir() / STATE_FILE
+    # everything that could make us stop is checked before anything changes
+    settings = read_settings(settings_path)
+    memory = read_text(memory_path)
+    with_block(memory, memory_path)
+    state = read_json(state_path)
+    previous = user_entry()
+    if previous is not None and not is_ours(previous):
+        raise SetupError(f"an MCP server called {NAME} is registered that is "
+                         "not this program. Remove or rename it first.")
+    if not shutil.which("claude"):
+        raise SetupError("the `claude` command was not found. Install Claude "
+                         "Code first; nothing was changed.")
+    tool = package_tool()
+    command = str(bin_dir(tool) / NAME)
+    denied = DENY in settings.get("permissions", {}).get("deny", [])
+    others, overridden = other_search_servers()
+
+    print("Setup will:")
+    print(f"  1. install this repository with {tool} (command: {command})")
+    print(f"  2. register MCP server '{NAME}' with Claude Code, user scope"
+          + (" (replacing the current one)" if previous else ""))
+    print(f"  3. {'keep' if denied else 'add'} \"{DENY}\" in permissions.deny "
+          f"of {settings_path}\n     This turns OFF Claude's built-in web "
+          "search. WebFetch is not changed.")
+    print(f"  4. add a short block to {memory_path}")
+    print("Existing files are backed up. Undo with: ./setup.sh --uninstall")
+    if others:
+        print(f"Note: other search servers are registered and left as they "
+              f"are: {', '.join(others)}")
+    if overridden:
+        print(f"Note: a project has its own '{NAME}' entry, which takes "
+              "precedence there.")
+    if args.dry_run:
+        if os.environ.get(KEY):
+            print(f"{KEY} is set; you would be asked before it is stored.")
+        print("Dry run: nothing was changed.")
+        return 0
+    if not args.yes and not confirm("Continue?"):
+        print("Nothing was changed.")
+        return 1
+
+    env = dict((previous or {}).get("env") or {})
+    key = os.environ.get(KEY)
+    if key and not args.no_key:
+        print(f"{KEY} is set. It would be stored in PLAIN TEXT in "
+              f"{claude_json()}.")
+        if args.with_key or confirm("Store it there?"):
+            env[KEY] = key
+        else:
+            print("Key not stored.")
+
+    had_package = is_installed(tool)
+    install_package(tool, repo)
+    if not Path(command).exists():
+        raise SetupError(f"{command} is missing after the install")
+
+    # kept from the first run: a second run must not forget what was there
+    state.setdefault("added_deny", not denied)
+    state.setdefault("tool", None if had_package else tool)
+    state.setdefault("previous_command",
+                     previous["command"] if previous else None)
+    state.setdefault("created_settings", not settings_path.exists())
+    state.setdefault("created_memory", not memory_path.exists())
+    write_json(state_path, state, backup=False)
+
+    register({"type": "stdio", "command": command, "args": [], "env": env})
+
+    settings = read_settings(settings_path)
+    deny = settings.setdefault("permissions", {}).setdefault("deny", [])
+    if DENY not in deny:
+        deny.append(DENY)
+        write_json(settings_path, settings)
+    memory = read_text(memory_path)
+    updated = with_block(memory, memory_path)
+    if updated != memory:
+        write_file(memory_path, updated)
+
+    print("Done. Restart Claude Code to use it.")
+    print(f"Usage report: {bin_dir(tool) / (NAME + '-report')} --open")
+    return 0
+
+
+def uninstall(args: argparse.Namespace) -> int:
+    settings_path = config_dir() / "settings.json"
+    memory_path = config_dir() / "CLAUDE.md"
+    state_path = config_dir() / STATE_FILE
+    settings = read_settings(settings_path)
+    memory = read_text(memory_path)
+    cleaned = without_block(memory, memory_path)
+    state = read_json(state_path)
+    entry = user_entry()
+    deny = settings.get("permissions", {}).get("deny", [])
+    undeny = bool(state.get("added_deny")) and DENY in deny
+    previous = state.get("previous_command")
+    tool = state.get("tool")
+
+    steps = []
+    if undeny:
+        steps.append(f"turn Claude's built-in web search back on "
+                     f"({settings_path})")
+    if cleaned != memory:
+        steps.append(f"remove our block from {memory_path}")
+    if is_ours(entry):
+        steps.append(f"point the MCP server back at {previous}" if previous
+                     else f"remove the MCP server '{NAME}'")
+    if tool in ("uv", "pipx"):
+        steps.append(f"uninstall the {NAME} package with {tool}")
+    if not state and DENY in deny:
+        print(f"Note: no record that setup added \"{DENY}\" to the deny list, "
+              "so it is left there.")
+    if not steps:
+        print("Nothing to undo.")
+        return 0
+    print("Uninstall will:\n  - " + "\n  - ".join(steps))
+    if args.dry_run:
+        print("Dry run: nothing was changed.")
+        return 0
+    if not args.yes and not confirm("Continue?"):
+        print("Nothing was changed.")
+        return 1
+    if is_ours(entry) and not shutil.which("claude"):
+        raise SetupError("the `claude` command was not found; nothing changed")
+
+    if undeny:
+        deny.remove(DENY)
+        if not deny:
+            del settings["permissions"]["deny"]
+        if not settings["permissions"]:
+            del settings["permissions"]
+        if not settings and state.get("created_settings"):
+            settings_path.unlink()
+        else:
+            write_json(settings_path, settings)
+    if cleaned != memory:
+        if not cleaned and state.get("created_memory"):
+            memory_path.unlink()
+        else:
+            write_file(memory_path, cleaned)
+    if is_ours(entry):
+        if previous:
+            register({**entry, "command": previous})
+        else:
+            run("claude", "mcp", "remove", "--scope", "user", NAME)
+    if tool in ("uv", "pipx") and shutil.which(tool):
+        run(*((tool, "tool", "uninstall", NAME) if tool == "uv"
+              else (tool, "uninstall", NAME)))
+    if state_path.exists():
+        state_path.unlink()
+    print("Done. Restart Claude Code. Your search log and cache were kept.")
+    return 0
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(
+        prog="./setup.sh",
+        description="Install thrifty-search and use it for web search in "
+                    "Claude Code.")
+    parser.add_argument("--uninstall", action="store_true",
+                        help="undo what setup added")
+    parser.add_argument("--dry-run", action="store_true",
+                        help="only show what would change")
+    parser.add_argument("--yes", action="store_true",
+                        help="do not ask before changing (the API key is "
+                             "still asked about)")
+    key = parser.add_mutually_exclusive_group()
+    key.add_argument("--with-key", action="store_true",
+                     help=f"store {KEY} in Claude's config without asking")
+    key.add_argument("--no-key", action="store_true",
+                     help=f"never store {KEY}")
+    args = parser.parse_args(argv)
+    try:
+        if args.uninstall:
+            return uninstall(args)
+        return install(args, Path(__file__).resolve().parents[2])
+    except (SetupError, OSError) as exc:
+        print(f"error: {exc}", file=sys.stderr)
+        return 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())

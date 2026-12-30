@@ -1,0 +1,267 @@
+[
+ {
+  "id": 476,
+  "category": "multi_part",
+  "question": "Who wrote The Divine Comedy and in which country was he born?",
+  "expect_all": [
+   "Dante"
+  ],
+  "expect_any": [
+   "Italy",
+   "Italian",
+   "Florence"
+  ]
+ },
+ {
+  "id": 477,
+  "category": "multi_part",
+  "question": "What is the capital of Sweden and what is its currency?",
+  "expect_all": [
+   "Stockholm"
+  ],
+  "expect_any": [
+   "krona"
+  ]
+ },
+ {
+  "id": 478,
+  "category": "multi_part",
+  "question": "Who wrote the play Hamlet and in which town was he born?",
+  "expect_all": [
+   "Shakespeare"
+  ],
+  "expect_any": [
+   "Stratford"
+  ]
+ },
+ {
+  "id": 479,
+  "category": "multi_part",
+  "question": "What is the deepest ocean trench in the world and in which ocean is it located?",
+  "expect_all": [
+   "Mariana"
+  ],
+  "expect_any": [
+   "Pacific"
+  ]
+ },
+ {
+  "id": 480,
+  "category": "multi_part",
+  "question": "Who composed the symphony known as From the New World and what was his nationality?",
+  "expect_all": [],
+  "expect_any": [
+   "Dvo\u0159\u00e1k",
+   "Dvorak",
+   "Czech",
+   "Bohemian"
+  ]
+ },
+ {
+  "id": 481,
+  "category": "multi_part",
+  "question": "Which element has the chemical symbol Co and what is its atomic number?",
+  "expect_all": [
+   "cobalt"
+  ],
+  "expect_any": [
+   "27"
+  ]
+ },
+ {
+  "id": 482,
+  "category": "multi_part",
+  "question": "Who was the first person to swim across the English Channel and in what year did he do it?",
+  "expect_all": [
+   "Webb"
+  ],
+  "expect_any": [
+   "1875"
+  ]
+ },
+ {
+  "id": 483,
+  "category": "multi_part",
+  "question": "Who is credited with founding modern nursing and in which city was she born?",
+  "expect_all": [
+   "Nightingale"
+  ],
+  "expect_any": [
+   "Florence",
+   "Italy"
+  ]
+ },
+ {
+  "id": 484,
+  "category": "how_why",
+  "question": "Why do we see different stars in the sky at different times of the year?",
+  "expect_all": [],
+  "expect_any": [
+   "orbit",
+   "revolution",
+   "night side",
+   "Earth moves"
+  ]
+ },
+ {
+  "id": 485,
+  "category": "how_why",
+  "question": "How do dolphins sleep without drowning?",
+  "expect_all": [],
+  "expect_any": [
+   "half",
+   "hemisphere",
+   "one side"
+  ]
+ },
+ {
+  "id": 486,
+  "category": "how_why",
+  "question": "Why does a cork float on water?",
+  "expect_all": [],
+  "expect_any": [
+   "density",
+   "less dense",
+   "buoyant",
+   "buoyancy"
+  ]
+ },
+ {
+  "id": 487,
+  "category": "how_why",
+  "question": "How do bees help flowering plants to reproduce?",
+  "expect_all": [],
+  "expect_any": [
+   "pollination",
+   "pollen",
+   "fertilisation",
+   "fertilization"
+  ]
+ },
+ {
+  "id": 488,
+  "category": "how_why",
+  "question": "Why do humans blink their eyes?",
+  "expect_all": [],
+  "expect_any": [
+   "moisture",
+   "lubricate",
+   "protect",
+   "debris",
+   "clean"
+  ]
+ },
+ {
+  "id": 489,
+  "category": "how_why",
+  "question": "How does a television remote control send signals to the television?",
+  "expect_all": [],
+  "expect_any": [
+   "infrared",
+   "infra-red"
+  ]
+ },
+ {
+  "id": 490,
+  "category": "science_facts",
+  "question": "What is the chemical formula for common table salt?",
+  "expect_all": [],
+  "expect_any": [
+   "NaCl"
+  ]
+ },
+ {
+  "id": 491,
+  "category": "science_facts",
+  "question": "How many wings does a bee have?",
+  "expect_all": [],
+  "expect_any": [
+   "four",
+   "two pairs"
+  ]
+ },
+ {
+  "id": 492,
+  "category": "science_facts",
+  "question": "Which subatomic particle carries a negative electric charge?",
+  "expect_all": [],
+  "expect_any": [
+   "electron"
+  ]
+ },
+ {
+  "id": 493,
+  "category": "current_stable",
+  "question": "Who is the President of the World Bank?",
+  "expect_all": [],
+  "expect_any": [
+   "Banga",
+   "Ajay Banga"
+  ]
+ },
+ {
+  "id": 494,
+  "category": "current_stable",
+  "question": "Who is the Secretary-General of NATO?",
+  "expect_all": [],
+  "expect_any": [
+   "Rutte",
+   "Mark Rutte"
+  ]
+ },
+ {
+  "id": 495,
+  "category": "sports_facts",
+  "question": "How many players are on a curling team?",
+  "expect_all": [],
+  "expect_any": [
+   "four",
+   "4"
+  ]
+ },
+ {
+  "id": 496,
+  "category": "sports_facts",
+  "question": "In golf, what is a score of one stroke under par on a hole called?",
+  "expect_all": [],
+  "expect_any": [
+   "birdie"
+  ]
+ },
+ {
+  "id": 497,
+  "category": "history_dates",
+  "question": "In what year was the Sputnik 1 satellite launched?",
+  "expect_all": [],
+  "expect_any": [
+   "1957"
+  ]
+ },
+ {
+  "id": 498,
+  "category": "history_dates",
+  "question": "Who was the first Roman emperor to convert to Christianity?",
+  "expect_all": [],
+  "expect_any": [
+   "Constantine"
+  ]
+ },
+ {
+  "id": 499,
+  "category": "lead_word_traps",
+  "question": "A swallow is a type of what animal?",
+  "expect_all": [],
+  "expect_any": [
+   "bird"
+  ]
+ },
+ {
+  "id": 500,
+  "category": "lead_word_traps",
+  "question": "An ocean current is a continuous flow of what?",
+  "expect_all": [],
+  "expect_any": [
+   "water"
+  ]
+ }
+]

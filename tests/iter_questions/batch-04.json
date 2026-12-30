@@ -1,0 +1,212 @@
+[
+ {
+  "id": 401,
+  "category": "coding",
+  "question": "How do I kill a process by name in Linux?",
+  "expect_all": [],
+  "expect_any": [
+   "pkill",
+   "killall"
+  ]
+ },
+ {
+  "id": 402,
+  "category": "coding",
+  "question": "KeyError in Python dictionary how to avoid it",
+  "expect_all": [],
+  "expect_any": [
+   ".get(",
+   "defaultdict"
+  ]
+ },
+ {
+  "id": 403,
+  "category": "coding",
+  "question": "How can I check if a string contains a substring in JavaScript?",
+  "expect_all": [],
+  "expect_any": [
+   "includes(",
+   "indexOf"
+  ]
+ },
+ {
+  "id": 404,
+  "category": "cli_library",
+  "question": "How to create a virtual environment with uv?",
+  "expect_all": [
+   "uv venv"
+  ],
+  "expect_any": []
+ },
+ {
+  "id": 405,
+  "category": "general_fact",
+  "question": "What is the boiling point of nitrogen in Celsius?",
+  "expect_all": [],
+  "expect_any": [
+   "-195",
+   "−195"
+  ]
+ },
+ {
+  "id": 406,
+  "category": "how_why",
+  "question": "Why does soap remove grease?",
+  "expect_all": [],
+  "expect_any": [
+   "micelle",
+   "hydrophobic"
+  ]
+ },
+ {
+  "id": 407,
+  "category": "how_why",
+  "question": "How does an induction cooktop heat a pan?",
+  "expect_all": [],
+  "expect_any": [
+   "eddy current",
+   "magnetic field"
+  ]
+ },
+ {
+  "id": 408,
+  "category": "multi_part",
+  "question": "Who painted The Starry Night and in which museum does it hang?",
+  "expect_all": [
+   "Gogh"
+  ],
+  "expect_any": [
+   "Museum of Modern Art",
+   "MoMA"
+  ]
+ },
+ {
+  "id": 409,
+  "category": "comparison",
+  "question": "Which is taller, K2 or Kangchenjunga?",
+  "expect_all": [],
+  "expect_any": [
+   "8,611",
+   "8611",
+   "8,586",
+   "8586"
+  ]
+ },
+ {
+  "id": 410,
+  "category": "comparison",
+  "question": "How is a crocodile different from an alligator?",
+  "expect_all": [],
+  "expect_any": [
+   "snout"
+  ]
+ },
+ {
+  "id": 411,
+  "category": "office_holder",
+  "question": "who is mexico's president now",
+  "expect_all": [],
+  "expect_any": [
+   "Sheinbaum"
+  ],
+  "time_varying": true
+ },
+ {
+  "id": 412,
+  "category": "office_holder",
+  "question": "Who is the CEO of Disney?",
+  "expect_all": [],
+  "expect_any": [
+   "D'Amaro",
+   "D’Amaro"
+  ],
+  "time_varying": true
+ },
+ {
+  "id": 413,
+  "category": "news",
+  "question": "breaking news about China",
+  "expect_all": [
+   "published",
+   "China"
+  ],
+  "expect_any": [],
+  "time_varying": true
+ },
+ {
+  "id": 414,
+  "category": "news",
+  "question": "What did Trump announce today?",
+  "expect_all": [
+   "published",
+   "Trump"
+  ],
+  "expect_any": [],
+  "time_varying": true
+ },
+ {
+  "id": 415,
+  "category": "weather",
+  "question": "Temperature in Dubai right now",
+  "expect_all": [
+   "Dubai"
+  ],
+  "expect_any": [
+   "°C"
+  ],
+  "time_varying": true
+ },
+ {
+  "id": 416,
+  "category": "time_fx",
+  "question": "current local time in Sydney",
+  "expect_all": [
+   "Sydney"
+  ],
+  "expect_any": [
+   "+11:00"
+  ],
+  "time_varying": true
+ },
+ {
+  "id": 417,
+  "category": "version",
+  "question": "What is the latest Django version?",
+  "expect_all": [],
+  "expect_any": [
+   "6."
+  ],
+  "time_varying": true
+ },
+ {
+  "id": 418,
+  "category": "price",
+  "question": "What do AirPods Pro 3 cost?",
+  "expect_all": [],
+  "expect_any": [
+   "$249"
+  ],
+  "time_varying": true
+ },
+ {
+  "id": 419,
+  "category": "niche_fact",
+  "question": "What is the national dish of Senegal?",
+  "expect_all": [],
+  "expect_any": [
+   "thieboudienne",
+   "ceebu jen",
+   "thiéboudienne",
+   "Thieboudienne"
+  ]
+ },
+ {
+  "id": 420,
+  "category": "niche_fact",
+  "question": "What is the dot over a lowercase i called?",
+  "expect_all": [],
+  "expect_any": [
+   "tittle"
+  ]
+ }
+]

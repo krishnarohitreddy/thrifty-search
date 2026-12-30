@@ -1,0 +1,558 @@
+[
+ {
+  "id": 701,
+  "category": "multi_part",
+  "question": "What is the capital of Bulgaria and what is its currency?",
+  "expect_all": [
+   "Sofia"
+  ],
+  "expect_any": [
+   "euro",
+   "lev"
+  ]
+ },
+ {
+  "id": 702,
+  "category": "multi_part",
+  "question": "Who wrote the novel The Old Man and the Sea and in which country was he born?",
+  "expect_all": [
+   "Hemingway"
+  ],
+  "expect_any": [
+   "United States",
+   "Oak Park",
+   "Illinois",
+   "America"
+  ]
+ },
+ {
+  "id": 703,
+  "category": "multi_part",
+  "question": "Which element has the chemical symbol Cd and what is its atomic number?",
+  "expect_all": [
+   "cadmium"
+  ],
+  "expect_any": [
+   "48"
+  ]
+ },
+ {
+  "id": 704,
+  "category": "multi_part",
+  "question": "Who was the first person to reach the summit of Mount Everest without supplementary oxygen and in what year did he do it?",
+  "expect_all": [
+   "Messner"
+  ],
+  "expect_any": [
+   "1978"
+  ]
+ },
+ {
+  "id": 705,
+  "category": "multi_part",
+  "question": "What is the largest country in South America by area and what language is mainly spoken there?",
+  "expect_all": [
+   "Brazil"
+  ],
+  "expect_any": [
+   "Portuguese"
+  ]
+ },
+ {
+  "id": 706,
+  "category": "multi_part",
+  "question": "Who composed the piano piece Clair de Lune and what was his nationality?",
+  "expect_all": [
+   "Debussy"
+  ],
+  "expect_any": [
+   "French",
+   "France"
+  ]
+ },
+ {
+  "id": 707,
+  "category": "multi_part",
+  "question": "What is the capital of Romania and what is its currency?",
+  "expect_all": [
+   "Bucharest"
+  ],
+  "expect_any": [
+   "leu",
+   "lei"
+  ]
+ },
+ {
+  "id": 708,
+  "category": "multi_part",
+  "question": "Who painted the portrait known as The Ambassadors and what was his nationality?",
+  "expect_all": [
+   "Holbein"
+  ],
+  "expect_any": [
+   "German",
+   "Germany"
+  ]
+ },
+ {
+  "id": 709,
+  "category": "multi_part",
+  "question": "Which element has the chemical symbol Se and what is its atomic number?",
+  "expect_all": [
+   "selenium"
+  ],
+  "expect_any": [
+   "34"
+  ]
+ },
+ {
+  "id": 710,
+  "category": "multi_part",
+  "question": "Who discovered the moons of Jupiter and in which country was he born?",
+  "expect_all": [
+   "Galileo"
+  ],
+  "expect_any": [
+   "Italy",
+   "Italian",
+   "Pisa"
+  ]
+ },
+ {
+  "id": 711,
+  "category": "multi_part",
+  "question": "What is the longest river in Canada and into which ocean does it flow?",
+  "expect_all": [
+   "Mackenzie"
+  ],
+  "expect_any": [
+   "Arctic"
+  ]
+ },
+ {
+  "id": 712,
+  "category": "multi_part",
+  "question": "Who wrote the novel Sense and Sensibility and in what year was it published?",
+  "expect_all": [
+   "Austen"
+  ],
+  "expect_any": [
+   "1811"
+  ]
+ },
+ {
+  "id": 713,
+  "category": "multi_part",
+  "question": "What is the capital of Slovakia and what is its currency?",
+  "expect_all": [
+   "Bratislava"
+  ],
+  "expect_any": [
+   "euro"
+  ]
+ },
+ {
+  "id": 714,
+  "category": "multi_part",
+  "question": "Who was the first woman to receive a Nobel Prize in Literature and in which country was she born?",
+  "expect_all": [
+   "Lagerl\u00f6f"
+  ],
+  "expect_any": [
+   "Sweden",
+   "Swedish"
+  ]
+ },
+ {
+  "id": 715,
+  "category": "how_why",
+  "question": "Why do pine trees stay green all year round?",
+  "expect_all": [],
+  "expect_any": [
+   "needles",
+   "waxy",
+   "evergreen",
+   "resin",
+   "coating",
+   "retain"
+  ]
+ },
+ {
+  "id": 716,
+  "category": "how_why",
+  "question": "Why do dogs pant with their tongues out?",
+  "expect_all": [],
+  "expect_any": [
+   "cool",
+   "evaporate",
+   "temperature",
+   "heat",
+   "sweat",
+   "tongue"
+  ]
+ },
+ {
+  "id": 717,
+  "category": "how_why",
+  "question": "How does a greenhouse keep plants warm inside?",
+  "expect_all": [],
+  "expect_any": [
+   "glass",
+   "trapped",
+   "heat",
+   "infrared",
+   "radiation",
+   "transparent"
+  ]
+ },
+ {
+  "id": 718,
+  "category": "how_why",
+  "question": "Why do we always see the same side of the Moon from Earth?",
+  "expect_all": [],
+  "expect_any": [
+   "tidal locking",
+   "tidally locked",
+   "rotation",
+   "synchronous",
+   "same time"
+  ]
+ },
+ {
+  "id": 719,
+  "category": "how_why",
+  "question": "Why do some animals store food before winter?",
+  "expect_all": [],
+  "expect_any": [
+   "winter",
+   "scarce",
+   "survival",
+   "cache",
+   "hoard",
+   "store"
+  ]
+ },
+ {
+  "id": 720,
+  "category": "how_why",
+  "question": "How does a violin produce its sound?",
+  "expect_all": [],
+  "expect_any": [
+   "vibration",
+   "strings",
+   "bow",
+   "resonance",
+   "bridge",
+   "sound hole"
+  ]
+ },
+ {
+  "id": 721,
+  "category": "how_why",
+  "question": "Why does the Moon appear red during a total lunar eclipse?",
+  "expect_all": [],
+  "expect_any": [
+   "atmosphere",
+   "red",
+   "scattered",
+   "sunlight",
+   "shadow",
+   "refraction"
+  ]
+ },
+ {
+  "id": 722,
+  "category": "how_why",
+  "question": "How do plants spread their seeds to new places?",
+  "expect_all": [],
+  "expect_any": [
+   "wind",
+   "animals",
+   "water",
+   "dispersal",
+   "carried",
+   "explosive"
+  ]
+ },
+ {
+  "id": 723,
+  "category": "how_why",
+  "question": "Why do people have different eye colours?",
+  "expect_all": [],
+  "expect_any": [
+   "melanin",
+   "iris",
+   "pigment",
+   "genetic"
+  ]
+ },
+ {
+  "id": 724,
+  "category": "how_why",
+  "question": "How do homing pigeons find their way back home?",
+  "expect_all": [],
+  "expect_any": [
+   "magnetic",
+   "magnetite",
+   "landmarks",
+   "smell",
+   "Sun",
+   "navigation",
+   "map sense"
+  ]
+ },
+ {
+  "id": 725,
+  "category": "science_facts",
+  "question": "What is the chemical symbol for antimony?",
+  "expect_all": [],
+  "expect_any": [
+   "Sb"
+  ]
+ },
+ {
+  "id": 726,
+  "category": "science_facts",
+  "question": "Which planet in our solar system has the shortest day?",
+  "expect_all": [],
+  "expect_any": [
+   "Jupiter"
+  ]
+ },
+ {
+  "id": 727,
+  "category": "science_facts",
+  "question": "What is the main source of energy driving the water cycle?",
+  "expect_all": [],
+  "expect_any": [
+   "Sun",
+   "sun",
+   "solar"
+  ]
+ },
+ {
+  "id": 728,
+  "category": "science_facts",
+  "question": "How many sides does a dodecagon have?",
+  "expect_all": [],
+  "expect_any": [
+   "twelve"
+  ]
+ },
+ {
+  "id": 729,
+  "category": "science_facts",
+  "question": "What is the largest species of frog in the world?",
+  "expect_all": [],
+  "expect_any": [
+   "goliath",
+   "Goliath frog"
+  ]
+ },
+ {
+  "id": 730,
+  "category": "science_facts",
+  "question": "Which organ in the human body filters the blood to produce urine?",
+  "expect_all": [],
+  "expect_any": [
+   "kidney",
+   "kidneys"
+  ]
+ },
+ {
+  "id": 731,
+  "category": "current_stable",
+  "question": "Who is the Prime Minister of Australia?",
+  "expect_all": [],
+  "expect_any": [
+   "Albanese",
+   "Anthony Albanese"
+  ]
+ },
+ {
+  "id": 732,
+  "category": "current_stable",
+  "question": "Who is the President of South Africa?",
+  "expect_all": [],
+  "expect_any": [
+   "Ramaphosa",
+   "Cyril Ramaphosa"
+  ]
+ },
+ {
+  "id": 733,
+  "category": "current_stable",
+  "question": "Who is the Chancellor of Austria?",
+  "expect_all": [],
+  "expect_any": [
+   "Stocker",
+   "Christian Stocker"
+  ]
+ },
+ {
+  "id": 734,
+  "category": "current_stable",
+  "question": "Who is the Director of the FBI?",
+  "expect_all": [],
+  "expect_any": [
+   "Patel",
+   "Kash Patel"
+  ]
+ },
+ {
+  "id": 735,
+  "category": "current_stable",
+  "question": "Who is the Poet Laureate of the United Kingdom?",
+  "expect_all": [],
+  "expect_any": [
+   "Armitage",
+   "Simon Armitage"
+  ]
+ },
+ {
+  "id": 736,
+  "category": "sports_facts",
+  "question": "How many players does a men's field lacrosse team have on the field at once?",
+  "expect_all": [],
+  "expect_any": [
+   "ten"
+  ]
+ },
+ {
+  "id": 737,
+  "category": "sports_facts",
+  "question": "In which sport do teams compete for the Vince Lombardi Trophy?",
+  "expect_all": [],
+  "expect_any": [
+   "American football",
+   "football",
+   "NFL"
+  ]
+ },
+ {
+  "id": 738,
+  "category": "sports_facts",
+  "question": "In rugby union, how many points is a penalty goal worth?",
+  "expect_all": [],
+  "expect_any": [
+   "three"
+  ]
+ },
+ {
+  "id": 739,
+  "category": "sports_facts",
+  "question": "Which country has won the most Cricket World Cup titles?",
+  "expect_all": [],
+  "expect_any": [
+   "Australia"
+  ]
+ },
+ {
+  "id": 740,
+  "category": "sports_facts",
+  "question": "In table tennis, how many points does a player need to win a game, with at least a two-point lead?",
+  "expect_all": [],
+  "expect_any": [
+   "eleven"
+  ]
+ },
+ {
+  "id": 741,
+  "category": "history_dates",
+  "question": "In what year was the Statue of Liberty dedicated in New York Harbor?",
+  "expect_all": [],
+  "expect_any": [
+   "1886"
+  ]
+ },
+ {
+  "id": 742,
+  "category": "history_dates",
+  "question": "Who was the first African American to win the Nobel Peace Prize?",
+  "expect_all": [],
+  "expect_any": [
+   "Bunche",
+   "Ralph Bunche"
+  ]
+ },
+ {
+  "id": 743,
+  "category": "history_dates",
+  "question": "In what year were the Berlin Olympic Games held, where Jesse Owens won four gold medals?",
+  "expect_all": [],
+  "expect_any": [
+   "1936"
+  ]
+ },
+ {
+  "id": 744,
+  "category": "history_dates",
+  "question": "Who was the first President of the Republic of Turkey?",
+  "expect_all": [],
+  "expect_any": [
+   "Atat\u00fcrk",
+   "Ataturk",
+   "Mustafa Kemal"
+  ]
+ },
+ {
+  "id": 745,
+  "category": "lead_word_traps",
+  "question": "What kind of animal is a cuttlefish?",
+  "expect_all": [],
+  "expect_any": [
+   "mollusc",
+   "mollusk",
+   "cephalopod"
+  ]
+ },
+ {
+  "id": 746,
+  "category": "lead_word_traps",
+  "question": "A silkworm is not really a worm; what kind of animal is it?",
+  "expect_all": [],
+  "expect_any": [
+   "caterpillar",
+   "larva",
+   "moth",
+   "insect"
+  ]
+ },
+ {
+  "id": 747,
+  "category": "lead_word_traps",
+  "question": "What is a rhinoceros horn made of?",
+  "expect_all": [],
+  "expect_any": [
+   "keratin",
+   "hair"
+  ]
+ },
+ {
+  "id": 748,
+  "category": "lead_word_traps",
+  "question": "In British English, what is a courgette called in American English?",
+  "expect_all": [],
+  "expect_any": [
+   "zucchini"
+  ]
+ },
+ {
+  "id": 749,
+  "category": "technology_facts",
+  "question": "In what year was the first video uploaded to YouTube?",
+  "expect_all": [],
+  "expect_any": [
+   "2005"
+  ]
+ },
+ {
+  "id": 750,
+  "category": "capitals_geography",
+  "question": "What is the capital of Ghana?",
+  "expect_all": [],
+  "expect_any": [
+   "Accra"
+  ]
+ }
+]

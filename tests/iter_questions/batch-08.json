@@ -1,0 +1,228 @@
+[
+ {
+  "id": 801,
+  "category": "coding",
+  "question": "How can I see the diff of staged changes in git?",
+  "expect_all": [
+   "diff"
+  ],
+  "expect_any": [
+   "--staged",
+   "--cached"
+  ]
+ },
+ {
+  "id": 802,
+  "category": "coding",
+  "question": "python requests SSLError certificate verify failed how to fix",
+  "expect_all": [],
+  "expect_any": [
+   "certifi",
+   "verify",
+   "CA bundle"
+  ]
+ },
+ {
+  "id": 803,
+  "category": "coding",
+  "question": "How do I get the current date in SQL?",
+  "expect_all": [],
+  "expect_any": [
+   "CURRENT_DATE",
+   "GETDATE",
+   "CURDATE",
+   "NOW()"
+  ]
+ },
+ {
+  "id": 804,
+  "category": "cli_library",
+  "question": "How to make a shell script executable",
+  "expect_all": [
+   "chmod"
+  ],
+  "expect_any": [
+   "+x",
+   "755"
+  ]
+ },
+ {
+  "id": 805,
+  "category": "general_fact",
+  "question": "What language has the most native speakers in the world?",
+  "expect_all": [],
+  "expect_any": [
+   "Mandarin"
+  ]
+ },
+ {
+  "id": 806,
+  "category": "how_why",
+  "question": "Why does your stomach growl when you are hungry?",
+  "expect_all": [],
+  "expect_any": [
+   "peristalsis",
+   "migrating motor",
+   "contraction"
+  ]
+ },
+ {
+  "id": 807,
+  "category": "how_why",
+  "question": "How does a solar panel generate electricity?",
+  "expect_all": [],
+  "expect_any": [
+   "photovoltaic",
+   "photon"
+  ]
+ },
+ {
+  "id": 808,
+  "category": "multi_part",
+  "question": "Who founded IKEA and in which country?",
+  "expect_all": [
+   "Kamprad"
+  ],
+  "expect_any": [
+   "Sweden",
+   "Swedish"
+  ]
+ },
+ {
+  "id": 809,
+  "category": "comparison",
+  "question": "Which is faster, a cheetah or a pronghorn?",
+  "expect_all": [
+   "cheetah",
+   "pronghorn"
+  ],
+  "expect_any": [
+   "mph",
+   "km/h"
+  ]
+ },
+ {
+  "id": 810,
+  "category": "comparison",
+  "question": "What's the difference between RAM and ROM?",
+  "expect_all": [
+   "RAM",
+   "ROM"
+  ],
+  "expect_any": [
+   "volatile"
+  ]
+ },
+ {
+  "id": 811,
+  "category": "office_holder",
+  "question": "Who is the prime minister of Hungary?",
+  "expect_all": [],
+  "expect_any": [
+   "Magyar Péter",
+   "Péter Magyar",
+   "Peter Magyar"
+  ],
+  "time_varying": true
+ },
+ {
+  "id": 812,
+  "category": "office_holder",
+  "question": "Who is the CEO of Walmart?",
+  "expect_all": [],
+  "expect_any": [
+   "Furner"
+  ],
+  "time_varying": true
+ },
+ {
+  "id": 813,
+  "category": "news",
+  "question": "What are the headlines from India today?",
+  "expect_all": [
+   "published",
+   "India"
+  ],
+  "expect_any": [],
+  "time_varying": true
+ },
+ {
+  "id": 814,
+  "category": "news",
+  "question": "Can you tell me what's new with the European Union?",
+  "expect_all": [
+   "published"
+  ],
+  "expect_any": [
+   "EU",
+   "European"
+  ],
+  "time_varying": true
+ },
+ {
+  "id": 815,
+  "category": "weather",
+  "question": "how hot will it be in Phoenix this week",
+  "expect_all": [
+   "Phoenix"
+  ],
+  "expect_any": [
+   "°F"
+  ],
+  "time_varying": true
+ },
+ {
+  "id": 816,
+  "category": "time_fx",
+  "question": "What is the time in Reykjavik?",
+  "expect_all": [
+   "Iceland"
+  ],
+  "expect_any": [
+   "+00:00"
+  ],
+  "time_varying": true
+ },
+ {
+  "id": 817,
+  "category": "version",
+  "question": "what version of Angular is latest",
+  "expect_all": [],
+  "expect_any": [
+   "22.",
+   "21."
+  ],
+  "time_varying": true
+ },
+ {
+  "id": 818,
+  "category": "price",
+  "question": "Spotify Premium individual plan price in the US",
+  "expect_all": [],
+  "expect_any": [
+   "$12.99",
+   "$11.99"
+  ],
+  "time_varying": true
+ },
+ {
+  "id": 819,
+  "category": "niche_fact",
+  "question": "What is the Scoville scale used to measure?",
+  "expect_all": [],
+  "expect_any": [
+   "pungency",
+   "spiciness",
+   "heat"
+  ]
+ },
+ {
+  "id": 820,
+  "category": "niche_fact",
+  "question": "What was the original name of New York City under Dutch rule?",
+  "expect_all": [
+   "New Amsterdam"
+  ],
+  "expect_any": []
+ }
+]

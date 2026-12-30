@@ -1,0 +1,34 @@
+name: Bug report
+description: Something is wrong or returns a wrong answer
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: Remove API keys and private queries before posting. Report security problems as described in SECURITY.md, not here.
+  - type: input
+    id: query
+    attributes:
+      label: Tool and query
+      placeholder: product_search("...")
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: What happened
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      description: OS, Python version, commit, MCP client, which keys are set (names only)
+    validations:
+      required: true

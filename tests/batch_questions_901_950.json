@@ -1,0 +1,553 @@
+[
+ {
+  "id": 901,
+  "category": "multi_part",
+  "question": "What is the capital of Mongolia and what is its currency?",
+  "expect_all": [
+   "Ulaanbaatar"
+  ],
+  "expect_any": [
+   "t\u00f6gr\u00f6g",
+   "tugrik",
+   "togrog",
+   "tugrug"
+  ]
+ },
+ {
+  "id": 902,
+  "category": "multi_part",
+  "question": "What is the capital of Nepal and what is its currency?",
+  "expect_all": [
+   "Kathmandu"
+  ],
+  "expect_any": [
+   "rupee"
+  ]
+ },
+ {
+  "id": 903,
+  "category": "multi_part",
+  "question": "What is the capital of Bangladesh and what is its currency?",
+  "expect_all": [
+   "Dhaka"
+  ],
+  "expect_any": [
+   "taka"
+  ]
+ },
+ {
+  "id": 904,
+  "category": "multi_part",
+  "question": "Who wrote the novel Frankenstein and in what year was it published?",
+  "expect_all": [
+   "Shelley"
+  ],
+  "expect_any": [
+   "1818"
+  ]
+ },
+ {
+  "id": 905,
+  "category": "multi_part",
+  "question": "What is the largest island in the world and to which country does it belong?",
+  "expect_all": [
+   "Greenland"
+  ],
+  "expect_any": [
+   "Denmark",
+   "Danish"
+  ]
+ },
+ {
+  "id": 906,
+  "category": "multi_part",
+  "question": "Who was the first person to reach the summit of Mount Everest and in what year did he do it?",
+  "expect_all": [
+   "Hillary"
+  ],
+  "expect_any": [
+   "1953"
+  ]
+ },
+ {
+  "id": 907,
+  "category": "multi_part",
+  "question": "What is the main ingredient in the Italian dish risotto and in which country did it originate?",
+  "expect_all": [
+   "rice"
+  ],
+  "expect_any": [
+   "Italy",
+   "Italian"
+  ]
+ },
+ {
+  "id": 908,
+  "category": "multi_part",
+  "question": "What is the largest lake in South America and on the shores of which country does it mainly lie?",
+  "expect_all": [
+   "Titicaca"
+  ],
+  "expect_any": [
+   "Peru",
+   "Bolivia"
+  ]
+ },
+ {
+  "id": 909,
+  "category": "multi_part",
+  "question": "Who painted The Persistence of Memory, the painting of the melting clocks, and what was his nationality?",
+  "expect_all": [
+   "Dal\u00ed",
+   "Dali"
+  ],
+  "expect_any": [
+   "Spanish",
+   "Spain"
+  ]
+ },
+ {
+  "id": 910,
+  "category": "multi_part",
+  "question": "What is the capital of Tanzania and what is its currency?",
+  "expect_all": [
+   "Dodoma"
+  ],
+  "expect_any": [
+   "shilling"
+  ]
+ },
+ {
+  "id": 911,
+  "category": "multi_part",
+  "question": "Who formulated the theory of evolution by natural selection and in what year was his book On the Origin of Species published?",
+  "expect_all": [
+   "Darwin"
+  ],
+  "expect_any": [
+   "1859"
+  ]
+ },
+ {
+  "id": 912,
+  "category": "multi_part",
+  "question": "Which river flows through Paris and into which channel does it empty?",
+  "expect_all": [
+   "Seine"
+  ],
+  "expect_any": [
+   "English Channel",
+   "the Channel"
+  ]
+ },
+ {
+  "id": 913,
+  "category": "multi_part",
+  "question": "Who was the first woman to fly solo across the Atlantic Ocean and in what year did she do it?",
+  "expect_all": [
+   "Earhart"
+  ],
+  "expect_any": [
+   "1932"
+  ]
+ },
+ {
+  "id": 914,
+  "category": "multi_part",
+  "question": "What is the capital of the Philippines and what is its currency?",
+  "expect_all": [
+   "Manila"
+  ],
+  "expect_any": [
+   "peso"
+  ]
+ },
+ {
+  "id": 915,
+  "category": "how_why",
+  "question": "Why do people get thirsty?",
+  "expect_all": [],
+  "expect_any": [
+   "water",
+   "dehydration",
+   "fluid",
+   "balance",
+   "blood"
+  ]
+ },
+ {
+  "id": 916,
+  "category": "how_why",
+  "question": "Why does the Moon have so many craters on its surface?",
+  "expect_all": [],
+  "expect_any": [
+   "impact",
+   "asteroid",
+   "meteor",
+   "crash",
+   "atmosphere"
+  ]
+ },
+ {
+  "id": 917,
+  "category": "how_why",
+  "question": "Why do some animals hibernate through the winter?",
+  "expect_all": [],
+  "expect_any": [
+   "food",
+   "energy",
+   "cold",
+   "surviv",
+   "scarce"
+  ]
+ },
+ {
+  "id": 918,
+  "category": "how_why",
+  "question": "Why can you not hear sounds in outer space?",
+  "expect_all": [],
+  "expect_any": [
+   "vacuum",
+   "no air",
+   "medium",
+   "nothing to carry",
+   "no atmosphere"
+  ]
+ },
+ {
+  "id": 919,
+  "category": "how_why",
+  "question": "Why do humans have eyebrows?",
+  "expect_all": [],
+  "expect_any": [
+   "sweat",
+   "eyes",
+   "protect",
+   "moisture",
+   "expression"
+  ]
+ },
+ {
+  "id": 920,
+  "category": "how_why",
+  "question": "Why does the temperature usually drop at night?",
+  "expect_all": [],
+  "expect_any": [
+   "sun",
+   "heat",
+   "radiat",
+   "cool",
+   "no sunlight"
+  ]
+ },
+ {
+  "id": 921,
+  "category": "how_why",
+  "question": "Why can you sometimes see the Moon in the sky during the daytime?",
+  "expect_all": [],
+  "expect_any": [
+   "reflect",
+   "bright",
+   "position",
+   "orbit",
+   "sunlight"
+  ]
+ },
+ {
+  "id": 922,
+  "category": "how_why",
+  "question": "Why do people cry when they feel sad?",
+  "expect_all": [],
+  "expect_any": [
+   "emotion",
+   "tear",
+   "stress",
+   "signal",
+   "relief"
+  ]
+ },
+ {
+  "id": 923,
+  "category": "how_why",
+  "question": "Why do heavy steel ships float instead of sinking?",
+  "expect_all": [],
+  "expect_any": [
+   "displac",
+   "buoyan",
+   "density",
+   "shape",
+   "hollow"
+  ]
+ },
+ {
+  "id": 924,
+  "category": "how_why",
+  "question": "Why do human beings need to sleep?",
+  "expect_all": [],
+  "expect_any": [
+   "rest",
+   "brain",
+   "memory",
+   "repair",
+   "restore",
+   "energy"
+  ]
+ },
+ {
+  "id": 925,
+  "category": "science_facts",
+  "question": "How many bones are there in the adult human body?",
+  "expect_all": [],
+  "expect_any": [
+   "206",
+   "two hundred and six",
+   "two hundred six"
+  ]
+ },
+ {
+  "id": 926,
+  "category": "science_facts",
+  "question": "How long does sunlight take to reach the Earth?",
+  "expect_all": [],
+  "expect_any": [
+   "8 minutes",
+   "eight minutes",
+   "about 8",
+   "8 min"
+  ]
+ },
+ {
+  "id": 927,
+  "category": "science_facts",
+  "question": "Which planet in our solar system rotates on its side?",
+  "expect_all": [],
+  "expect_any": [
+   "Uranus"
+  ]
+ },
+ {
+  "id": 928,
+  "category": "science_facts",
+  "question": "What do bees collect from flowers to make honey?",
+  "expect_all": [],
+  "expect_any": [
+   "nectar"
+  ]
+ },
+ {
+  "id": 929,
+  "category": "science_facts",
+  "question": "How many eyes does a honey bee have?",
+  "expect_all": [],
+  "expect_any": [
+   "five",
+   "5"
+  ]
+ },
+ {
+  "id": 930,
+  "category": "science_facts",
+  "question": "What is the closest planet to the Sun?",
+  "expect_all": [],
+  "expect_any": [
+   "Mercury"
+  ]
+ },
+ {
+  "id": 931,
+  "category": "current_stable",
+  "question": "Who is the Prime Minister of Japan?",
+  "expect_all": [],
+  "expect_any": [
+   "Takaichi",
+   "Sanae Takaichi"
+  ]
+ },
+ {
+  "id": 932,
+  "category": "current_stable",
+  "question": "Who is the Prime Minister of Greece?",
+  "expect_all": [],
+  "expect_any": [
+   "Mitsotakis",
+   "Kyriakos Mitsotakis"
+  ]
+ },
+ {
+  "id": 933,
+  "category": "current_stable",
+  "question": "Who is the President of Brazil?",
+  "expect_all": [],
+  "expect_any": [
+   "Lula",
+   "Luiz In\u00e1cio Lula da Silva",
+   "Lula da Silva"
+  ]
+ },
+ {
+  "id": 934,
+  "category": "current_stable",
+  "question": "Who is the President of Mexico?",
+  "expect_all": [],
+  "expect_any": [
+   "Sheinbaum",
+   "Claudia Sheinbaum"
+  ]
+ },
+ {
+  "id": 935,
+  "category": "current_stable",
+  "question": "Who is the President of Turkey?",
+  "expect_all": [],
+  "expect_any": [
+   "Erdo\u011fan",
+   "Erdogan",
+   "Recep Tayyip Erdo\u011fan",
+   "Recep Tayyip Erdogan"
+  ]
+ },
+ {
+  "id": 936,
+  "category": "sports_facts",
+  "question": "How many holes are played in a full round of golf?",
+  "expect_all": [],
+  "expect_any": [
+   "18",
+   "eighteen"
+  ]
+ },
+ {
+  "id": 937,
+  "category": "sports_facts",
+  "question": "In which sport would an athlete use a pommel horse?",
+  "expect_all": [],
+  "expect_any": [
+   "gymnastics"
+  ]
+ },
+ {
+  "id": 938,
+  "category": "sports_facts",
+  "question": "How many minutes does a standard football (soccer) match last in regular time?",
+  "expect_all": [],
+  "expect_any": [
+   "90",
+   "ninety"
+  ]
+ },
+ {
+  "id": 939,
+  "category": "sports_facts",
+  "question": "Which country won the first FIFA World Cup in 1930?",
+  "expect_all": [],
+  "expect_any": [
+   "Uruguay"
+  ]
+ },
+ {
+  "id": 940,
+  "category": "sports_facts",
+  "question": "In tennis, what name is given to a score of zero points?",
+  "expect_all": [],
+  "expect_any": [
+   "love"
+  ]
+ },
+ {
+  "id": 941,
+  "category": "history_dates",
+  "question": "In what year did the First World War begin?",
+  "expect_all": [],
+  "expect_any": [
+   "1914"
+  ]
+ },
+ {
+  "id": 942,
+  "category": "history_dates",
+  "question": "Who was the second President of the United States?",
+  "expect_all": [],
+  "expect_any": [
+   "John Adams",
+   "Adams"
+  ]
+ },
+ {
+  "id": 943,
+  "category": "history_dates",
+  "question": "In what year did the Soviet Union collapse?",
+  "expect_all": [],
+  "expect_any": [
+   "1991"
+  ]
+ },
+ {
+  "id": 944,
+  "category": "history_dates",
+  "question": "Which ancient civilisation built the pyramids of Giza?",
+  "expect_all": [],
+  "expect_any": [
+   "Egyptian",
+   "Egyptians",
+   "ancient Egyptians",
+   "Egypt"
+  ]
+ },
+ {
+  "id": 945,
+  "category": "lead_word_traps",
+  "question": "A koala bear is not really a bear; what kind of animal is it?",
+  "expect_all": [],
+  "expect_any": [
+   "marsupial"
+  ]
+ },
+ {
+  "id": 946,
+  "category": "lead_word_traps",
+  "question": "The Tasmanian tiger was not really a tiger; what kind of animal was it?",
+  "expect_all": [],
+  "expect_any": [
+   "marsupial",
+   "thylacine"
+  ]
+ },
+ {
+  "id": 947,
+  "category": "lead_word_traps",
+  "question": "An electric eel is not really an eel; what kind of animal is it?",
+  "expect_all": [],
+  "expect_any": [
+   "fish",
+   "knifefish"
+  ]
+ },
+ {
+  "id": 948,
+  "category": "lead_word_traps",
+  "question": "A velvet ant is not really an ant; what kind of animal is it?",
+  "expect_all": [],
+  "expect_any": [
+   "wasp"
+  ]
+ },
+ {
+  "id": 949,
+  "category": "technology_facts",
+  "question": "What does the abbreviation HDMI stand for?",
+  "expect_all": [],
+  "expect_any": [
+   "High-Definition Multimedia Interface",
+   "High Definition Multimedia Interface"
+  ]
+ },
+ {
+  "id": 950,
+  "category": "capitals_geography",
+  "question": "What is the capital of Greece?",
+  "expect_all": [],
+  "expect_any": [
+   "Athens"
+  ]
+ }
+]

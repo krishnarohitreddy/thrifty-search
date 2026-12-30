@@ -1,0 +1,559 @@
+[
+ {
+  "id": 751,
+  "category": "multi_part",
+  "question": "What is the capital of Croatia and what is its currency?",
+  "expect_all": [
+   "Zagreb"
+  ],
+  "expect_any": [
+   "euro"
+  ]
+ },
+ {
+  "id": 752,
+  "category": "multi_part",
+  "question": "Who wrote the novel Brave New World and in which country was he born?",
+  "expect_all": [
+   "Huxley"
+  ],
+  "expect_any": [
+   "England",
+   "English",
+   "Godalming",
+   "United Kingdom"
+  ]
+ },
+ {
+  "id": 753,
+  "category": "multi_part",
+  "question": "Which element has the chemical symbol Pt and what is its atomic number?",
+  "expect_all": [
+   "platinum"
+  ],
+  "expect_any": [
+   "78"
+  ]
+ },
+ {
+  "id": 754,
+  "category": "multi_part",
+  "question": "Who were the first people to dive to the deepest point of the oceans, in the Trieste bathyscaphe, and in what year?",
+  "expect_all": [
+   "Piccard"
+  ],
+  "expect_any": [
+   "1960"
+  ]
+ },
+ {
+  "id": 755,
+  "category": "multi_part",
+  "question": "What is the largest desert in Asia and in which country is it mostly located?",
+  "expect_all": [
+   "Gobi"
+  ],
+  "expect_any": [
+   "Mongolia",
+   "China"
+  ]
+ },
+ {
+  "id": 756,
+  "category": "multi_part",
+  "question": "Who composed the opera Tosca and what was his nationality?",
+  "expect_all": [
+   "Puccini"
+  ],
+  "expect_any": [
+   "Italian",
+   "Italy"
+  ]
+ },
+ {
+  "id": 757,
+  "category": "multi_part",
+  "question": "What is the capital of Serbia and what is its currency?",
+  "expect_all": [
+   "Belgrade"
+  ],
+  "expect_any": [
+   "dinar"
+  ]
+ },
+ {
+  "id": 758,
+  "category": "multi_part",
+  "question": "Who painted The Night Watch and in which country was he born?",
+  "expect_all": [
+   "Rembrandt"
+  ],
+  "expect_any": [
+   "Netherlands",
+   "Dutch",
+   "Leiden"
+  ]
+ },
+ {
+  "id": 759,
+  "category": "multi_part",
+  "question": "Which element has the chemical symbol U and what is its atomic number?",
+  "expect_all": [
+   "uranium"
+  ],
+  "expect_any": [
+   "92"
+  ]
+ },
+ {
+  "id": 760,
+  "category": "multi_part",
+  "question": "Who developed the rabies vaccine and in which country was he born?",
+  "expect_all": [
+   "Pasteur"
+  ],
+  "expect_any": [
+   "France",
+   "French",
+   "Dole"
+  ]
+ },
+ {
+  "id": 761,
+  "category": "multi_part",
+  "question": "What is the longest river in France and into which ocean does it flow?",
+  "expect_all": [
+   "Loire"
+  ],
+  "expect_any": [
+   "Atlantic"
+  ]
+ },
+ {
+  "id": 762,
+  "category": "multi_part",
+  "question": "Who wrote the play Pygmalion and in which country was he born?",
+  "expect_all": [
+   "Shaw"
+  ],
+  "expect_any": [
+   "Ireland",
+   "Irish",
+   "Dublin"
+  ]
+ },
+ {
+  "id": 763,
+  "category": "multi_part",
+  "question": "What is the capital of Latvia and what is its currency?",
+  "expect_all": [
+   "Riga"
+  ],
+  "expect_any": [
+   "euro"
+  ]
+ },
+ {
+  "id": 764,
+  "category": "multi_part",
+  "question": "Who was the first Chancellor of the Federal Republic of Germany and in which year did he take office?",
+  "expect_all": [
+   "Adenauer"
+  ],
+  "expect_any": [
+   "1949"
+  ]
+ },
+ {
+  "id": 765,
+  "category": "how_why",
+  "question": "Why do people get hiccups?",
+  "expect_all": [],
+  "expect_any": [
+   "diaphragm",
+   "spasm",
+   "vagus",
+   "irritat",
+   "nerve"
+  ]
+ },
+ {
+  "id": 766,
+  "category": "how_why",
+  "question": "How do young birds learn to fly?",
+  "expect_all": [],
+  "expect_any": [
+   "practice",
+   "instinct",
+   "flapping",
+   "trial",
+   "parents",
+   "encourag"
+  ]
+ },
+ {
+  "id": 767,
+  "category": "how_why",
+  "question": "Why does the sea appear blue?",
+  "expect_all": [],
+  "expect_any": [
+   "reflect",
+   "scatter",
+   "absorb",
+   "blue light",
+   "sunlight"
+  ]
+ },
+ {
+  "id": 768,
+  "category": "how_why",
+  "question": "How does a key open a lock?",
+  "expect_all": [],
+  "expect_any": [
+   "pins",
+   "tumblers",
+   "cylinder",
+   "align",
+   "teeth",
+   "cuts"
+  ]
+ },
+ {
+  "id": 769,
+  "category": "how_why",
+  "question": "Why do some desert animals have very large ears?",
+  "expect_all": [],
+  "expect_any": [
+   "heat",
+   "cooling",
+   "hearing",
+   "surface area",
+   "blood vessels",
+   "radiate"
+  ]
+ },
+ {
+  "id": 770,
+  "category": "how_why",
+  "question": "How do climbing plants attach themselves to walls and fences?",
+  "expect_all": [],
+  "expect_any": [
+   "tendrils",
+   "twining",
+   "roots",
+   "hooks",
+   "suckers",
+   "cling"
+  ]
+ },
+ {
+  "id": 771,
+  "category": "how_why",
+  "question": "Why do we sometimes hear an echo?",
+  "expect_all": [],
+  "expect_any": [
+   "reflect",
+   "bounce",
+   "surface",
+   "sound waves",
+   "distance"
+  ]
+ },
+ {
+  "id": 772,
+  "category": "how_why",
+  "question": "How do elephants communicate over long distances?",
+  "expect_all": [],
+  "expect_any": [
+   "infrasound",
+   "low frequency",
+   "rumbles",
+   "ground",
+   "seismic",
+   "low-frequency"
+  ]
+ },
+ {
+  "id": 773,
+  "category": "how_why",
+  "question": "Why do humans need to sleep?",
+  "expect_all": [],
+  "expect_any": [
+   "brain",
+   "memory",
+   "restore",
+   "waste",
+   "consolidation",
+   "energy",
+   "repair"
+  ]
+ },
+ {
+  "id": 774,
+  "category": "how_why",
+  "question": "How does toothpaste help to clean teeth?",
+  "expect_all": [],
+  "expect_any": [
+   "fluoride",
+   "abrasive",
+   "plaque",
+   "foam",
+   "detergent",
+   "enamel"
+  ]
+ },
+ {
+  "id": 775,
+  "category": "science_facts",
+  "question": "What is the chemical symbol for bismuth?",
+  "expect_all": [],
+  "expect_any": [
+   "Bi"
+  ]
+ },
+ {
+  "id": 776,
+  "category": "science_facts",
+  "question": "How many legs does a lobster have?",
+  "expect_all": [],
+  "expect_any": [
+   "ten",
+   "10"
+  ]
+ },
+ {
+  "id": 777,
+  "category": "science_facts",
+  "question": "What is the largest volcano in the solar system?",
+  "expect_all": [],
+  "expect_any": [
+   "Olympus Mons"
+  ]
+ },
+ {
+  "id": 778,
+  "category": "science_facts",
+  "question": "About how many kilometres is it from the Earth to the Moon?",
+  "expect_all": [],
+  "expect_any": [
+   "384,400",
+   "384400",
+   "384,000",
+   "384"
+  ]
+ },
+ {
+  "id": 779,
+  "category": "science_facts",
+  "question": "What is the most abundant element in the universe?",
+  "expect_all": [],
+  "expect_any": [
+   "hydrogen"
+  ]
+ },
+ {
+  "id": 780,
+  "category": "science_facts",
+  "question": "What is the name of the pigment in red blood cells that carries oxygen?",
+  "expect_all": [],
+  "expect_any": [
+   "haemoglobin",
+   "hemoglobin"
+  ]
+ },
+ {
+  "id": 781,
+  "category": "current_stable",
+  "question": "Who is the Prime Minister of Canada?",
+  "expect_all": [],
+  "expect_any": [
+   "Carney",
+   "Mark Carney"
+  ]
+ },
+ {
+  "id": 782,
+  "category": "current_stable",
+  "question": "Who is the President of the European Council?",
+  "expect_all": [],
+  "expect_any": [
+   "Costa",
+   "Ant\u00f3nio Costa",
+   "Antonio Costa"
+  ]
+ },
+ {
+  "id": 783,
+  "category": "current_stable",
+  "question": "Who is the Secretary-General of Interpol?",
+  "expect_all": [],
+  "expect_any": [
+   "Urquiza",
+   "Valdecy Urquiza"
+  ]
+ },
+ {
+  "id": 784,
+  "category": "current_stable",
+  "question": "Who is the Chief Executive of Hong Kong?",
+  "expect_all": [],
+  "expect_any": [
+   "John Lee",
+   "Lee Ka-chiu"
+  ]
+ },
+ {
+  "id": 785,
+  "category": "current_stable",
+  "question": "Who is the Governor of California?",
+  "expect_all": [],
+  "expect_any": [
+   "Newsom",
+   "Gavin Newsom"
+  ]
+ },
+ {
+  "id": 786,
+  "category": "sports_facts",
+  "question": "How many players does an Australian rules football team have on the field at once?",
+  "expect_all": [],
+  "expect_any": [
+   "18",
+   "eighteen"
+  ]
+ },
+ {
+  "id": 787,
+  "category": "sports_facts",
+  "question": "In which sport would a bowler deliver a googly?",
+  "expect_all": [],
+  "expect_any": [
+   "cricket"
+  ]
+ },
+ {
+  "id": 788,
+  "category": "sports_facts",
+  "question": "How many laps make up the Indianapolis 500 motor race?",
+  "expect_all": [],
+  "expect_any": [
+   "200",
+   "two hundred"
+  ]
+ },
+ {
+  "id": 789,
+  "category": "sports_facts",
+  "question": "Which Grand Slam tennis tournament is played on clay courts at Roland Garros?",
+  "expect_all": [],
+  "expect_any": [
+   "French Open"
+  ]
+ },
+ {
+  "id": 790,
+  "category": "sports_facts",
+  "question": "In darts, what is the highest possible score from three darts?",
+  "expect_all": [],
+  "expect_any": [
+   "180",
+   "one hundred and eighty"
+  ]
+ },
+ {
+  "id": 791,
+  "category": "history_dates",
+  "question": "In what year was the Panama Canal opened to ships?",
+  "expect_all": [],
+  "expect_any": [
+   "1914"
+  ]
+ },
+ {
+  "id": 792,
+  "category": "history_dates",
+  "question": "Who was the first woman to qualify as a doctor in the United States?",
+  "expect_all": [],
+  "expect_any": [
+   "Blackwell",
+   "Elizabeth Blackwell"
+  ]
+ },
+ {
+  "id": 793,
+  "category": "history_dates",
+  "question": "In what year was the Kingdom of Italy proclaimed?",
+  "expect_all": [],
+  "expect_any": [
+   "1861"
+  ]
+ },
+ {
+  "id": 794,
+  "category": "history_dates",
+  "question": "Which Roman emperor was the first to be assassinated?",
+  "expect_all": [],
+  "expect_any": [
+   "Caligula"
+  ]
+ },
+ {
+  "id": 795,
+  "category": "lead_word_traps",
+  "question": "What kind of creature is a sea anemone?",
+  "expect_all": [],
+  "expect_any": [
+   "cnidarian",
+   "polyp",
+   "invertebrate"
+  ]
+ },
+ {
+  "id": 796,
+  "category": "lead_word_traps",
+  "question": "A Dutch oven is not an oven at all; what kind of cooking vessel is it?",
+  "expect_all": [],
+  "expect_any": [
+   "pot",
+   "casserole",
+   "cast iron",
+   "cast-iron"
+  ]
+ },
+ {
+  "id": 797,
+  "category": "lead_word_traps",
+  "question": "In American English it is called an eggplant; what is it called in British English?",
+  "expect_all": [],
+  "expect_any": [
+   "aubergine"
+  ]
+ },
+ {
+  "id": 798,
+  "category": "lead_word_traps",
+  "question": "A water bear is the nickname of which microscopic animal?",
+  "expect_all": [],
+  "expect_any": [
+   "tardigrade"
+  ]
+ },
+ {
+  "id": 799,
+  "category": "technology_facts",
+  "question": "In what year was the World Wide Web released to the public free of charge?",
+  "expect_all": [],
+  "expect_any": [
+   "1993"
+  ]
+ },
+ {
+  "id": 800,
+  "category": "capitals_geography",
+  "question": "What is the capital of Nigeria?",
+  "expect_all": [],
+  "expect_any": [
+   "Abuja"
+  ]
+ }
+]

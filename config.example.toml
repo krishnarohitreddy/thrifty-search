@@ -1,0 +1,112 @@
+# thrifty-search — example configuration.
+#
+# Copy this file to one of the config locations and edit it:
+#   1. ./thrifty-search.toml                 (current directory / app root)
+#   2. ~/.config/thrifty-search/thrifty-search.toml
+#   3. ~/.thrifty-search.toml
+# (or point $THRIFTY_SEARCH_CONFIG at any path.)
+#
+# Every value below is the DEFAULT: a config file containing exactly
+# this reproduces the engine's long-standing behaviour. Precedence:
+# built-in defaults < this file < environment variables
+# (THRIFTY_SEARCH_TIER / LLM_ASSIST / LLM_PLANNER_MODE and friends always
+# win over the file). Unknown keys and invalid values are ignored
+# with a logged warning — a bad config can never stop the server.
+
+# Product tier: "core" (deterministic, no API key) or "pro"
+# (core + the LLM-assist stack; needs ANTHROPIC_API_KEY and the "pro" extra).
+tier = "core"
+
+[assist]
+# Explicit assist switch. When present it overrides `tier` in this
+# file (true -> pro, false -> core). Environment LLM_ASSIST still
+# overrides both. Comment it out to let `tier` decide alone.
+# enabled = false
+
+[planner]
+# Query planner: "auto" (LLM if a key is configured, else rules),
+# "rules", "llm", or "file" (offline benchmark plans).
+mode = "auto"
+
+[sources]
+bing = true
+wikipedia = true
+# Source rotation between the enabled engines (round-robin primary
+# per question, per-engine pacing + circuit breakers).
+rotation = true
+# Primary-engine rotation order. Engines that are off (or, for
+# Brave, keyless) are skipped automatically. "brave" may be listed here
+# to make it take turns instead of only adding results.
+rotation_order = ["bing", "wikipedia"]
+
+# Keyed sources. Each is used only when its environment variable is set
+# (keys are read from nowhere else). Their results are added to the free
+# engines' results; errors, timeouts and exhausted credit leave the free
+# sources. Each is called once per sub-query, usually 2-4 per uncached
+# web_search.
+[sources.serper]
+# $SERPER_API_KEY. Also switches product_search to Google Shopping.
+enabled = true
+
+[sources.brave]
+# $BRAVE_API_KEY (or $THRIFTY_SEARCH_BRAVE_API_KEY).
+enabled = true
+
+[sources.tavily]
+# $TAVILY_API_KEY
+enabled = true
+
+[sources.exa]
+# $EXA_API_KEY
+enabled = true
+
+[routes]
+# Live answers that skip web search. Off means the question goes to web
+# search instead. stackoverflow adds answers to programming questions.
+weather = true
+news = true
+time = true
+currency = true
+version = true
+stackoverflow = true
+# PyPI / npm registry, arXiv and CoinGecko need no key. local, video,
+# jobs, quote and scores use Serper and fall back to web search without it.
+package = true
+academic = true
+local = true
+video = true
+jobs = true
+quote = true
+scores = true
+crypto = true
+# Unofficial, key-free endpoints for quote and scores. They may change or
+# refuse requests; off or failing means the Serper answer box, if keyed.
+yahoo = true
+espn = true
+
+[fallback]
+# What happens when search is slow, fails or finds nothing. enabled = false
+# removes the time budget too: web_search then waits as long as it takes.
+enabled = true
+deadline_seconds = 15     # $THRIFTY_SEARCH_DEADLINE_S overrides this
+stale_cache = true        # answer from an old cache entry, marked STALE
+duckduckgo = true         # backup snippet sources
+wikipedia = true
+# read the top candidate pages and return their relevant passages
+scrape = true
+
+[cache]
+# Per-type cache TTLs, seconds.
+ttl_q_seconds = 86400     # full web_search payloads (24 h)
+ttl_sq_seconds = 3600     # per-sub-query search results (1 h)
+ttl_q2_seconds = 900      # POC shopping payloads (15 min)
+ttl_pq_seconds = 900      # product_search results (15 min)
+ttl_wx_seconds = 900      # Open-Meteo weather (15 min)
+
+[fetch]
+# Max characters of extracted page text per fetched page.
+max_chars = 20000
+
+[budget]
+# Default token budget for web_search payloads (est. tokens).
+token_budget = 800

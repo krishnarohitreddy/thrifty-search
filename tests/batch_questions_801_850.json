@@ -1,0 +1,559 @@
+[
+ {
+  "id": 801,
+  "category": "multi_part",
+  "question": "What is the capital of Bosnia and Herzegovina and what is its currency?",
+  "expect_all": [
+   "Sarajevo"
+  ],
+  "expect_any": [
+   "convertible mark",
+   "marka",
+   "mark"
+  ]
+ },
+ {
+  "id": 802,
+  "category": "multi_part",
+  "question": "Who wrote the novel Wuthering Heights and in what year was it published?",
+  "expect_all": [
+   "Bront\u00eb"
+  ],
+  "expect_any": [
+   "1847"
+  ]
+ },
+ {
+  "id": 803,
+  "category": "multi_part",
+  "question": "Which element has the chemical symbol Mn and what is its atomic number?",
+  "expect_all": [
+   "manganese"
+  ],
+  "expect_any": [
+   "25"
+  ]
+ },
+ {
+  "id": 804,
+  "category": "multi_part",
+  "question": "Who was the first person to complete a solo non-stop circumnavigation of the globe by sea and in what year did he finish?",
+  "expect_all": [
+   "Knox-Johnston"
+  ],
+  "expect_any": [
+   "1969"
+  ]
+ },
+ {
+  "id": 805,
+  "category": "multi_part",
+  "question": "What is the largest lake in Africa and into which river does its water flow out?",
+  "expect_all": [
+   "Victoria"
+  ],
+  "expect_any": [
+   "Nile",
+   "White Nile"
+  ]
+ },
+ {
+  "id": 806,
+  "category": "multi_part",
+  "question": "Who composed the opera Don Giovanni and in which city was it first performed?",
+  "expect_all": [
+   "Mozart"
+  ],
+  "expect_any": [
+   "Prague"
+  ]
+ },
+ {
+  "id": 807,
+  "category": "multi_part",
+  "question": "What is the capital of Montenegro and what is its currency?",
+  "expect_all": [
+   "Podgorica"
+  ],
+  "expect_any": [
+   "euro"
+  ]
+ },
+ {
+  "id": 808,
+  "category": "multi_part",
+  "question": "Who painted The Hay Wain and what was his nationality?",
+  "expect_all": [
+   "Constable"
+  ],
+  "expect_any": [
+   "English",
+   "England",
+   "British"
+  ]
+ },
+ {
+  "id": 809,
+  "category": "multi_part",
+  "question": "Which metal is the main component of bronze and what is its chemical symbol?",
+  "expect_all": [
+   "copper"
+  ],
+  "expect_any": [
+   "Cu"
+  ]
+ },
+ {
+  "id": 810,
+  "category": "multi_part",
+  "question": "Who deciphered Egyptian hieroglyphs using the Rosetta Stone and what was his nationality?",
+  "expect_all": [
+   "Champollion"
+  ],
+  "expect_any": [
+   "French",
+   "France"
+  ]
+ },
+ {
+  "id": 811,
+  "category": "multi_part",
+  "question": "What is the longest river in Argentina and into which estuary does it flow?",
+  "expect_all": [
+   "Paran\u00e1"
+  ],
+  "expect_any": [
+   "R\u00edo de la Plata",
+   "Rio de la Plata",
+   "La Plata"
+  ]
+ },
+ {
+  "id": 812,
+  "category": "multi_part",
+  "question": "Who wrote the children's book The Tale of Peter Rabbit and in which country was she born?",
+  "expect_all": [
+   "Potter"
+  ],
+  "expect_any": [
+   "England",
+   "English",
+   "London",
+   "United Kingdom"
+  ]
+ },
+ {
+  "id": 813,
+  "category": "multi_part",
+  "question": "What is the capital of North Macedonia and what is its currency?",
+  "expect_all": [
+   "Skopje"
+  ],
+  "expect_any": [
+   "denar"
+  ]
+ },
+ {
+  "id": 814,
+  "category": "multi_part",
+  "question": "Who was the first Secretary-General of the United Nations and in which country was he born?",
+  "expect_all": [
+   "Trygve Lie"
+  ],
+  "expect_any": [
+   "Norway",
+   "Norwegian",
+   "Oslo"
+  ]
+ },
+ {
+  "id": 815,
+  "category": "how_why",
+  "question": "Why do many animals have tails?",
+  "expect_all": [],
+  "expect_any": [
+   "balance",
+   "communication",
+   "grasp",
+   "movement",
+   "signal",
+   "swat"
+  ]
+ },
+ {
+  "id": 816,
+  "category": "how_why",
+  "question": "How can ants lift objects many times heavier than themselves?",
+  "expect_all": [],
+  "expect_any": [
+   "muscles",
+   "strength",
+   "scale",
+   "relative",
+   "exoskeleton",
+   "size"
+  ]
+ },
+ {
+  "id": 817,
+  "category": "how_why",
+  "question": "Why can the Moon sometimes be seen in the sky during the daytime?",
+  "expect_all": [],
+  "expect_any": [
+   "orbit",
+   "position",
+   "reflect",
+   "sunlight",
+   "phase",
+   "bright"
+  ]
+ },
+ {
+  "id": 818,
+  "category": "how_why",
+  "question": "How do wasps build their paper nests?",
+  "expect_all": [],
+  "expect_any": [
+   "paper",
+   "chew",
+   "wood",
+   "pulp",
+   "saliva",
+   "fibres",
+   "fibers"
+  ]
+ },
+ {
+  "id": 819,
+  "category": "how_why",
+  "question": "Why do humans have different blood types?",
+  "expect_all": [],
+  "expect_any": [
+   "antigens",
+   "genetic",
+   "inherited",
+   "proteins",
+   "immune",
+   "red blood cells"
+  ]
+ },
+ {
+  "id": 820,
+  "category": "how_why",
+  "question": "How do birds build their nests?",
+  "expect_all": [],
+  "expect_any": [
+   "twigs",
+   "mud",
+   "grass",
+   "weaving",
+   "materials",
+   "beak",
+   "sticks"
+  ]
+ },
+ {
+  "id": 821,
+  "category": "how_why",
+  "question": "Why does hot water sometimes freeze faster than cold water, in the Mpemba effect?",
+  "expect_all": [],
+  "expect_any": [
+   "Mpemba",
+   "evaporation",
+   "convection",
+   "conduction",
+   "dissolved"
+  ]
+ },
+ {
+  "id": 822,
+  "category": "how_why",
+  "question": "How do dolphins locate food in dark or murky water?",
+  "expect_all": [],
+  "expect_any": [
+   "echolocation",
+   "sound",
+   "clicks",
+   "echoes",
+   "sonar"
+  ]
+ },
+ {
+  "id": 823,
+  "category": "how_why",
+  "question": "Why do giraffes have such long necks?",
+  "expect_all": [],
+  "expect_any": [
+   "reach",
+   "leaves",
+   "competition",
+   "feeding",
+   "browse",
+   "high branches"
+  ]
+ },
+ {
+  "id": 824,
+  "category": "how_why",
+  "question": "How does the heart pump blood around the body?",
+  "expect_all": [],
+  "expect_any": [
+   "muscle",
+   "contract",
+   "valves",
+   "chambers",
+   "atria",
+   "ventricles"
+  ]
+ },
+ {
+  "id": 825,
+  "category": "science_facts",
+  "question": "What is the chemical symbol for strontium?",
+  "expect_all": [],
+  "expect_any": [
+   "Sr"
+  ]
+ },
+ {
+  "id": 826,
+  "category": "science_facts",
+  "question": "How many wings does a butterfly have in total?",
+  "expect_all": [],
+  "expect_any": [
+   "four",
+   "4",
+   "two pairs"
+  ]
+ },
+ {
+  "id": 827,
+  "category": "science_facts",
+  "question": "What is the main gas in the air that animals breathe?",
+  "expect_all": [],
+  "expect_any": [
+   "nitrogen"
+  ]
+ },
+ {
+  "id": 828,
+  "category": "science_facts",
+  "question": "How many teeth does an adult dog usually have?",
+  "expect_all": [],
+  "expect_any": [
+   "42",
+   "forty-two"
+  ]
+ },
+ {
+  "id": 829,
+  "category": "science_facts",
+  "question": "What is the fastest land animal in the world?",
+  "expect_all": [],
+  "expect_any": [
+   "cheetah"
+  ]
+ },
+ {
+  "id": 830,
+  "category": "science_facts",
+  "question": "Which organ of the human body produces bile?",
+  "expect_all": [],
+  "expect_any": [
+   "liver"
+  ]
+ },
+ {
+  "id": 831,
+  "category": "current_stable",
+  "question": "Who is the Prime Minister of New Zealand?",
+  "expect_all": [],
+  "expect_any": [
+   "Luxon",
+   "Christopher Luxon"
+  ]
+ },
+ {
+  "id": 832,
+  "category": "current_stable",
+  "question": "Who is the Taoiseach of Ireland?",
+  "expect_all": [],
+  "expect_any": [
+   "Martin",
+   "Miche\u00e1l Martin",
+   "Micheal Martin"
+  ]
+ },
+ {
+  "id": 833,
+  "category": "current_stable",
+  "question": "Who is the President of the FIA, motor sport's governing body?",
+  "expect_all": [],
+  "expect_any": [
+   "Ben Sulayem",
+   "Mohammed Ben Sulayem"
+  ]
+ },
+ {
+  "id": 834,
+  "category": "current_stable",
+  "question": "Who is the Lord Chief Justice of England and Wales?",
+  "expect_all": [],
+  "expect_any": [
+   "Carr",
+   "Sue Carr",
+   "Baroness Carr"
+  ]
+ },
+ {
+  "id": 835,
+  "category": "current_stable",
+  "question": "Who is the Chief Justice of Australia?",
+  "expect_all": [],
+  "expect_any": [
+   "Gageler",
+   "Stephen Gageler"
+  ]
+ },
+ {
+  "id": 836,
+  "category": "sports_facts",
+  "question": "How many bases are there on a baseball diamond, including home plate?",
+  "expect_all": [],
+  "expect_any": [
+   "four",
+   "4"
+  ]
+ },
+ {
+  "id": 837,
+  "category": "sports_facts",
+  "question": "In target archery, how many points is the innermost ring of the target worth?",
+  "expect_all": [],
+  "expect_any": [
+   "10",
+   "ten"
+  ]
+ },
+ {
+  "id": 838,
+  "category": "sports_facts",
+  "question": "Which team won the UEFA Champions League final in 2024?",
+  "expect_all": [],
+  "expect_any": [
+   "Real Madrid"
+  ]
+ },
+ {
+  "id": 839,
+  "category": "sports_facts",
+  "question": "How long is the swimming leg of an Olympic-distance triathlon, in kilometres?",
+  "expect_all": [],
+  "expect_any": [
+   "1.5"
+  ]
+ },
+ {
+  "id": 840,
+  "category": "sports_facts",
+  "question": "What is the maximum number of rounds in a professional boxing championship fight?",
+  "expect_all": [],
+  "expect_any": [
+   "12",
+   "twelve"
+  ]
+ },
+ {
+  "id": 841,
+  "category": "history_dates",
+  "question": "In what year did the Suez Crisis take place?",
+  "expect_all": [],
+  "expect_any": [
+   "1956"
+  ]
+ },
+ {
+  "id": 842,
+  "category": "history_dates",
+  "question": "Who was the first President of Ireland?",
+  "expect_all": [],
+  "expect_any": [
+   "Hyde",
+   "Douglas Hyde"
+  ]
+ },
+ {
+  "id": 843,
+  "category": "history_dates",
+  "question": "In what year was the Fortran programming language first released?",
+  "expect_all": [],
+  "expect_any": [
+   "1957"
+  ]
+ },
+ {
+  "id": 844,
+  "category": "history_dates",
+  "question": "Which Frankish king was crowned emperor in Rome in the year 800?",
+  "expect_all": [],
+  "expect_any": [
+   "Charlemagne"
+  ]
+ },
+ {
+  "id": 845,
+  "category": "lead_word_traps",
+  "question": "What kind of animal is a Tasmanian devil?",
+  "expect_all": [],
+  "expect_any": [
+   "marsupial"
+  ]
+ },
+ {
+  "id": 846,
+  "category": "lead_word_traps",
+  "question": "A black widow is a type of what animal?",
+  "expect_all": [],
+  "expect_any": [
+   "spider"
+  ]
+ },
+ {
+  "id": 847,
+  "category": "lead_word_traps",
+  "question": "In British English, a biscuit is called what in American English?",
+  "expect_all": [],
+  "expect_any": [
+   "cookie"
+  ]
+ },
+ {
+  "id": 848,
+  "category": "lead_word_traps",
+  "question": "A coconut is not a true nut; what kind of fruit is it botanically?",
+  "expect_all": [],
+  "expect_any": [
+   "drupe"
+  ]
+ },
+ {
+  "id": 849,
+  "category": "technology_facts",
+  "question": "What does the abbreviation PDF stand for in computing?",
+  "expect_all": [],
+  "expect_any": [
+   "Portable Document Format"
+  ]
+ },
+ {
+  "id": 850,
+  "category": "capitals_geography",
+  "question": "What is the capital of Sri Lanka?",
+  "expect_all": [],
+  "expect_any": [
+   "Sri Jayawardenepura Kotte",
+   "Kotte",
+   "Colombo"
+  ]
+ }
+]

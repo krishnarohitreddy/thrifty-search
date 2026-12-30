@@ -1,0 +1,224 @@
+[
+ {
+  "id": 601,
+  "category": "coding",
+  "question": "How do I squash the last 3 commits into one?",
+  "expect_all": [],
+  "expect_any": [
+   "rebase -i",
+   "reset --soft"
+  ]
+ },
+ {
+  "id": 602,
+  "category": "coding",
+  "question": "npm ERR! EACCES permission denied when installing a global package",
+  "expect_all": [],
+  "expect_any": [
+   "nvm",
+   "prefix",
+   "chown"
+  ]
+ },
+ {
+  "id": 603,
+  "category": "coding",
+  "question": "How to parse JSON in bash from the command line",
+  "expect_all": [],
+  "expect_any": [
+   "jq"
+  ]
+ },
+ {
+  "id": 604,
+  "category": "cli_library",
+  "question": "pytest how to run a single test function",
+  "expect_all": [
+   "::"
+  ],
+  "expect_any": []
+ },
+ {
+  "id": 605,
+  "category": "general_fact",
+  "question": "How many time zones does France have including overseas territories?",
+  "expect_all": [],
+  "expect_any": [
+   "12",
+   "13",
+   "twelve",
+   "thirteen"
+  ]
+ },
+ {
+  "id": 606,
+  "category": "how_why",
+  "question": "Why does a mirror seem to flip left and right but not up and down?",
+  "expect_all": [],
+  "expect_any": [
+   "front to back",
+   "front-to-back",
+   "depth"
+  ]
+ },
+ {
+  "id": 607,
+  "category": "how_why",
+  "question": "How does GPS work out where you are?",
+  "expect_all": [],
+  "expect_any": [
+   "satellite",
+   "trilateration"
+  ]
+ },
+ {
+  "id": 608,
+  "category": "multi_part",
+  "question": "Which year did the Titanic sink and how many people died?",
+  "expect_all": [
+   "1912"
+  ],
+  "expect_any": [
+   "1,500",
+   "1,496",
+   "1,517",
+   "1500",
+   "1,490"
+  ]
+ },
+ {
+  "id": 609,
+  "category": "comparison",
+  "question": "Is the Pacific or the Atlantic deeper on average?",
+  "expect_all": [
+   "Pacific"
+  ],
+  "expect_any": [
+   "4,000",
+   "4,280",
+   "3,646",
+   "deepest",
+   "average depth"
+  ]
+ },
+ {
+  "id": 610,
+  "category": "comparison",
+  "question": "Compare HTTP/2 and HTTP/3",
+  "expect_all": [
+   "HTTP/3"
+  ],
+  "expect_any": [
+   "QUIC"
+  ]
+ },
+ {
+  "id": 611,
+  "category": "office_holder",
+  "question": "Who is the president of Chile?",
+  "expect_all": [],
+  "expect_any": [
+   "Kast"
+  ],
+  "time_varying": true
+ },
+ {
+  "id": 612,
+  "category": "office_holder",
+  "question": "Who is the CEO of Berkshire Hathaway now?",
+  "expect_all": [],
+  "expect_any": [
+   "Abel"
+  ],
+  "time_varying": true
+ },
+ {
+  "id": 613,
+  "category": "news",
+  "question": "What's the latest on the Russia talks?",
+  "expect_all": [
+   "published",
+   "Russia"
+  ],
+  "expect_any": [],
+  "time_varying": true
+ },
+ {
+  "id": 614,
+  "category": "news",
+  "question": "space news today",
+  "expect_all": [
+   "published"
+  ],
+  "expect_any": [
+   "space",
+   "NASA",
+   "rocket",
+   "moon",
+   "Moon"
+  ],
+  "time_varying": true
+ },
+ {
+  "id": 615,
+  "category": "weather",
+  "question": "is it going to snow in Denver tomorrow",
+  "expect_all": [
+   "Denver"
+  ],
+  "expect_any": [
+   "°F"
+  ],
+  "time_varying": true
+ },
+ {
+  "id": 616,
+  "category": "time_fx",
+  "question": "what's the time in Buenos Aires",
+  "expect_all": [
+   "Argentina"
+  ],
+  "expect_any": [
+   "-03:00"
+  ],
+  "time_varying": true
+ },
+ {
+  "id": 617,
+  "category": "version",
+  "question": "newest PHP version",
+  "expect_all": [],
+  "expect_any": [
+   "8.5"
+  ],
+  "time_varying": true
+ },
+ {
+  "id": 618,
+  "category": "price",
+  "question": "ChatGPT Plus monthly price",
+  "expect_all": [],
+  "expect_any": [
+   "$20"
+  ],
+  "time_varying": true
+ },
+ {
+  "id": 619,
+  "category": "niche_fact",
+  "question": "What is the official currency of Bhutan?",
+  "expect_all": [],
+  "expect_any": [
+   "ngultrum"
+  ]
+ },
+ {
+  "id": 620,
+  "category": "niche_fact",
+  "question": "Who was the first woman to win the Fields Medal?",
+  "expect_all": [],
+  "expect_any": [
+   "Mirzakhani"
+  ]
+ }
+]

@@ -1,0 +1,207 @@
+"""Usage report, product_search logging and owner-only file permissions."""
+import json
+import os
+import stat
+import unittest
+from contextlib import redirect_stderr, redirect_stdout
+from io import StringIO
+from pathlib import Path
+from unittest import mock
+
+from offline_support import OfflineTest
+
+from thrifty_search import middleware as mw
+from thrifty_search import private_files, report, server
+from thrifty_search import request_log as RL
+
+
+def mode(path):
+    return stat.S_IMODE(path.stat().st_mode)
+
+
+def line(query, timestamp="2026-12-30T12:00:00+00:00", **fields):
+    return json.dumps({"query": query, "timestamp": timestamp, **fields})
+
+
+class ReportTest(OfflineTest):
+    def setUp(self):
+        super().setUp()
+        self.log = self.tmp / "requests.jsonl"
+        self.out = self.tmp / "report.html"
+
+    def run_report(self, *args):
+        with redirect_stdout(StringIO()), redirect_stderr(StringIO()):
+            return report.main(list(args))
+
+    def test_old_and_new_lines_and_corrupt_ones(self):
+        self.log.write_text("\n".join([
+            line("old", approx_tokens=591),
+            line("new", tool="product_search", approx_tokens=100,
+                 saved_tokens_est=8491, cache_hit=True),
+            line("bare"),
+            "{not json", "[1]", '{"query": "no time"}', "",
+        ]))
+        calls, skipped = report.read_logs([self.log])
+        by_query = {c.query: c for c in calls}
+        self.assertEqual(skipped, 3)
+        self.assertEqual(by_query["old"].tool, "web_search")
+        self.assertEqual(by_query["old"].saved, 8000)
+        self.assertEqual(by_query["new"].tool, "product_search")
+        self.assertIsNone(by_query["bare"].saved)
+        page = report.render_html(calls, skipped)
+        self.assertIn("16,491", page)
+        self.assertIn("Skipped 3 unreadable", page)
+
+    def test_queries_are_escaped_and_csp_blocks_loading(self):
+        self.log.write_text(line('<script>alert("x")</script>\ud800'))
+        self.assertEqual(self.run_report(), 0)
+        page = self.out.read_text(encoding="utf-8")
+        self.assertNotIn("<script", page)
+        self.assertIn("&lt;script&gt;", page)
+        self.assertIn('http-equiv="Content-Security-Policy" content="'
+                      "default-src 'none'; style-src 'unsafe-inline';", page)
+        for loader in ("http://", "https://", "src=", "url(", "@import",
+                       "<link", "<a "):
+            self.assertNotIn(loader, page)
+
+    def test_days_newest_first(self):
+        self.log.write_text("\n".join([
+            line("earlier", "2026-12-01T12:00:00+00:00"),
+            line("later", "2026-12-20T12:00:00+00:00"),
+        ]))
+        page = report.render_html(*report.read_logs([self.log]))
+        self.assertEqual(page.count("<details>"), 2)
+        self.assertLess(page.index("later"), page.index("earlier"))
+
+    def test_empty_state(self):
+        self.assertEqual(self.run_report(), 0)
+        self.assertIn("No searches logged yet", self.out.read_text())
+
+    def test_report_and_log_are_tightened_to_owner_only(self):
+        self.log.write_text(line("q"))
+        self.out.write_text("stale")
+        self.log.chmod(0o644)
+        self.out.chmod(0o644)
+        self.tmp.chmod(0o755)
+        self.assertEqual(self.run_report(), 0)
+        self.assertEqual(mode(self.out), 0o600)
+        self.assertEqual(mode(self.log), 0o600)
+        self.assertEqual(mode(self.tmp), 0o700)
+
+    def test_refuses_git_work_tree_and_overwriting_a_log(self):
+        repo = self.tmp / "repo"
+        (repo / ".git").mkdir(parents=True)
+        for out in (repo / "sub" / "r.html", self.log):
+            with self.assertRaises(SystemExit):
+                self.run_report("--out", str(out))
+        self.assertFalse((repo / "sub").exists())
+
+    def test_refuses_a_target_that_is_not_a_regular_file(self):
+        self.assertEqual(self.run_report("--out", os.devnull), 1)
+        self.assertTrue(Path(os.devnull).is_char_device())
+
+
+class AnswerTest(unittest.TestCase):
+    def page(self, **fields):
+        return report.render_html([report.parse_line(line("q", **fields))])
+
+    def test_web_records_are_escaped_and_only_http_is_linked(self):
+        page = self.page(response={"notice": "<b>n</b>", "records": [
+            {"title": "<img src=x>", "url": 'https://a.test/?q="><script>',
+             "snippet": "snip", "key_facts": "fact"},
+            {"title": "bad", "url": "javascript:alert(1)"},
+            {"title": "worse", "url": "http://["},
+            "not a record",
+        ]})
+        for raw in ("<img", "<script", "<b>n", 'href="javascript', 'href="http://['):
+            self.assertNotIn(raw, page)
+        self.assertEqual(page.count("<a href="), 1)
+        self.assertIn('rel="noopener noreferrer" referrerpolicy="no-referrer"',
+                      page)
+        for shown in ("snip", "fact", "&lt;b&gt;n", "javascript:alert(1)"):
+            self.assertIn(shown, page)
+        self.assertIn(report.CSP, page)
+
+    def test_product_pick_and_refusal(self):
+        page = self.page(tool="product_search", response={
+            "pick": {"price": 1299.5, "seller": "Shop", "title": "Thing",
+                     "url": "https://a.test/p"},
+            "alternatives": [{"price": 1300, "seller": "Other"}]})
+        for shown in ("$1,299.50 at Shop", "Thing", "Alternatives", "Other"):
+            self.assertIn(shown, page)
+        page = self.page(tool="product_search", response={
+            "refusal": "REFUSAL: none",
+            "near_misses": [{"price": 5, "seller": "S", "why_not": "size"}]})
+        self.assertIn("REFUSAL: none", page)
+        self.assertIn("Near misses (not an answer)", page)
+
+    def test_line_without_a_response(self):
+        self.assertIn("No answer was stored", self.page())
+
+
+class PermissionTest(OfflineTest):
+    def test_new_directory_log_and_cache_are_owner_only(self):
+        state = self.tmp / "state"
+        os.environ["THRIFTY_SEARCH_HOME"] = str(state)
+        self.assertTrue(RL.log_request("q", path=state / "requests.jsonl"))
+        self.patch(mw, "CACHE_DIR", state)
+        mw._cache_put("q", "q", {})
+        self.assertEqual(mode(state), 0o700)
+        self.assertEqual({mode(p) for p in state.iterdir()}, {0o600})
+
+    def test_existing_files_are_tightened(self):
+        mw._cache_put("q", "q", {})
+        entry = next(self.tmp.glob("q_*.json"))
+        other = self.tmp / "other.json"
+        other.write_text("{}")
+        for path in (entry, other):
+            path.chmod(0o644)
+        private_files.tighten_cache(self.tmp)
+        self.assertEqual(mode(entry), 0o600)
+        self.assertEqual(mode(other), 0o644)  # not one of ours
+
+    def test_other_existing_directory_and_devnull_are_left_alone(self):
+        shared = self.tmp / "shared"
+        shared.mkdir()
+        shared.chmod(0o755)
+        with mock.patch.object(os, "chmod") as chmod:
+            private_files.ensure_dir(shared)
+            private_files.tighten_file(Path(os.devnull))
+            self.assertTrue(RL.log_request("q", path=os.devnull))
+        chmod.assert_not_called()
+        self.assertEqual(mode(shared), 0o755)
+
+
+class ProductLoggingTest(OfflineTest):
+    def entries(self):
+        path = self.tmp / "requests.jsonl"
+        return [json.loads(x) for x in path.read_text().splitlines()]
+
+    def test_keyless_and_cache_hit(self):
+        cached = {"mode": "exact", "query": "q", "refusal": "REFUSAL: x",
+                  "offers_passed_gate": [], "meta": {"cache_hit": False}}
+        mw._cache_put("pq", "q", cached)
+        text = server.product_search("q")
+        entry, = self.entries()
+        self.assertEqual(entry["tool"], "product_search")
+        self.assertIs(entry["cache_hit"], True)
+        self.assertEqual(entry["records_returned"], 0)
+        self.assertEqual(entry["approx_tokens"], mw.est_tokens(text))
+        self.assertEqual(entry["response"], json.loads(text))
+
+    def test_serper_path_refusal(self):
+        os.environ["SERPER_API_KEY"] = "test-key"
+        server.product_search("")  # refused before any request
+        entry, = self.entries()
+        self.assertEqual(entry["tool"], "product_search")
+        self.assertIs(entry["cache_hit"], False)
+        self.assertIn("REFUSAL", entry["response"]["refusal"])
+
+    def test_broken_log_does_not_break_product_search(self):
+        os.environ["SERPER_API_KEY"] = "test-key"
+        os.environ["THRIFTY_SEARCH_LOG"] = str(self.tmp)
+        self.assertIn("REFUSAL", server.product_search(""))
+
+
+if __name__ == "__main__":
+    unittest.main()

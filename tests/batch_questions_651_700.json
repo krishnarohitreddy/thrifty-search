@@ -1,0 +1,557 @@
+[
+ {
+  "id": 651,
+  "category": "multi_part",
+  "question": "What is the capital of Finland and what is its currency?",
+  "expect_all": [
+   "Helsinki"
+  ],
+  "expect_any": [
+   "euro"
+  ]
+ },
+ {
+  "id": 652,
+  "category": "multi_part",
+  "question": "Who wrote the novel Little Women and in which country was she born?",
+  "expect_all": [
+   "Alcott"
+  ],
+  "expect_any": [
+   "United States",
+   "Germantown",
+   "Pennsylvania",
+   "America"
+  ]
+ },
+ {
+  "id": 653,
+  "category": "multi_part",
+  "question": "Which element has the chemical symbol As and what is its atomic number?",
+  "expect_all": [
+   "arsenic"
+  ],
+  "expect_any": [
+   "33"
+  ]
+ },
+ {
+  "id": 654,
+  "category": "multi_part",
+  "question": "Who was the first person to run a mile in under four minutes and in what year did he do it?",
+  "expect_all": [
+   "Bannister"
+  ],
+  "expect_any": [
+   "1954"
+  ]
+ },
+ {
+  "id": 655,
+  "category": "multi_part",
+  "question": "What is the largest island in the Mediterranean Sea and to which country does it belong?",
+  "expect_all": [
+   "Sicily"
+  ],
+  "expect_any": [
+   "Italy"
+  ]
+ },
+ {
+  "id": 656,
+  "category": "multi_part",
+  "question": "Who composed the opera The Marriage of Figaro and in which country was he born?",
+  "expect_all": [
+   "Mozart"
+  ],
+  "expect_any": [
+   "Austria",
+   "Salzburg",
+   "Austrian"
+  ]
+ },
+ {
+  "id": 657,
+  "category": "multi_part",
+  "question": "What is the capital of Estonia and what is its currency?",
+  "expect_all": [
+   "Tallinn"
+  ],
+  "expect_any": [
+   "euro"
+  ]
+ },
+ {
+  "id": 658,
+  "category": "multi_part",
+  "question": "Who painted The Birth of Venus and what was his nationality?",
+  "expect_all": [
+   "Botticelli"
+  ],
+  "expect_any": [
+   "Italian",
+   "Italy",
+   "Florentine"
+  ]
+ },
+ {
+  "id": 659,
+  "category": "multi_part",
+  "question": "Which element has the chemical symbol Br and what is its atomic number?",
+  "expect_all": [
+   "bromine"
+  ],
+  "expect_any": [
+   "35"
+  ]
+ },
+ {
+  "id": 660,
+  "category": "multi_part",
+  "question": "Who discovered X-rays and in which country was he born?",
+  "expect_all": [
+   "R\u00f6ntgen"
+  ],
+  "expect_any": [
+   "Germany",
+   "German",
+   "Lennep"
+  ]
+ },
+ {
+  "id": 661,
+  "category": "multi_part",
+  "question": "What is the longest river in the United States and into which river does it flow?",
+  "expect_all": [
+   "Missouri"
+  ],
+  "expect_any": [
+   "Mississippi"
+  ]
+ },
+ {
+  "id": 662,
+  "category": "multi_part",
+  "question": "Who wrote the epic poem the Aeneid and in which empire did he live?",
+  "expect_all": [
+   "Virgil"
+  ],
+  "expect_any": [
+   "Roman",
+   "Rome",
+   "Roman Empire"
+  ]
+ },
+ {
+  "id": 663,
+  "category": "multi_part",
+  "question": "What is the capital of Vietnam and what is its currency?",
+  "expect_all": [
+   "Hanoi"
+  ],
+  "expect_any": [
+   "dong",
+   "\u0111\u1ed3ng"
+  ]
+ },
+ {
+  "id": 664,
+  "category": "multi_part",
+  "question": "Who was the first President of the Republic of India and in which year did he take office?",
+  "expect_all": [
+   "Rajendra Prasad"
+  ],
+  "expect_any": [
+   "1950"
+  ]
+ },
+ {
+  "id": 665,
+  "category": "how_why",
+  "question": "Why do cats have whiskers?",
+  "expect_all": [],
+  "expect_any": [
+   "sensory",
+   "sense",
+   "navigation",
+   "detect",
+   "spatial",
+   "feel"
+  ]
+ },
+ {
+  "id": 666,
+  "category": "how_why",
+  "question": "Why do some flowers only open at night?",
+  "expect_all": [],
+  "expect_any": [
+   "pollinat",
+   "moths",
+   "bats",
+   "cool",
+   "moisture",
+   "nocturnal"
+  ]
+ },
+ {
+  "id": 667,
+  "category": "how_why",
+  "question": "How do human eyes detect colour?",
+  "expect_all": [],
+  "expect_any": [
+   "cones",
+   "retina",
+   "photoreceptor",
+   "red, green and blue",
+   "three types"
+  ]
+ },
+ {
+  "id": 668,
+  "category": "how_why",
+  "question": "Why does the pitch of a passing siren change as it goes by?",
+  "expect_all": [],
+  "expect_any": [
+   "Doppler",
+   "frequency",
+   "waves",
+   "compressed",
+   "stretched"
+  ]
+ },
+ {
+  "id": 669,
+  "category": "how_why",
+  "question": "How do beavers build their dams?",
+  "expect_all": [],
+  "expect_any": [
+   "sticks",
+   "mud",
+   "logs",
+   "branches",
+   "stones",
+   "trees"
+  ]
+ },
+ {
+  "id": 670,
+  "category": "how_why",
+  "question": "Why do people blush when they feel embarrassed?",
+  "expect_all": [],
+  "expect_any": [
+   "blood",
+   "adrenaline",
+   "vessels",
+   "dilate",
+   "face",
+   "flow"
+  ]
+ },
+ {
+  "id": 671,
+  "category": "how_why",
+  "question": "How does a parachute slow down a falling person?",
+  "expect_all": [],
+  "expect_any": [
+   "air resistance",
+   "drag",
+   "surface area",
+   "canopy"
+  ]
+ },
+ {
+  "id": 672,
+  "category": "how_why",
+  "question": "Why do some animals change colour with the seasons?",
+  "expect_all": [],
+  "expect_any": [
+   "camouflage",
+   "snow",
+   "moult",
+   "molt",
+   "predators",
+   "blend"
+  ]
+ },
+ {
+  "id": 673,
+  "category": "how_why",
+  "question": "How do fish stay at the same depth without sinking or floating up?",
+  "expect_all": [],
+  "expect_any": [
+   "swim bladder",
+   "buoyancy",
+   "gas",
+   "air bladder"
+  ]
+ },
+ {
+  "id": 674,
+  "category": "how_why",
+  "question": "Why do the leaves of a Venus flytrap snap shut?",
+  "expect_all": [],
+  "expect_any": [
+   "trigger hairs",
+   "touch",
+   "snap",
+   "digest",
+   "insect",
+   "trap"
+  ]
+ },
+ {
+  "id": 675,
+  "category": "science_facts",
+  "question": "What is the chemical symbol for xenon?",
+  "expect_all": [],
+  "expect_any": [
+   "Xe"
+  ]
+ },
+ {
+  "id": 676,
+  "category": "science_facts",
+  "question": "How many pairs of legs does a centipede have on each body segment?",
+  "expect_all": [],
+  "expect_any": [
+   "one pair",
+   "a pair",
+   "single pair"
+  ]
+ },
+ {
+  "id": 677,
+  "category": "science_facts",
+  "question": "What is the most common gas in the Sun?",
+  "expect_all": [],
+  "expect_any": [
+   "hydrogen"
+  ]
+ },
+ {
+  "id": 678,
+  "category": "science_facts",
+  "question": "How long does the Earth take to spin once fully on its axis?",
+  "expect_all": [],
+  "expect_any": [
+   "24 hours",
+   "one day",
+   "a day",
+   "23 hours"
+  ]
+ },
+ {
+  "id": 679,
+  "category": "science_facts",
+  "question": "What is the smallest species of bird in the world?",
+  "expect_all": [],
+  "expect_any": [
+   "bee hummingbird",
+   "hummingbird"
+  ]
+ },
+ {
+  "id": 680,
+  "category": "science_facts",
+  "question": "Which part of a plant produces its seeds?",
+  "expect_all": [],
+  "expect_any": [
+   "flower",
+   "ovary"
+  ]
+ },
+ {
+  "id": 681,
+  "category": "current_stable",
+  "question": "Who is the Grand Duke of Luxembourg?",
+  "expect_all": [],
+  "expect_any": [
+   "Guillaume"
+  ]
+ },
+ {
+  "id": 682,
+  "category": "current_stable",
+  "question": "Who is the President of the European Central Bank?",
+  "expect_all": [],
+  "expect_any": [
+   "Lagarde",
+   "Christine Lagarde"
+  ]
+ },
+ {
+  "id": 683,
+  "category": "current_stable",
+  "question": "Who is the President of the World Economic Forum?",
+  "expect_all": [],
+  "expect_any": [
+   "Brende",
+   "B\u00f8rge Brende",
+   "Borge Brende"
+  ]
+ },
+ {
+  "id": 684,
+  "category": "current_stable",
+  "question": "Who is the Chief Justice of Canada?",
+  "expect_all": [],
+  "expect_any": [
+   "Wagner",
+   "Richard Wagner"
+  ]
+ },
+ {
+  "id": 685,
+  "category": "current_stable",
+  "question": "Who is the Commissioner of the NBA?",
+  "expect_all": [],
+  "expect_any": [
+   "Silver",
+   "Adam Silver"
+  ]
+ },
+ {
+  "id": 686,
+  "category": "sports_facts",
+  "question": "How many players does a fastpitch softball team have on the field at once?",
+  "expect_all": [],
+  "expect_any": [
+   "nine"
+  ]
+ },
+ {
+  "id": 687,
+  "category": "sports_facts",
+  "question": "What is the only sport to have been played on the surface of the Moon?",
+  "expect_all": [],
+  "expect_any": [
+   "golf"
+  ]
+ },
+ {
+  "id": 688,
+  "category": "sports_facts",
+  "question": "How many points is a goal worth in Australian rules football?",
+  "expect_all": [],
+  "expect_any": [
+   "six"
+  ]
+ },
+ {
+  "id": 689,
+  "category": "sports_facts",
+  "question": "Which country has won the most Olympic medals overall?",
+  "expect_all": [],
+  "expect_any": [
+   "United States",
+   "America",
+   "USA"
+  ]
+ },
+ {
+  "id": 690,
+  "category": "sports_facts",
+  "question": "In snooker, how many points is the black ball worth?",
+  "expect_all": [],
+  "expect_any": [
+   "seven"
+  ]
+ },
+ {
+  "id": 691,
+  "category": "history_dates",
+  "question": "In what year were the first Nobel Prizes awarded?",
+  "expect_all": [],
+  "expect_any": [
+   "1901"
+  ]
+ },
+ {
+  "id": 692,
+  "category": "history_dates",
+  "question": "Who wrote the book On the Origin of Species?",
+  "expect_all": [],
+  "expect_any": [
+   "Darwin",
+   "Charles Darwin"
+  ]
+ },
+ {
+  "id": 693,
+  "category": "history_dates",
+  "question": "In what year was the first Tour de France held?",
+  "expect_all": [],
+  "expect_any": [
+   "1903"
+  ]
+ },
+ {
+  "id": 694,
+  "category": "history_dates",
+  "question": "Who was the first woman in the world to become prime minister of a country?",
+  "expect_all": [],
+  "expect_any": [
+   "Bandaranaike",
+   "Sirimavo Bandaranaike"
+  ]
+ },
+ {
+  "id": 695,
+  "category": "lead_word_traps",
+  "question": "What kind of animal is a mountain lion?",
+  "expect_all": [],
+  "expect_any": [
+   "cougar",
+   "puma",
+   "cat",
+   "feline"
+  ]
+ },
+ {
+  "id": 696,
+  "category": "lead_word_traps",
+  "question": "A pencil lead contains no lead at all; what is it actually made of?",
+  "expect_all": [],
+  "expect_any": [
+   "graphite"
+  ]
+ },
+ {
+  "id": 697,
+  "category": "lead_word_traps",
+  "question": "What kind of animal is a firefly?",
+  "expect_all": [],
+  "expect_any": [
+   "beetle"
+  ]
+ },
+ {
+  "id": 698,
+  "category": "lead_word_traps",
+  "question": "Welsh rarebit, also called Welsh rabbit, is a dish made mainly of what?",
+  "expect_all": [],
+  "expect_any": [
+   "cheese",
+   "toast"
+  ]
+ },
+ {
+  "id": 699,
+  "category": "technology_facts",
+  "question": "What does Wi-Fi use to carry data between devices?",
+  "expect_all": [],
+  "expect_any": [
+   "radio waves",
+   "radio"
+  ]
+ },
+ {
+  "id": 700,
+  "category": "capitals_geography",
+  "question": "What is the capital of Tanzania?",
+  "expect_all": [],
+  "expect_any": [
+   "Dodoma"
+  ]
+ }
+]

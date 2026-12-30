@@ -1,0 +1,38 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.venv/
+venv/
+.ruff_cache/
+.mypy_cache/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# secrets and local config
+.env
+.env.*
+!.env.example
+thrifty-search.toml
+
+# caches, logs and run output
+*.jsonl
+*.log
+cache/
+/results/
+
+# eval output and saved third-party responses (question lists and runners are kept)
+eval/raw-*/
+eval/results-*
+eval/search-*
+
+# editors and OS
+.DS_Store
+.idea/
+.vscode/
+.claude/
+.cursor/
+CLAUDE.local.md

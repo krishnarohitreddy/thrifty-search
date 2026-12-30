@@ -1,0 +1,562 @@
+[
+ {
+  "id": 601,
+  "category": "multi_part",
+  "question": "What is the capital of Poland and what is its currency?",
+  "expect_all": [
+   "Warsaw"
+  ],
+  "expect_any": [
+   "z\u0142oty",
+   "zloty"
+  ]
+ },
+ {
+  "id": 602,
+  "category": "multi_part",
+  "question": "What is the capital of Hungary and what is its currency?",
+  "expect_all": [
+   "Budapest"
+  ],
+  "expect_any": [
+   "forint"
+  ]
+ },
+ {
+  "id": 603,
+  "category": "multi_part",
+  "question": "Who wrote the novel The Scarlet Letter and in which country was he born?",
+  "expect_all": [
+   "Hawthorne"
+  ],
+  "expect_any": [
+   "United States",
+   "America",
+   "Salem",
+   "Massachusetts"
+  ]
+ },
+ {
+  "id": 604,
+  "category": "multi_part",
+  "question": "Who composed the musical West Side Story and in which country was he born?",
+  "expect_all": [
+   "Bernstein"
+  ],
+  "expect_any": [
+   "United States",
+   "Lawrence",
+   "Massachusetts",
+   "America"
+  ]
+ },
+ {
+  "id": 605,
+  "category": "multi_part",
+  "question": "Which element has the chemical symbol Cr and what is its atomic number?",
+  "expect_all": [
+   "chromium"
+  ],
+  "expect_any": [
+   "24"
+  ]
+ },
+ {
+  "id": 606,
+  "category": "multi_part",
+  "question": "Who was the first person to sail solo around the world and in what year did he complete the voyage?",
+  "expect_all": [
+   "Slocum"
+  ],
+  "expect_any": [
+   "1898"
+  ]
+ },
+ {
+  "id": 607,
+  "category": "multi_part",
+  "question": "What is the longest river in Europe and into which sea does it flow?",
+  "expect_all": [
+   "Volga"
+  ],
+  "expect_any": [
+   "Caspian"
+  ]
+ },
+ {
+  "id": 608,
+  "category": "multi_part",
+  "question": "Who painted the Water Lilies series of paintings and what was his nationality?",
+  "expect_all": [
+   "Monet"
+  ],
+  "expect_any": [
+   "French",
+   "France"
+  ]
+ },
+ {
+  "id": 609,
+  "category": "multi_part",
+  "question": "What is the capital of the Czech Republic and what is its currency?",
+  "expect_all": [
+   "Prague"
+  ],
+  "expect_any": [
+   "koruna",
+   "crown"
+  ]
+ },
+ {
+  "id": 610,
+  "category": "multi_part",
+  "question": "Who wrote the novel Dracula and in which country was he born?",
+  "expect_all": [
+   "Stoker"
+  ],
+  "expect_any": [
+   "Ireland",
+   "Irish",
+   "Dublin"
+  ]
+ },
+ {
+  "id": 611,
+  "category": "multi_part",
+  "question": "Which moon is the largest in the solar system and which planet does it orbit?",
+  "expect_all": [
+   "Ganymede"
+  ],
+  "expect_any": [
+   "Jupiter"
+  ]
+ },
+ {
+  "id": 612,
+  "category": "multi_part",
+  "question": "Who invented the steam locomotive and what was his nationality?",
+  "expect_all": [
+   "Stephenson"
+  ],
+  "expect_any": [
+   "English",
+   "British",
+   "England"
+  ]
+ },
+ {
+  "id": 613,
+  "category": "multi_part",
+  "question": "What is the deepest lake in the world and in which country is it located?",
+  "expect_all": [
+   "Baikal"
+  ],
+  "expect_any": [
+   "Russia"
+  ]
+ },
+ {
+  "id": 614,
+  "category": "multi_part",
+  "question": "Who wrote the play A Midsummer Night's Dream and in what century was it written?",
+  "expect_all": [
+   "Shakespeare"
+  ],
+  "expect_any": [
+   "16th",
+   "sixteenth",
+   "1595",
+   "1596"
+  ]
+ },
+ {
+  "id": 615,
+  "category": "how_why",
+  "question": "Why do people dream during sleep?",
+  "expect_all": [],
+  "expect_any": [
+   "memory",
+   "brain",
+   "REM",
+   "consolidation",
+   "processing",
+   "emotions"
+  ]
+ },
+ {
+  "id": 616,
+  "category": "how_why",
+  "question": "Why do some animals pretend to be dead when threatened?",
+  "expect_all": [],
+  "expect_any": [
+   "predator",
+   "thanatosis",
+   "defence",
+   "defense",
+   "survival",
+   "escape"
+  ]
+ },
+ {
+  "id": 617,
+  "category": "how_why",
+  "question": "How does a kettle whistle when the water inside boils?",
+  "expect_all": [],
+  "expect_any": [
+   "steam",
+   "pressure",
+   "vibration",
+   "spout",
+   "air"
+  ]
+ },
+ {
+  "id": 618,
+  "category": "how_why",
+  "question": "Why do humans have fingerprints?",
+  "expect_all": [],
+  "expect_any": [
+   "grip",
+   "friction",
+   "touch",
+   "sensitivity",
+   "grasp"
+  ]
+ },
+ {
+  "id": 619,
+  "category": "how_why",
+  "question": "How do salmon find their way back to the stream where they were born?",
+  "expect_all": [],
+  "expect_any": [
+   "smell",
+   "olfactory",
+   "imprinting",
+   "magnetic",
+   "scent"
+  ]
+ },
+ {
+  "id": 620,
+  "category": "how_why",
+  "question": "Why does the Earth have a magnetic field?",
+  "expect_all": [],
+  "expect_any": [
+   "core",
+   "iron",
+   "dynamo",
+   "molten",
+   "liquid",
+   "movement"
+  ]
+ },
+ {
+  "id": 621,
+  "category": "how_why",
+  "question": "How do plants know which way to grow their roots and shoots?",
+  "expect_all": [],
+  "expect_any": [
+   "gravity",
+   "gravitropism",
+   "geotropism",
+   "auxin",
+   "light",
+   "statoliths"
+  ]
+ },
+ {
+  "id": 622,
+  "category": "how_why",
+  "question": "Why do many birds sing loudly at dawn?",
+  "expect_all": [],
+  "expect_any": [
+   "mating",
+   "territory",
+   "attract",
+   "dawn chorus",
+   "communication",
+   "mate"
+  ]
+ },
+ {
+  "id": 623,
+  "category": "how_why",
+  "question": "How does a yo-yo come back up to your hand after going down?",
+  "expect_all": [],
+  "expect_any": [
+   "friction",
+   "spin",
+   "string",
+   "angular momentum",
+   "sleep",
+   "gyroscopic"
+  ]
+ },
+ {
+  "id": 624,
+  "category": "how_why",
+  "question": "Why do rivers flow towards the sea?",
+  "expect_all": [],
+  "expect_any": [
+   "gravity",
+   "downhill",
+   "elevation",
+   "slope",
+   "gradient"
+  ]
+ },
+ {
+  "id": 625,
+  "category": "science_facts",
+  "question": "What is the chemical symbol for manganese?",
+  "expect_all": [],
+  "expect_any": [
+   "Mn"
+  ]
+ },
+ {
+  "id": 626,
+  "category": "science_facts",
+  "question": "How many hearts does an octopus have?",
+  "expect_all": [],
+  "expect_any": [
+   "three"
+  ]
+ },
+ {
+  "id": 627,
+  "category": "science_facts",
+  "question": "Which is the densest planet in our solar system?",
+  "expect_all": [],
+  "expect_any": [
+   "Earth"
+  ]
+ },
+ {
+  "id": 628,
+  "category": "science_facts",
+  "question": "What is the main component of natural gas?",
+  "expect_all": [],
+  "expect_any": [
+   "methane"
+  ]
+ },
+ {
+  "id": 629,
+  "category": "science_facts",
+  "question": "How many true bones does a shark's skeleton have?",
+  "expect_all": [],
+  "expect_any": [
+   "cartilage",
+   "no bones",
+   "zero",
+   "none"
+  ]
+ },
+ {
+  "id": 630,
+  "category": "science_facts",
+  "question": "What unit is used to measure the energy content of food?",
+  "expect_all": [],
+  "expect_any": [
+   "calorie",
+   "kilocalorie",
+   "Calorie"
+  ]
+ },
+ {
+  "id": 631,
+  "category": "current_stable",
+  "question": "Who is the President of the International Committee of the Red Cross?",
+  "expect_all": [],
+  "expect_any": [
+   "Spoljaric",
+   "\u0160poljari\u0107",
+   "Mirjana Spoljaric"
+  ]
+ },
+ {
+  "id": 632,
+  "category": "current_stable",
+  "question": "Who is the Secretary-General of the Commonwealth of Nations?",
+  "expect_all": [],
+  "expect_any": [
+   "Botchwey",
+   "Shirley Botchwey"
+  ]
+ },
+ {
+  "id": 633,
+  "category": "current_stable",
+  "question": "Who is the Director-General of the International Atomic Energy Agency?",
+  "expect_all": [],
+  "expect_any": [
+   "Grossi",
+   "Rafael Grossi"
+  ]
+ },
+ {
+  "id": 634,
+  "category": "current_stable",
+  "question": "Who is the Chairman of the International Cricket Council?",
+  "expect_all": [],
+  "expect_any": [
+   "Jay Shah"
+  ]
+ },
+ {
+  "id": 635,
+  "category": "current_stable",
+  "question": "Who is the Archbishop of Canterbury?",
+  "expect_all": [],
+  "expect_any": [
+   "Mullally",
+   "Sarah Mullally"
+  ]
+ },
+ {
+  "id": 636,
+  "category": "sports_facts",
+  "question": "How many players does a Gaelic football team have on the field at once?",
+  "expect_all": [],
+  "expect_any": [
+   "fifteen"
+  ]
+ },
+ {
+  "id": 637,
+  "category": "sports_facts",
+  "question": "How many points is a free throw worth in basketball?",
+  "expect_all": [],
+  "expect_any": [
+   "one"
+  ]
+ },
+ {
+  "id": 638,
+  "category": "sports_facts",
+  "question": "The Ryder Cup is a team competition in which sport?",
+  "expect_all": [],
+  "expect_any": [
+   "golf"
+  ]
+ },
+ {
+  "id": 639,
+  "category": "sports_facts",
+  "question": "How many minutes of playing time are there in a standard ice hockey game?",
+  "expect_all": [],
+  "expect_any": [
+   "sixty",
+   "60 minutes",
+   "three periods"
+  ]
+ },
+ {
+  "id": 640,
+  "category": "sports_facts",
+  "question": "Which female gymnast has won the most Olympic medals in history?",
+  "expect_all": [],
+  "expect_any": [
+   "Latynina",
+   "Larisa Latynina"
+  ]
+ },
+ {
+  "id": 641,
+  "category": "history_dates",
+  "question": "In what year was the first successful human heart transplant performed?",
+  "expect_all": [],
+  "expect_any": [
+   "1967"
+  ]
+ },
+ {
+  "id": 642,
+  "category": "history_dates",
+  "question": "Who was the first Chancellor of the German Empire?",
+  "expect_all": [],
+  "expect_any": [
+   "Bismarck",
+   "Otto von Bismarck"
+  ]
+ },
+ {
+  "id": 643,
+  "category": "history_dates",
+  "question": "In what year did the California Gold Rush begin?",
+  "expect_all": [],
+  "expect_any": [
+   "1848",
+   "1849"
+  ]
+ },
+ {
+  "id": 644,
+  "category": "history_dates",
+  "question": "Who was the first king of a unified Italy?",
+  "expect_all": [],
+  "expect_any": [
+   "Victor Emmanuel II",
+   "Vittorio Emanuele II"
+  ]
+ },
+ {
+  "id": 645,
+  "category": "lead_word_traps",
+  "question": "What kind of animal is a jellyfish?",
+  "expect_all": [],
+  "expect_any": [
+   "cnidarian",
+   "invertebrate"
+  ]
+ },
+ {
+  "id": 646,
+  "category": "lead_word_traps",
+  "question": "A koala is often called a koala bear, but what kind of animal is it really?",
+  "expect_all": [],
+  "expect_any": [
+   "marsupial"
+  ]
+ },
+ {
+  "id": 647,
+  "category": "lead_word_traps",
+  "question": "What is a shooting star actually made of?",
+  "expect_all": [],
+  "expect_any": [
+   "meteor",
+   "meteoroid",
+   "rock"
+  ]
+ },
+ {
+  "id": 648,
+  "category": "lead_word_traps",
+  "question": "A Bombay duck is a type of what animal?",
+  "expect_all": [],
+  "expect_any": [
+   "fish",
+   "lizardfish"
+  ]
+ },
+ {
+  "id": 649,
+  "category": "technology_facts",
+  "question": "In what year was the first website published?",
+  "expect_all": [],
+  "expect_any": [
+   "1991"
+  ]
+ },
+ {
+  "id": 650,
+  "category": "capitals_geography",
+  "question": "What is the capital of Uruguay?",
+  "expect_all": [],
+  "expect_any": [
+   "Montevideo"
+  ]
+ }
+]

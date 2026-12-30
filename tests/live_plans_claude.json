@@ -1,0 +1,1148 @@
+{
+  "What is the capital of Australia?": {
+    "sub_queries": [
+      "capital city of Australia"
+    ],
+    "intents": [
+      "Find the capital city of Australia"
+    ]
+  },
+  "What is the capital of Japan?": {
+    "sub_queries": [
+      "capital city of Japan"
+    ],
+    "intents": [
+      "Find the capital city of Japan"
+    ]
+  },
+  "What is the capital of Canada?": {
+    "sub_queries": [
+      "capital city of Canada"
+    ],
+    "intents": [
+      "Find the capital city of Canada"
+    ]
+  },
+  "What is the capital of Brazil?": {
+    "sub_queries": [
+      "capital city of Brazil"
+    ],
+    "intents": [
+      "Find the capital city of Brazil"
+    ]
+  },
+  "What is the capital of Egypt?": {
+    "sub_queries": [
+      "capital city of Egypt"
+    ],
+    "intents": [
+      "Find the capital city of Egypt"
+    ]
+  },
+  "What is the capital of Norway?": {
+    "sub_queries": [
+      "capital city of Norway"
+    ],
+    "intents": [
+      "Find the capital city of Norway"
+    ]
+  },
+  "What is the capital of Poland?": {
+    "sub_queries": [
+      "capital city of Poland"
+    ],
+    "intents": [
+      "Find the capital city of Poland"
+    ]
+  },
+  "What is the capital of Thailand?": {
+    "sub_queries": [
+      "capital city of Thailand"
+    ],
+    "intents": [
+      "Find the capital city of Thailand"
+    ]
+  },
+  "What is the capital of Kenya?": {
+    "sub_queries": [
+      "capital city of Kenya"
+    ],
+    "intents": [
+      "Find the capital city of Kenya"
+    ]
+  },
+  "What is the capital of Switzerland?": {
+    "sub_queries": [
+      "capital city of Switzerland"
+    ],
+    "intents": [
+      "Find the capital city of Switzerland"
+    ]
+  },
+  "What is the largest ocean on Earth?": {
+    "sub_queries": [
+      "largest ocean on Earth by area",
+      "Pacific Ocean Atlantic Ocean Indian Ocean size comparison"
+    ],
+    "intents": [
+      "Find which ocean is the largest",
+      "Verify the relative sizes of major oceans"
+    ]
+  },
+  "Which river flows through Egypt?": {
+    "sub_queries": [
+      "river flows through Egypt"
+    ],
+    "intents": [
+      "Find the major river that flows through Egypt"
+    ]
+  },
+  "What is the largest hot desert in the world?": {
+    "sub_queries": [
+      "largest hot desert world",
+      "Sahara Desert size area square kilometers"
+    ],
+    "intents": [
+      "Find which hot desert is the largest",
+      "Verify the size of the Sahara Desert to confirm it is the largest"
+    ]
+  },
+  "Mount Everest lies on the border of Nepal and which other country?": {
+    "sub_queries": [
+      "Mount Everest border countries Nepal",
+      "Mount Everest location China Tibet"
+    ],
+    "intents": [
+      "Find which countries share the Mount Everest border",
+      "Confirm the other country bordering Mount Everest besides Nepal"
+    ]
+  },
+  "What is the capital of Iceland?": {
+    "sub_queries": [
+      "capital city of Iceland"
+    ],
+    "intents": [
+      "Find the capital city of Iceland"
+    ]
+  },
+  "What is the boiling point of water at sea level in Celsius?": {
+    "sub_queries": [
+      "boiling point of water sea level Celsius"
+    ],
+    "intents": [
+      "Find the specific boiling point temperature of water at standard sea level atmospheric pressure in Celsius"
+    ]
+  },
+  "What is the chemical symbol for gold?": {
+    "sub_queries": [
+      "gold chemical symbol periodic table"
+    ],
+    "intents": [
+      "Find the chemical symbol used to represent gold in chemistry"
+    ]
+  },
+  "What is the speed of light in a vacuum in kilometres per second?": {
+    "sub_queries": [
+      "speed of light vacuum kilometres per second"
+    ],
+    "intents": [
+      "Find the exact speed of light in vacuum expressed in km/s"
+    ]
+  },
+  "What is the chemical formula for water?": {
+    "sub_queries": [
+      "water chemical formula"
+    ],
+    "intents": [
+      "Find the chemical composition of water"
+    ]
+  },
+  "Which planet is closest to the Sun?": {
+    "sub_queries": [
+      "closest planet to the Sun distance",
+      "planets solar system order from Sun"
+    ],
+    "intents": [
+      "Find which planet has the smallest distance to the Sun",
+      "Verify planetary order to confirm the closest one"
+    ]
+  },
+  "What is the largest planet in our solar system?": {
+    "sub_queries": [
+      "largest planet solar system"
+    ],
+    "intents": [
+      "Find which planet is the largest in our solar system"
+    ]
+  },
+  "Photosynthesis in plants produces which gas?": {
+    "sub_queries": [
+      "photosynthesis in plants gas produced",
+      "photosynthesis oxygen carbon dioxide output"
+    ],
+    "intents": [
+      "Find what gas is produced as a result of photosynthesis",
+      "Clarify the specific gas output from the photosynthesis process"
+    ]
+  },
+  "How many bones are in the adult human body?": {
+    "sub_queries": [
+      "adult human body number of bones",
+      "human skeleton bone count anatomy"
+    ],
+    "intents": [
+      "Find the total count of bones in an adult human",
+      "Verify the bone count through anatomical reference"
+    ]
+  },
+  "What shape is a DNA molecule?": {
+    "sub_queries": [
+      "DNA molecule shape structure"
+    ],
+    "intents": [
+      "Find the geometric shape and structural form of a DNA molecule"
+    ]
+  },
+  "Which force keeps the planets in orbit around the Sun?": {
+    "sub_queries": [
+      "gravitational force planets orbit Sun",
+      "what force keeps planets orbiting Sun physics"
+    ],
+    "intents": [
+      "Find the name of the force responsible for planetary orbits",
+      "Understand the mechanism of planetary orbital motion around the Sun"
+    ]
+  },
+  "What is the hardest naturally occurring mineral?": {
+    "sub_queries": [
+      "hardest naturally occurring mineral",
+      "mineral hardness scale Mohs"
+    ],
+    "intents": [
+      "Find which mineral has the highest hardness in nature",
+      "Understand the hardness measurement scale to verify the answer"
+    ]
+  },
+  "Which gas do plants absorb from the air for photosynthesis?": {
+    "sub_queries": [
+      "gas plants absorb photosynthesis",
+      "photosynthesis carbon dioxide input"
+    ],
+    "intents": [
+      "Find what gas plants take in during photosynthesis",
+      "Confirm the role of carbon dioxide in photosynthesis"
+    ]
+  },
+  "What is the first element on the periodic table?": {
+    "sub_queries": [
+      "first element periodic table"
+    ],
+    "intents": [
+      "Find the element with atomic number 1 on the periodic table"
+    ]
+  },
+  "What does the Earth revolve around?": {
+    "sub_queries": [
+      "Earth orbital motion around Sun",
+      "Earth revolution celestial mechanics"
+    ],
+    "intents": [
+      "Find what celestial body Earth orbits",
+      "Confirm the mechanics of Earth's revolution"
+    ]
+  },
+  "Which organ pumps blood around the human body?": {
+    "sub_queries": [
+      "heart organ pumps blood human body"
+    ],
+    "intents": [
+      "Identify which organ is responsible for pumping blood throughout the human circulatory system"
+    ]
+  },
+  "What year did Apollo 11 land on the Moon?": {
+    "sub_queries": [
+      "Apollo 11 Moon landing year"
+    ],
+    "intents": [
+      "Find the year Apollo 11 successfully landed on the Moon"
+    ]
+  },
+  "In what year did World War II end?": {
+    "sub_queries": [
+      "World War II end year"
+    ],
+    "intents": [
+      "Find the year when World War II ended"
+    ]
+  },
+  "Who was the first President of the United States?": {
+    "sub_queries": [
+      "first President of the United States"
+    ],
+    "intents": [
+      "Find the name of the first U.S. President"
+    ]
+  },
+  "In what year did the Berlin Wall fall?": {
+    "sub_queries": [
+      "Berlin Wall fall year"
+    ],
+    "intents": [
+      "Find the year when the Berlin Wall fell"
+    ]
+  },
+  "In what year did the Titanic sink?": {
+    "sub_queries": [
+      "Titanic sinking year"
+    ],
+    "intents": [
+      "Find the year the Titanic sank"
+    ]
+  },
+  "In what year was the United States Declaration of Independence adopted?": {
+    "sub_queries": [
+      "United States Declaration of Independence adoption year"
+    ],
+    "intents": [
+      "Find the year the Declaration of Independence was adopted"
+    ]
+  },
+  "What writing system did the ancient Egyptians use?": {
+    "sub_queries": [
+      "ancient Egyptian writing system",
+      "hieroglyphics Egypt ancient"
+    ],
+    "intents": [
+      "Find the name and type of writing system used in ancient Egypt",
+      "Confirm details about hieroglyphics as the Egyptian writing system"
+    ]
+  },
+  "Julius Caesar was a leader of which ancient state?": {
+    "sub_queries": [
+      "Julius Caesar leader ancient state",
+      "Julius Caesar Roman Republic role"
+    ],
+    "intents": [
+      "Find which ancient state Julius Caesar led",
+      "Confirm Julius Caesar's position in the Roman Republic"
+    ]
+  },
+  "In what year did World War I begin?": {
+    "sub_queries": [
+      "World War I start year",
+      "World War I beginning date"
+    ],
+    "intents": [
+      "Find the year WWI started",
+      "Confirm the start date of World War I"
+    ]
+  },
+  "In what year did the Wright brothers make their first powered flight?": {
+    "sub_queries": [
+      "Wright brothers first powered flight year"
+    ],
+    "intents": [
+      "Find the year of the Wright brothers' first successful powered flight"
+    ]
+  },
+  "In what year did India gain independence from Britain?": {
+    "sub_queries": [
+      "India independence from Britain year"
+    ],
+    "intents": [
+      "Find the year India gained independence from British rule"
+    ]
+  },
+  "In what year did the French Revolution begin?": {
+    "sub_queries": [
+      "French Revolution start year",
+      "French Revolution beginning date"
+    ],
+    "intents": [
+      "Find the year the French Revolution started",
+      "Confirm the beginning year of the French Revolution"
+    ]
+  },
+  "Who painted the Mona Lisa?": {
+    "sub_queries": [
+      "Mona Lisa painter artist"
+    ],
+    "intents": [
+      "Find who created the Mona Lisa painting"
+    ]
+  },
+  "The Great Wall is located in which country?": {
+    "sub_queries": [
+      "Great Wall location country"
+    ],
+    "intents": [
+      "Find which country the Great Wall is located in"
+    ]
+  },
+  "In what year did the American Civil War end?": {
+    "sub_queries": [
+      "American Civil War end year"
+    ],
+    "intents": [
+      "Find the year the American Civil War concluded"
+    ]
+  },
+  "Which is taller, the Burj Khalifa or the Shanghai Tower?": {
+    "sub_queries": [
+      "Burj Khalifa height metres",
+      "Shanghai Tower height metres"
+    ],
+    "intents": [
+      "Find the height of Burj Khalifa in meters",
+      "Find the height of Shanghai Tower in meters"
+    ]
+  },
+  "Which planet is larger, Jupiter or Saturn?": {
+    "sub_queries": [
+      "Jupiter planet diameter size",
+      "Saturn planet diameter size"
+    ],
+    "intents": [
+      "Find Jupiter's size measurement",
+      "Find Saturn's size measurement"
+    ]
+  },
+  "Which ocean is larger, the Pacific or the Atlantic?": {
+    "sub_queries": [
+      "Pacific Ocean size area square kilometers",
+      "Atlantic Ocean size area square kilometers"
+    ],
+    "intents": [
+      "Find the total area of the Pacific Ocean",
+      "Find the total area of the Atlantic Ocean"
+    ]
+  },
+  "Which travels faster, light or sound?": {
+    "sub_queries": [
+      "light speed metres per second",
+      "sound speed metres per second"
+    ],
+    "intents": [
+      "Find the speed of light in standard units",
+      "Find the speed of sound in standard units"
+    ]
+  },
+  "Which is heavier, a kilogram of steel or a kilogram of feathers?": {
+    "sub_queries": [
+      "sub_queries\": [],",
+      "intents\": []",
+      "This is a trick question that doesn't require search queries. A kilogram of steel and a kilogram of feathers weigh exactly the same\u2014one kilogram each. The question tests whether the respondent conflates mass/weight with density or volume. No factual lookup is needed to answer this."
+    ],
+    "intents": null
+  },
+  "Which planet is closer to the Sun, Mercury or Venus?": {
+    "sub_queries": [
+      "Mercury distance from Sun",
+      "Venus distance from Sun"
+    ],
+    "intents": [
+      "Find Mercury's orbital distance from the Sun",
+      "Find Venus's orbital distance from the Sun"
+    ]
+  },
+  "Which country is bigger by land area, Russia or Canada?": {
+    "sub_queries": [
+      "Russia land area square kilometers",
+      "Canada land area square kilometers"
+    ],
+    "intents": [
+      "Find the total land area of Russia",
+      "Find the total land area of Canada"
+    ]
+  },
+  "Which is taller, the Eiffel Tower or the Statue of Liberty?": {
+    "sub_queries": [
+      "Eiffel Tower height metres",
+      "Statue of Liberty height metres"
+    ],
+    "intents": [
+      "Find the total height of the Eiffel Tower",
+      "Find the total height of the Statue of Liberty"
+    ]
+  },
+  "Which has more legs, a spider or an insect?": {
+    "sub_queries": [
+      "spider number of legs",
+      "insect number of legs"
+    ],
+    "intents": [
+      "Find how many legs a spider has",
+      "Find how many legs an insect has"
+    ]
+  },
+  "Which animal is faster, a cheetah or a horse?": {
+    "sub_queries": [
+      "cheetah maximum running speed",
+      "horse maximum running speed"
+    ],
+    "intents": [
+      "Find the top speed a cheetah can reach",
+      "Find the top speed a horse can reach"
+    ]
+  },
+  "Which has more sides, a hexagon or a pentagon?": {
+    "sub_queries": [
+      "hexagon number of sides",
+      "pentagon number of sides"
+    ],
+    "intents": [
+      "Find the number of sides a hexagon has",
+      "Find the number of sides a pentagon has"
+    ]
+  },
+  "Which is hotter, the surface of the Sun or the surface of the Moon?": {
+    "sub_queries": [
+      "Sun surface temperature degrees",
+      "Moon surface temperature degrees"
+    ],
+    "intents": [
+      "Find the temperature of the Sun's surface",
+      "Find the temperature of the Moon's surface"
+    ]
+  },
+  "Who painted the Mona Lisa and in what century was it painted?": {
+    "sub_queries": [
+      "Mona Lisa painter artist",
+      "Mona Lisa painted century when"
+    ],
+    "intents": [
+      "Find who created the Mona Lisa",
+      "Find the century in which the Mona Lisa was painted"
+    ]
+  },
+  "Who was the first President of the United States and in which state was he born?": {
+    "sub_queries": [
+      "first President of the United States",
+      "George Washington birthplace state"
+    ],
+    "intents": [
+      "Identify the first US President",
+      "Find the birth state of George Washington"
+    ]
+  },
+  "What is the capital of France and what language is mainly spoken there?": {
+    "sub_queries": [
+      "capital city of France",
+      "main language spoken France"
+    ],
+    "intents": [
+      "Find the capital city of France",
+      "Find the primary language spoken in France"
+    ]
+  },
+  "Who wrote Pride and Prejudice and what was her nationality?": {
+    "sub_queries": [
+      "Pride and Prejudice author",
+      "Jane Austen nationality"
+    ],
+    "intents": [
+      "Find who wrote Pride and Prejudice",
+      "Determine the nationality of the author"
+    ]
+  },
+  "How high is Mount Everest and on which continent is it?": {
+    "sub_queries": [
+      "Mount Everest height metres",
+      "Mount Everest location continent"
+    ],
+    "intents": [
+      "Find the elevation of Mount Everest",
+      "Determine which continent Mount Everest is on"
+    ]
+  },
+  "Who is credited with inventing the telephone and in which country was he born?": {
+    "sub_queries": [
+      "inventor of the telephone credited",
+      "Alexander Graham Bell birthplace country"
+    ],
+    "intents": [
+      "Find who is credited with inventing the telephone",
+      "Find the country where the telephone inventor was born"
+    ]
+  },
+  "What is the currency of Japan and what is its capital?": {
+    "sub_queries": [
+      "Japan currency",
+      "Japan capital city"
+    ],
+    "intents": [
+      "Find the official currency used in Japan",
+      "Find the capital city of Japan"
+    ]
+  },
+  "What is the largest mammal in the world and what does it mainly eat?": {
+    "sub_queries": [
+      "largest mammal in the world",
+      "blue whale diet food"
+    ],
+    "intents": [
+      "Identify which mammal species is the largest",
+      "Find out what the largest mammal primarily eats"
+    ]
+  },
+  "Who wrote Romeo and Juliet and in what century did he write it?": {
+    "sub_queries": [
+      "Romeo and Juliet author",
+      "Romeo and Juliet written century"
+    ],
+    "intents": [
+      "Find who wrote Romeo and Juliet",
+      "Find what century Romeo and Juliet was written in"
+    ]
+  },
+  "In which direction does the Sun rise and in which direction does it set?": {
+    "sub_queries": [
+      "Sun rises direction compass",
+      "Sun sets direction compass"
+    ],
+    "intents": [
+      "Find the compass direction where the Sun rises",
+      "Find the compass direction where the Sun sets"
+    ]
+  },
+  "What are the three primary colours of light?": {
+    "sub_queries": [
+      "primary colours of light physics",
+      "RGB light colour model"
+    ],
+    "intents": [
+      "Find the fundamental colours of light in physics",
+      "Confirm the red green blue primary light colours"
+    ]
+  },
+  "What is the capital of Australia and what is its largest city?": {
+    "sub_queries": [
+      "capital city of Australia",
+      "largest city of Australia"
+    ],
+    "intents": [
+      "Find the capital city of Australia",
+      "Find the largest city of Australia"
+    ]
+  },
+  "What is photosynthesis?": {
+    "sub_queries": [
+      "photosynthesis definition biology",
+      "photosynthesis process how plants convert light energy"
+    ],
+    "intents": [
+      "Get the basic definition of photosynthesis",
+      "Understand the mechanism and steps of how photosynthesis works"
+    ]
+  },
+  "What is gravity?": {
+    "sub_queries": [
+      "gravity physics definition",
+      "gravity force how it works"
+    ],
+    "intents": [
+      "Find the basic definition of gravity",
+      "Understand the mechanism and nature of gravitational force"
+    ]
+  },
+  "What is a volcano?": {
+    "sub_queries": [
+      "volcano definition geology",
+      "volcano formation process magma"
+    ],
+    "intents": [
+      "Find the basic definition and characteristics of a volcano",
+      "Understand how volcanoes form and work"
+    ]
+  },
+  "What is democracy?": {
+    "sub_queries": [
+      "democracy definition political system",
+      "democracy key principles characteristics"
+    ],
+    "intents": [
+      "Find the basic definition of democracy",
+      "Understand the core principles and features of democratic systems"
+    ]
+  },
+  "What is an atom?": {
+    "sub_queries": [
+      "atom definition chemistry",
+      "atom structure electrons protons neutrons"
+    ],
+    "intents": [
+      "Get the basic definition of what an atom is",
+      "Understand the fundamental components and structure of an atom"
+    ]
+  },
+  "What is an ecosystem?": {
+    "sub_queries": [
+      "ecosystem definition biology",
+      "ecosystem components organisms environment"
+    ],
+    "intents": [
+      "Find the basic definition of an ecosystem",
+      "Understand what elements make up an ecosystem"
+    ]
+  },
+  "What is a fossil?": {
+    "sub_queries": [
+      "fossil definition biology",
+      "fossil formation process"
+    ],
+    "intents": [
+      "Get the definition and meaning of a fossil",
+      "Understand how fossils are created and preserved"
+    ]
+  },
+  "What is a magnet?": {
+    "sub_queries": [
+      "magnet definition physics",
+      "magnet how it works magnetic field"
+    ],
+    "intents": [
+      "Get the basic definition of what a magnet is",
+      "Understand the mechanism and properties of how magnets function"
+    ]
+  },
+  "What is a vaccine?": {
+    "sub_queries": [
+      "vaccine definition medical",
+      "vaccine how it works immune system"
+    ],
+    "intents": [
+      "Find the basic definition of a vaccine",
+      "Understand the mechanism of how vaccines function"
+    ]
+  },
+  "What is the internet?": {
+    "sub_queries": [
+      "internet definition what is",
+      "internet history origins development",
+      "internet how it works technology"
+    ],
+    "intents": [
+      "Get a clear definition of what the internet is",
+      "Understand the origins and historical development of the internet",
+      "Learn about the underlying technology and how the internet functions"
+    ]
+  },
+  "Why is the sky blue?": {
+    "sub_queries": [
+      "why is the sky blue scientific explanation",
+      "Rayleigh scattering light wavelength atmosphere"
+    ],
+    "intents": [
+      "Find the direct explanation for why the sky appears blue",
+      "Understand the physics mechanism (Rayleigh scattering) behind the phenomenon"
+    ]
+  },
+  "Why do we have seasons on Earth?": {
+    "sub_queries": [
+      "Earth axial tilt seasons",
+      "Earth orbit sun seasons"
+    ],
+    "intents": [
+      "Understand how Earth's tilted axis causes seasonal variation",
+      "Understand how Earth's elliptical orbit around the sun affects seasons"
+    ]
+  },
+  "How do bees make honey?": {
+    "sub_queries": [
+      "bee honey production process",
+      "nectar to honey conversion bees"
+    ],
+    "intents": [
+      "Find the overall process of how bees make honey",
+      "Understand the chemical/biological transformation from nectar to honey"
+    ]
+  },
+  "Why does the Moon shine at night?": {
+    "sub_queries": [
+      "Moon light source reflection",
+      "why Moon visible night sky"
+    ],
+    "intents": [
+      "Understand the mechanism of how the Moon produces light",
+      "Learn why the Moon appears bright during nighttime"
+    ]
+  },
+  "How do plants make their own food?": {
+    "sub_queries": [
+      "photosynthesis process plants make food",
+      "chlorophyll light energy conversion plants"
+    ],
+    "intents": [
+      "Understand the biological process by which plants produce their own food",
+      "Learn about the role of chlorophyll and light energy in plant food production"
+    ]
+  },
+  "Why does ice float on water?": {
+    "sub_queries": [
+      "ice density compared to water density",
+      "why ice less dense than water molecular structure"
+    ],
+    "intents": [
+      "Find the density values showing ice is less dense than water",
+      "Understand the physical/molecular reason for this density difference"
+    ]
+  },
+  "How is a rainbow formed?": {
+    "sub_queries": [
+      "rainbow formation process light refraction",
+      "rainbow water droplets sunlight physics"
+    ],
+    "intents": [
+      "Understand the optical mechanism of how rainbows form",
+      "Learn about the role of water droplets and sunlight in rainbow creation"
+    ]
+  },
+  "Why are leaves green?": {
+    "sub_queries": [
+      "why leaves green color chlorophyll",
+      "chlorophyll light absorption wavelengths"
+    ],
+    "intents": [
+      "Find the primary reason leaves appear green",
+      "Understand the mechanism of how chlorophyll produces green color"
+    ]
+  },
+  "How does vaccination protect you from disease?": {
+    "sub_queries": [
+      "how vaccination works immune system",
+      "vaccination antibody production disease protection",
+      "vaccine immunity memory cells mechanism"
+    ],
+    "intents": [
+      "Understand the basic mechanism of how vaccines function in the body",
+      "Learn how vaccines trigger antibody and immune response against pathogens",
+      "Explain how vaccines create long-term immunity through immune memory"
+    ]
+  },
+  "Why do we see lightning before we hear thunder?": {
+    "sub_queries": [
+      "speed of light compared to speed of sound",
+      "why lightning visible before thunder heard physics"
+    ],
+    "intents": [
+      "Find the relative speeds of light and sound to understand why light arrives first",
+      "Understand the physical explanation for the delay between seeing lightning and hearing thunder"
+    ]
+  },
+  "Which country has won the most FIFA World Cup titles?": {
+    "sub_queries": [
+      "FIFA World Cup titles by country all time",
+      "most FIFA World Cup wins country record"
+    ],
+    "intents": [
+      "Find historical record of World Cup wins per country",
+      "Identify which country has the most World Cup championships"
+    ]
+  },
+  "How often are the Olympic Games held?": {
+    "sub_queries": [
+      "Olympic Games frequency how often held",
+      "Olympic Games schedule interval years"
+    ],
+    "intents": [
+      "Find the regular frequency of Olympic Games",
+      "Confirm the time interval between Olympic Games"
+    ]
+  },
+  "On what surface is Wimbledon tennis played?": {
+    "sub_queries": [
+      "Wimbledon tennis surface type"
+    ],
+    "intents": [
+      "Find the playing surface material used at Wimbledon"
+    ]
+  },
+  "Who invented basketball?": {
+    "sub_queries": [
+      "basketball inventor history",
+      "James Naismith basketball"
+    ],
+    "intents": [
+      "Find who invented basketball",
+      "Verify James Naismith's role in basketball invention"
+    ]
+  },
+  "How long is a marathon in kilometres?": {
+    "sub_queries": [
+      "marathon distance kilometres"
+    ],
+    "intents": [
+      "Find the standard distance of a marathon race in kilometres"
+    ]
+  },
+  "How many players does a football (soccer) team have on the field at once?": {
+    "sub_queries": [
+      "football soccer team players on field number",
+      "association football standard team size playing"
+    ],
+    "intents": [
+      "Find the standard number of players on the field during a soccer match",
+      "Confirm the official team size for association football"
+    ]
+  },
+  "In what year were the first modern Olympic Games held?": {
+    "sub_queries": [
+      "first modern Olympic Games year held"
+    ],
+    "intents": [
+      "Find the year when the first modern Olympic Games took place"
+    ]
+  },
+  "The Super Bowl is the championship game of which sport?": {
+    "sub_queries": [
+      "Super Bowl championship game sport"
+    ],
+    "intents": [
+      "Identify which sport the Super Bowl is the championship game for"
+    ]
+  },
+  "The Tour de France is a race in which sport?": {
+    "sub_queries": [
+      "Tour de France sport type",
+      "Tour de France cycling race"
+    ],
+    "intents": [
+      "Identify the sport associated with Tour de France",
+      "Confirm Tour de France is a cycling competition"
+    ]
+  },
+  "Which country won the Cricket World Cup in 2019?": {
+    "sub_queries": [
+      "Cricket World Cup 2019 winner country"
+    ],
+    "intents": [
+      "Find which country won the 2019 Cricket World Cup"
+    ]
+  },
+  "Who invented the World Wide Web?": {
+    "sub_queries": [
+      "World Wide Web inventor creator"
+    ],
+    "intents": [
+      "Find who invented the World Wide Web"
+    ]
+  },
+  "What does CPU stand for in computing?": {
+    "sub_queries": [
+      "CPU acronym meaning computing",
+      "CPU full form processor"
+    ],
+    "intents": [
+      "Find the full expansion of the CPU acronym",
+      "Confirm what CPU stands for in computer terminology"
+    ]
+  },
+  "Who is regarded as the first computer programmer?": {
+    "sub_queries": [
+      "first computer programmer history",
+      "Ada Lovelace computer programming pioneer"
+    ],
+    "intents": [
+      "Find who is historically recognized as the first computer programmer",
+      "Verify Ada Lovelace's role and contributions to early computer programming"
+    ]
+  },
+  "What does HTTP stand for?": {
+    "sub_queries": [
+      "HTTP full form acronym meaning"
+    ],
+    "intents": [
+      "Find the full expansion of the HTTP acronym"
+    ]
+  },
+  "Which programming language was created by Guido van Rossum?": {
+    "sub_queries": [
+      "Guido van Rossum programming language created"
+    ],
+    "intents": [
+      "Find which programming language was created by Guido van Rossum"
+    ]
+  },
+  "What does AI stand for?": {
+    "sub_queries": [
+      "AI acronym meaning",
+      "artificial intelligence full form"
+    ],
+    "intents": [
+      "Find the expanded form of the AI acronym",
+      "Confirm the full name that AI stands for"
+    ]
+  },
+  "In what year was the first iPhone released?": {
+    "sub_queries": [
+      "first iPhone release year"
+    ],
+    "intents": [
+      "Find the release year of the original iPhone"
+    ]
+  },
+  "In what year was Microsoft founded?": {
+    "sub_queries": [
+      "Microsoft founding year"
+    ],
+    "intents": [
+      "Find the year Microsoft was established"
+    ]
+  },
+  "In what year was Google founded?": {
+    "sub_queries": [
+      "Google founding year"
+    ],
+    "intents": [
+      "Find the year Google was founded"
+    ]
+  },
+  "What is RAM in a computer used for?": {
+    "sub_queries": [
+      "RAM computer memory function purpose",
+      "RAM random access memory what does it do"
+    ],
+    "intents": [
+      "Find the primary function and use of RAM in computers",
+      "Get detailed explanation of what RAM does and how it's used"
+    ]
+  },
+  "Who is the Secretary-General of the United Nations?": {
+    "sub_queries": [
+      "United Nations Secretary-General current"
+    ],
+    "intents": [
+      "Find the current Secretary-General of the UN"
+    ]
+  },
+  "Who is the President of France?": {
+    "sub_queries": [
+      "President of France current"
+    ],
+    "intents": [
+      "Find the current president of France"
+    ]
+  },
+  "Who is the Prime Minister of the United Kingdom?": {
+    "sub_queries": [
+      "Prime Minister of the United Kingdom current"
+    ],
+    "intents": [
+      "Find the current Prime Minister of the UK"
+    ]
+  },
+  "Who is the Chancellor of Germany?": {
+    "sub_queries": [
+      "Chancellor of Germany current"
+    ],
+    "intents": [
+      "Find the current Chancellor of Germany"
+    ]
+  },
+  "Who is the chief executive officer of Microsoft?": {
+    "sub_queries": [
+      "Microsoft chief executive officer current"
+    ],
+    "intents": [
+      "Find the current CEO of Microsoft"
+    ]
+  },
+  "Who is the current Pope of the Catholic Church?": {
+    "sub_queries": [
+      "current Pope Catholic Church"
+    ],
+    "intents": [
+      "Find the name and identity of the present Pope"
+    ]
+  },
+  "What is the current capital of Australia?": {
+    "sub_queries": [
+      "Australia current capital city"
+    ],
+    "intents": [
+      "Find the present-day capital city of Australia"
+    ]
+  },
+  "What unit is used to measure electric current?": {
+    "sub_queries": [
+      "electric current measurement unit"
+    ],
+    "intents": [
+      "Find the standard unit used to measure electric current"
+    ]
+  },
+  "Who co-founded Apple Inc together with Steve Jobs?": {
+    "sub_queries": [
+      "Apple Inc co-founders Steve Jobs",
+      "Steve Wozniak Apple founding"
+    ],
+    "intents": [
+      "Find who co-founded Apple with Steve Jobs",
+      "Verify the co-founder's role in Apple's founding"
+    ]
+  },
+  "How many Earth days does Mercury take to orbit the Sun?": {
+    "sub_queries": [
+      "Mercury orbital period days",
+      "Mercury year length Earth days"
+    ],
+    "intents": [
+      "Find the time it takes Mercury to complete one orbit around the Sun",
+      "Confirm Mercury's orbital period expressed in Earth days"
+    ]
+  },
+  "How tall is the Shanghai Tower in metres?": {
+    "sub_queries": [
+      "Shanghai Tower height metres"
+    ],
+    "intents": [
+      "Find the exact height measurement of Shanghai Tower in metres"
+    ]
+  },
+  "In the United States, the senior year of high school is which grade?": {
+    "sub_queries": [
+      "United States high school senior year grade level",
+      "US high school grade 12 senior year"
+    ],
+    "intents": [
+      "Find what grade level corresponds to senior year in US high schools",
+      "Confirm the grade number for high school seniors in the United States"
+    ]
+  },
+  "Which country shares its name with a bird traditionally eaten at Thanksgiving?": {
+    "sub_queries": [
+      "turkey bird species",
+      "Turkey country name origin"
+    ],
+    "intents": [
+      "Confirm that turkey is a bird traditionally eaten at Thanksgiving",
+      "Verify that Turkey is a country sharing the same name as the bird"
+    ]
+  },
+  "Most of the Amazon rainforest is located in which country?": {
+    "sub_queries": [
+      "Amazon rainforest location country",
+      "Amazon rainforest percentage Brazil"
+    ],
+    "intents": [
+      "Find which country contains most of the Amazon rainforest",
+      "Verify the proportion of Amazon rainforest in Brazil"
+    ]
+  },
+  "What colour is a Granny Smith apple?": {
+    "sub_queries": [
+      "Granny Smith apple colour"
+    ],
+    "intents": [
+      "Find the characteristic color of Granny Smith apples"
+    ]
+  },
+  "Java is an island in which country?": {
+    "sub_queries": [
+      "Java island country location"
+    ],
+    "intents": [
+      "Find which country Java island belongs to"
+    ]
+  }
+}

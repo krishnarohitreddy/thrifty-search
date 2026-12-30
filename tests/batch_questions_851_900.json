@@ -1,0 +1,546 @@
+[
+ {
+  "id": 851,
+  "category": "multi_part",
+  "question": "What is the capital of Ethiopia and what is its currency?",
+  "expect_all": [
+   "Addis Ababa"
+  ],
+  "expect_any": [
+   "birr"
+  ]
+ },
+ {
+  "id": 852,
+  "category": "multi_part",
+  "question": "What is the capital of Kazakhstan and what is its currency?",
+  "expect_all": [
+   "Astana"
+  ],
+  "expect_any": [
+   "tenge"
+  ]
+ },
+ {
+  "id": 853,
+  "category": "multi_part",
+  "question": "What is the capital of Peru and what is its currency?",
+  "expect_all": [
+   "Lima"
+  ],
+  "expect_any": [
+   "sol",
+   "soles",
+   "nuevo sol"
+  ]
+ },
+ {
+  "id": 854,
+  "category": "multi_part",
+  "question": "What is the capital of Uruguay and what is its currency?",
+  "expect_all": [
+   "Montevideo"
+  ],
+  "expect_any": [
+   "peso"
+  ]
+ },
+ {
+  "id": 855,
+  "category": "multi_part",
+  "question": "Which planet is known as the Red Planet and what is the name of its largest moon?",
+  "expect_all": [
+   "Mars"
+  ],
+  "expect_any": [
+   "Phobos"
+  ]
+ },
+ {
+  "id": 856,
+  "category": "multi_part",
+  "question": "Who is credited with inventing the telephone and in what year did he receive the patent for it?",
+  "expect_all": [
+   "Bell"
+  ],
+  "expect_any": [
+   "1876"
+  ]
+ },
+ {
+  "id": 857,
+  "category": "multi_part",
+  "question": "What is the capital of Chile and what is its currency?",
+  "expect_all": [
+   "Santiago"
+  ],
+  "expect_any": [
+   "peso"
+  ]
+ },
+ {
+  "id": 858,
+  "category": "multi_part",
+  "question": "Who invented the World Wide Web and in what year did he create it?",
+  "expect_all": [
+   "Berners-Lee"
+  ],
+  "expect_any": [
+   "1989"
+  ]
+ },
+ {
+  "id": 859,
+  "category": "multi_part",
+  "question": "What is the tallest waterfall in the world and in which country is it located?",
+  "expect_all": [
+   "Angel Falls"
+  ],
+  "expect_any": [
+   "Venezuela"
+  ]
+ },
+ {
+  "id": 860,
+  "category": "multi_part",
+  "question": "Who was the first person to fly solo non-stop across the Atlantic Ocean and in what year did he do it?",
+  "expect_all": [
+   "Lindbergh"
+  ],
+  "expect_any": [
+   "1927"
+  ]
+ },
+ {
+  "id": 861,
+  "category": "multi_part",
+  "question": "What is the main ingredient in hummus and in which region of the world did the dish originate?",
+  "expect_all": [
+   "chickpea"
+  ],
+  "expect_any": [
+   "Middle East",
+   "Levant",
+   "Eastern Mediterranean"
+  ]
+ },
+ {
+  "id": 862,
+  "category": "multi_part",
+  "question": "What is the tallest mountain in Africa and in which country is it located?",
+  "expect_all": [
+   "Kilimanjaro"
+  ],
+  "expect_any": [
+   "Tanzania"
+  ]
+ },
+ {
+  "id": 863,
+  "category": "multi_part",
+  "question": "Who was the first person to reach the South Pole and in what year did he arrive there?",
+  "expect_all": [
+   "Amundsen"
+  ],
+  "expect_any": [
+   "1911"
+  ]
+ },
+ {
+  "id": 864,
+  "category": "multi_part",
+  "question": "Which country has the largest population in Africa and what is its capital?",
+  "expect_all": [
+   "Nigeria"
+  ],
+  "expect_any": [
+   "Abuja"
+  ]
+ },
+ {
+  "id": 865,
+  "category": "how_why",
+  "question": "Why do aeroplanes sometimes leave white trails behind them in the sky?",
+  "expect_all": [],
+  "expect_any": [
+   "condensation",
+   "water vapour",
+   "water vapor",
+   "contrail",
+   "exhaust"
+  ]
+ },
+ {
+  "id": 866,
+  "category": "how_why",
+  "question": "Why do people sneeze?",
+  "expect_all": [],
+  "expect_any": [
+   "irritant",
+   "irritation",
+   "nose",
+   "expel",
+   "reflex",
+   "dust"
+  ]
+ },
+ {
+  "id": 867,
+  "category": "how_why",
+  "question": "Why do people snore during sleep?",
+  "expect_all": [],
+  "expect_any": [
+   "airway",
+   "throat",
+   "relaxed",
+   "vibrat",
+   "breathing"
+  ]
+ },
+ {
+  "id": 868,
+  "category": "how_why",
+  "question": "Why does a bruise change colour as it heals?",
+  "expect_all": [],
+  "expect_any": [
+   "haemoglobin",
+   "hemoglobin",
+   "blood",
+   "bilirubin",
+   "breakdown",
+   "iron"
+  ]
+ },
+ {
+  "id": 869,
+  "category": "how_why",
+  "question": "Why do chillies feel hot when you eat them?",
+  "expect_all": [],
+  "expect_any": [
+   "capsaicin",
+   "receptor",
+   "pain",
+   "nerve"
+  ]
+ },
+ {
+  "id": 870,
+  "category": "how_why",
+  "question": "Why does the Moon appear to change shape over the course of a month?",
+  "expect_all": [],
+  "expect_any": [
+   "phase",
+   "sunlight",
+   "orbit",
+   "illuminat",
+   "lit"
+  ]
+ },
+ {
+  "id": 871,
+  "category": "how_why",
+  "question": "Why do you sometimes get a small electric shock when you touch a metal door handle on a dry day?",
+  "expect_all": [],
+  "expect_any": [
+   "static",
+   "discharge",
+   "charge",
+   "build-up",
+   "buildup"
+  ]
+ },
+ {
+  "id": 872,
+  "category": "how_why",
+  "question": "Why is your shadow much longer in the early morning than at midday?",
+  "expect_all": [],
+  "expect_any": [
+   "angle",
+   "low",
+   "lower",
+   "sun is low",
+   "position of the sun"
+  ]
+ },
+ {
+  "id": 873,
+  "category": "how_why",
+  "question": "Why do bees sting?",
+  "expect_all": [],
+  "expect_any": [
+   "defen",
+   "protect",
+   "threat",
+   "hive",
+   "predator"
+  ]
+ },
+ {
+  "id": 874,
+  "category": "how_why",
+  "question": "Why does a rubber ball bounce when it hits the ground?",
+  "expect_all": [],
+  "expect_any": [
+   "elastic",
+   "deform",
+   "energy",
+   "spring",
+   "compress",
+   "stored"
+  ]
+ },
+ {
+  "id": 875,
+  "category": "science_facts",
+  "question": "What is the fastest bird in the world?",
+  "expect_all": [],
+  "expect_any": [
+   "peregrine falcon",
+   "peregrine"
+  ]
+ },
+ {
+  "id": 876,
+  "category": "science_facts",
+  "question": "What is the chemical symbol for tungsten?",
+  "expect_all": [],
+  "expect_any": [
+   "W"
+  ]
+ },
+ {
+  "id": 877,
+  "category": "science_facts",
+  "question": "Which gas do plants absorb from the air to make food?",
+  "expect_all": [],
+  "expect_any": [
+   "carbon dioxide",
+   "CO2"
+  ]
+ },
+ {
+  "id": 878,
+  "category": "science_facts",
+  "question": "What is the main constituent of natural gas?",
+  "expect_all": [],
+  "expect_any": [
+   "methane"
+  ]
+ },
+ {
+  "id": 879,
+  "category": "science_facts",
+  "question": "What is the approximate speed of sound in air, in metres per second?",
+  "expect_all": [],
+  "expect_any": [
+   "343",
+   "340",
+   "about 343"
+  ]
+ },
+ {
+  "id": 880,
+  "category": "science_facts",
+  "question": "Which vitamin does the human skin produce when exposed to sunlight?",
+  "expect_all": [],
+  "expect_any": [
+   "vitamin D",
+   "Vitamin D"
+  ]
+ },
+ {
+  "id": 881,
+  "category": "current_stable",
+  "question": "Who is the President of Ireland?",
+  "expect_all": [],
+  "expect_any": [
+   "Connolly",
+   "Catherine Connolly"
+  ]
+ },
+ {
+  "id": 882,
+  "category": "current_stable",
+  "question": "Who is the Prime Minister of Israel?",
+  "expect_all": [],
+  "expect_any": [
+   "Netanyahu",
+   "Benjamin Netanyahu"
+  ]
+ },
+ {
+  "id": 883,
+  "category": "current_stable",
+  "question": "Who is the President of South Korea?",
+  "expect_all": [],
+  "expect_any": [
+   "Lee Jae-myung",
+   "Lee Jae Myung"
+  ]
+ },
+ {
+  "id": 884,
+  "category": "current_stable",
+  "question": "Who is the Prime Minister of Thailand?",
+  "expect_all": [],
+  "expect_any": [
+   "Anutin",
+   "Anutin Charnvirakul"
+  ]
+ },
+ {
+  "id": 885,
+  "category": "current_stable",
+  "question": "Who is the Speaker of the United States House of Representatives?",
+  "expect_all": [],
+  "expect_any": [
+   "Mike Johnson",
+   "Johnson"
+  ]
+ },
+ {
+  "id": 886,
+  "category": "sports_facts",
+  "question": "How many players does a volleyball team have on the court at one time?",
+  "expect_all": [],
+  "expect_any": [
+   "six",
+   "6"
+  ]
+ },
+ {
+  "id": 887,
+  "category": "sports_facts",
+  "question": "In golf, what is the name for a score of one stroke under par on a hole?",
+  "expect_all": [],
+  "expect_any": [
+   "birdie"
+  ]
+ },
+ {
+  "id": 888,
+  "category": "sports_facts",
+  "question": "How many rings are there on the Olympic flag?",
+  "expect_all": [],
+  "expect_any": [
+   "five",
+   "5"
+  ]
+ },
+ {
+  "id": 889,
+  "category": "sports_facts",
+  "question": "In which sport is the Stanley Cup awarded?",
+  "expect_all": [],
+  "expect_any": [
+   "ice hockey",
+   "hockey"
+  ]
+ },
+ {
+  "id": 890,
+  "category": "sports_facts",
+  "question": "How many players does a baseball team have on the field at one time?",
+  "expect_all": [],
+  "expect_any": [
+   "nine",
+   "9"
+  ]
+ },
+ {
+  "id": 891,
+  "category": "history_dates",
+  "question": "In what year did the first human being travel into space?",
+  "expect_all": [],
+  "expect_any": [
+   "1961"
+  ]
+ },
+ {
+  "id": 892,
+  "category": "history_dates",
+  "question": "Who was the first woman to serve as Prime Minister of the United Kingdom?",
+  "expect_all": [],
+  "expect_any": [
+   "Thatcher",
+   "Margaret Thatcher"
+  ]
+ },
+ {
+  "id": 893,
+  "category": "history_dates",
+  "question": "Who was the Prime Minister of the United Kingdom for most of the Second World War?",
+  "expect_all": [],
+  "expect_any": [
+   "Churchill",
+   "Winston Churchill"
+  ]
+ },
+ {
+  "id": 894,
+  "category": "history_dates",
+  "question": "In what year did Queen Elizabeth II become queen?",
+  "expect_all": [],
+  "expect_any": [
+   "1952"
+  ]
+ },
+ {
+  "id": 895,
+  "category": "lead_word_traps",
+  "question": "A prairie dog is not really a dog; what kind of animal is it?",
+  "expect_all": [],
+  "expect_any": [
+   "rodent",
+   "squirrel"
+  ]
+ },
+ {
+  "id": 896,
+  "category": "lead_word_traps",
+  "question": "A killer whale is not really a whale; what kind of animal is it?",
+  "expect_all": [],
+  "expect_any": [
+   "dolphin"
+  ]
+ },
+ {
+  "id": 897,
+  "category": "lead_word_traps",
+  "question": "A sea horse is not really a horse; what kind of animal is it?",
+  "expect_all": [],
+  "expect_any": [
+   "fish"
+  ]
+ },
+ {
+  "id": 898,
+  "category": "lead_word_traps",
+  "question": "A peanut is not really a nut; what kind of plant food is it?",
+  "expect_all": [],
+  "expect_any": [
+   "legume",
+   "pea family",
+   "bean"
+  ]
+ },
+ {
+  "id": 899,
+  "category": "technology_facts",
+  "question": "What does the abbreviation LED stand for?",
+  "expect_all": [],
+  "expect_any": [
+   "Light Emitting Diode",
+   "light-emitting diode"
+  ]
+ },
+ {
+  "id": 900,
+  "category": "capitals_geography",
+  "question": "What is the capital of Denmark?",
+  "expect_all": [],
+  "expect_any": [
+   "Copenhagen"
+  ]
+ }
+]

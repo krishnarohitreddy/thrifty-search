@@ -1,0 +1,551 @@
+[
+ {
+  "id": 501,
+  "category": "multi_part",
+  "question": "Who wrote the novel One Hundred Years of Solitude and in which country was he born?",
+  "expect_all": [
+   "Garc\u00eda M\u00e1rquez"
+  ],
+  "expect_any": [
+   "Colombia",
+   "Colombian",
+   "Aracataca"
+  ]
+ },
+ {
+  "id": 502,
+  "category": "multi_part",
+  "question": "What is the capital of Norway and what is its currency?",
+  "expect_all": [
+   "Oslo"
+  ],
+  "expect_any": [
+   "krone",
+   "kroner"
+  ]
+ },
+ {
+  "id": 503,
+  "category": "multi_part",
+  "question": "Who painted The Scream and what was his nationality?",
+  "expect_all": [
+   "Munch"
+  ],
+  "expect_any": [
+   "Norwegian",
+   "Norway"
+  ]
+ },
+ {
+  "id": 504,
+  "category": "multi_part",
+  "question": "Who wrote the novel The Hobbit and in which country was he born?",
+  "expect_all": [
+   "Tolkien"
+  ],
+  "expect_any": [
+   "South Africa",
+   "Bloemfontein"
+  ]
+ },
+ {
+  "id": 505,
+  "category": "multi_part",
+  "question": "What is the longest river in Africa and into which sea does it flow?",
+  "expect_all": [
+   "Nile"
+  ],
+  "expect_any": [
+   "Mediterranean"
+  ]
+ },
+ {
+  "id": 506,
+  "category": "multi_part",
+  "question": "Who composed the ballet Swan Lake and what was his nationality?",
+  "expect_all": [
+   "Tchaikovsky"
+  ],
+  "expect_any": [
+   "Russian",
+   "Russia"
+  ]
+ },
+ {
+  "id": 507,
+  "category": "multi_part",
+  "question": "What is the capital of Denmark and what is its currency?",
+  "expect_all": [
+   "Copenhagen"
+  ],
+  "expect_any": [
+   "krone",
+   "kroner"
+  ]
+ },
+ {
+  "id": 508,
+  "category": "multi_part",
+  "question": "Who was the first woman to climb Mount Everest and in what year did she reach the summit?",
+  "expect_all": [
+   "Tabei"
+  ],
+  "expect_any": [
+   "1975"
+  ]
+ },
+ {
+  "id": 509,
+  "category": "multi_part",
+  "question": "Which element has the chemical symbol Hg and what is its atomic number?",
+  "expect_all": [
+   "mercury"
+  ],
+  "expect_any": [
+   "80"
+  ]
+ },
+ {
+  "id": 510,
+  "category": "multi_part",
+  "question": "Who wrote the novel Jane Eyre and what was her nationality?",
+  "expect_all": [
+   "Charlotte"
+  ],
+  "expect_any": [
+   "Bront\u00eb",
+   "Bronte",
+   "English",
+   "British"
+  ]
+ },
+ {
+  "id": 511,
+  "category": "multi_part",
+  "question": "What is the largest freshwater lake in the world by surface area and on which continent is it located?",
+  "expect_all": [
+   "Superior"
+  ],
+  "expect_any": [
+   "North America"
+  ]
+ },
+ {
+  "id": 512,
+  "category": "multi_part",
+  "question": "Who composed the opera The Barber of Seville and what was his nationality?",
+  "expect_all": [
+   "Rossini"
+  ],
+  "expect_any": [
+   "Italian",
+   "Italy"
+  ]
+ },
+ {
+  "id": 513,
+  "category": "multi_part",
+  "question": "What is the capital of Portugal and what language is mainly spoken there?",
+  "expect_all": [
+   "Lisbon"
+  ],
+  "expect_any": [
+   "Portuguese"
+  ]
+ },
+ {
+  "id": 514,
+  "category": "multi_part",
+  "question": "Who wrote the novel Madame Bovary and in which country was he born?",
+  "expect_all": [
+   "Flaubert"
+  ],
+  "expect_any": [
+   "France",
+   "French",
+   "Rouen"
+  ]
+ },
+ {
+  "id": 515,
+  "category": "how_why",
+  "question": "Why does the Moon look bigger when it is near the horizon?",
+  "expect_all": [],
+  "expect_any": [
+   "illusion",
+   "optical illusion",
+   "Moon illusion",
+   "perception",
+   "Ponzo"
+  ]
+ },
+ {
+  "id": 516,
+  "category": "how_why",
+  "question": "Why do cats purr?",
+  "expect_all": [],
+  "expect_any": [
+   "larynx",
+   "vocal folds",
+   "vocal cords",
+   "hyoid",
+   "neural oscillator"
+  ]
+ },
+ {
+  "id": 517,
+  "category": "how_why",
+  "question": "Why do people yawn?",
+  "expect_all": [],
+  "expect_any": [
+   "cooling",
+   "brain",
+   "carbon dioxide",
+   "oxygen",
+   "contagious"
+  ]
+ },
+ {
+  "id": 518,
+  "category": "how_why",
+  "question": "How do ants communicate with each other?",
+  "expect_all": [],
+  "expect_any": [
+   "pheromone",
+   "chemical",
+   "scent",
+   "antennae"
+  ]
+ },
+ {
+  "id": 519,
+  "category": "how_why",
+  "question": "Why do leaves fall off trees in autumn?",
+  "expect_all": [],
+  "expect_any": [
+   "abscission",
+   "chlorophyll",
+   "shorter days",
+   "hormone",
+   "separation layer"
+  ]
+ },
+ {
+  "id": 520,
+  "category": "how_why",
+  "question": "How do frogs breathe as adults?",
+  "expect_all": [],
+  "expect_any": [
+   "skin",
+   "lungs",
+   "moist skin",
+   "cutaneous",
+   "throat"
+  ]
+ },
+ {
+  "id": 521,
+  "category": "how_why",
+  "question": "Why is the planet Mars red?",
+  "expect_all": [],
+  "expect_any": [
+   "iron oxide",
+   "rust",
+   "iron",
+   "oxidised",
+   "oxidized"
+  ]
+ },
+ {
+  "id": 522,
+  "category": "how_why",
+  "question": "How does a magnifying glass make objects look bigger?",
+  "expect_all": [],
+  "expect_any": [
+   "lens",
+   "refract",
+   "convex",
+   "focus",
+   "bends light"
+  ]
+ },
+ {
+  "id": 523,
+  "category": "how_why",
+  "question": "Why do people get goosebumps when they are cold?",
+  "expect_all": [],
+  "expect_any": [
+   "arrector",
+   "hair",
+   "piloerection",
+   "muscles",
+   "insulat",
+   "trapped air"
+  ]
+ },
+ {
+  "id": 524,
+  "category": "how_why",
+  "question": "How do birds find their way during long migrations?",
+  "expect_all": [],
+  "expect_any": [
+   "magnetic",
+   "magnetoreception",
+   "stars",
+   "Sun",
+   "landmarks",
+   "celestial"
+  ]
+ },
+ {
+  "id": 525,
+  "category": "science_facts",
+  "question": "What is the chemical symbol for chlorine?",
+  "expect_all": [],
+  "expect_any": [
+   "Cl"
+  ]
+ },
+ {
+  "id": 526,
+  "category": "science_facts",
+  "question": "How many wings does a house fly have?",
+  "expect_all": [],
+  "expect_any": [
+   "two",
+   "one pair"
+  ]
+ },
+ {
+  "id": 527,
+  "category": "science_facts",
+  "question": "Which planet in our solar system has the shortest year?",
+  "expect_all": [],
+  "expect_any": [
+   "Mercury",
+   "88 days"
+  ]
+ },
+ {
+  "id": 528,
+  "category": "science_facts",
+  "question": "What is the centre of the Earth called?",
+  "expect_all": [],
+  "expect_any": [
+   "core",
+   "inner core"
+  ]
+ },
+ {
+  "id": 529,
+  "category": "science_facts",
+  "question": "What is the largest species of penguin?",
+  "expect_all": [],
+  "expect_any": [
+   "emperor",
+   "Emperor penguin"
+  ]
+ },
+ {
+  "id": 530,
+  "category": "science_facts",
+  "question": "What is the most abundant metal in the Earth's crust?",
+  "expect_all": [],
+  "expect_any": [
+   "aluminium",
+   "aluminum"
+  ]
+ },
+ {
+  "id": 531,
+  "category": "current_stable",
+  "question": "Who is the President of the European Commission?",
+  "expect_all": [],
+  "expect_any": [
+   "von der Leyen",
+   "Ursula von der Leyen"
+  ]
+ },
+ {
+  "id": 532,
+  "category": "current_stable",
+  "question": "Who is the President of India?",
+  "expect_all": [],
+  "expect_any": [
+   "Murmu",
+   "Droupadi Murmu"
+  ]
+ },
+ {
+  "id": 533,
+  "category": "current_stable",
+  "question": "Who is the Governor of the Bank of England?",
+  "expect_all": [],
+  "expect_any": [
+   "Bailey",
+   "Andrew Bailey"
+  ]
+ },
+ {
+  "id": 534,
+  "category": "current_stable",
+  "question": "Who is the Director-General of the World Trade Organization?",
+  "expect_all": [],
+  "expect_any": [
+   "Okonjo-Iweala",
+   "Ngozi Okonjo-Iweala"
+  ]
+ },
+ {
+  "id": 535,
+  "category": "current_stable",
+  "question": "Who is the President of the European Parliament?",
+  "expect_all": [],
+  "expect_any": [
+   "Metsola",
+   "Roberta Metsola"
+  ]
+ },
+ {
+  "id": 536,
+  "category": "sports_facts",
+  "question": "How many players does a handball team have on the court at once?",
+  "expect_all": [],
+  "expect_any": [
+   "seven"
+  ]
+ },
+ {
+  "id": 537,
+  "category": "sports_facts",
+  "question": "How long is a cricket pitch, in yards?",
+  "expect_all": [],
+  "expect_any": [
+   "22 yards",
+   "22"
+  ]
+ },
+ {
+  "id": 538,
+  "category": "sports_facts",
+  "question": "Which country won the FIFA World Cup in 2018?",
+  "expect_all": [],
+  "expect_any": [
+   "France"
+  ]
+ },
+ {
+  "id": 539,
+  "category": "sports_facts",
+  "question": "How many events make up a heptathlon?",
+  "expect_all": [],
+  "expect_any": [
+   "seven"
+  ]
+ },
+ {
+  "id": 540,
+  "category": "sports_facts",
+  "question": "In tennis, what is the score of 40-40 called?",
+  "expect_all": [],
+  "expect_any": [
+   "deuce"
+  ]
+ },
+ {
+  "id": 541,
+  "category": "history_dates",
+  "question": "In what year was penicillin discovered?",
+  "expect_all": [],
+  "expect_any": [
+   "1928"
+  ]
+ },
+ {
+  "id": 542,
+  "category": "history_dates",
+  "question": "Who was the first President of the French Fifth Republic?",
+  "expect_all": [],
+  "expect_any": [
+   "de Gaulle",
+   "Charles de Gaulle"
+  ]
+ },
+ {
+  "id": 543,
+  "category": "history_dates",
+  "question": "In what year was the Suez Canal opened?",
+  "expect_all": [],
+  "expect_any": [
+   "1869"
+  ]
+ },
+ {
+  "id": 544,
+  "category": "history_dates",
+  "question": "Who was the first Tudor king of England?",
+  "expect_all": [],
+  "expect_any": [
+   "Henry VII",
+   "Henry Tudor"
+  ]
+ },
+ {
+  "id": 545,
+  "category": "lead_word_traps",
+  "question": "A guinea pig is a type of what animal?",
+  "expect_all": [],
+  "expect_any": [
+   "rodent"
+  ]
+ },
+ {
+  "id": 546,
+  "category": "lead_word_traps",
+  "question": "A prairie dog is a type of what animal?",
+  "expect_all": [],
+  "expect_any": [
+   "rodent",
+   "squirrel",
+   "ground squirrel"
+  ]
+ },
+ {
+  "id": 547,
+  "category": "lead_word_traps",
+  "question": "A narwhal's horn is actually an elongated form of what body part?",
+  "expect_all": [],
+  "expect_any": [
+   "tooth",
+   "tusk"
+  ]
+ },
+ {
+  "id": 548,
+  "category": "lead_word_traps",
+  "question": "What kind of animal is a horned toad?",
+  "expect_all": [],
+  "expect_any": [
+   "lizard"
+  ]
+ },
+ {
+  "id": 549,
+  "category": "technology_facts",
+  "question": "Who invented the computer mouse?",
+  "expect_all": [],
+  "expect_any": [
+   "Engelbart",
+   "Douglas Engelbart"
+  ]
+ },
+ {
+  "id": 550,
+  "category": "capitals_geography",
+  "question": "What is the capital of Ethiopia?",
+  "expect_all": [],
+  "expect_any": [
+   "Addis Ababa"
+  ]
+ }
+]

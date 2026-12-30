@@ -1,0 +1,558 @@
+[
+ {
+  "id": 551,
+  "category": "multi_part",
+  "question": "Who wrote the novel The Count of Monte Cristo and in which country was he born?",
+  "expect_all": [
+   "Dumas"
+  ],
+  "expect_any": [
+   "France",
+   "French",
+   "Villers-Cotter\u00eats"
+  ]
+ },
+ {
+  "id": 552,
+  "category": "multi_part",
+  "question": "What is the capital of New Zealand and what is its currency?",
+  "expect_all": [
+   "Wellington"
+  ],
+  "expect_any": [
+   "dollar"
+  ]
+ },
+ {
+  "id": 553,
+  "category": "multi_part",
+  "question": "Who composed the opera Aida and what was his nationality?",
+  "expect_all": [
+   "Verdi"
+  ],
+  "expect_any": [
+   "Italian",
+   "Italy"
+  ]
+ },
+ {
+  "id": 554,
+  "category": "multi_part",
+  "question": "Which element has the chemical symbol Ni and what is its atomic number?",
+  "expect_all": [
+   "nickel"
+  ],
+  "expect_any": [
+   "28"
+  ]
+ },
+ {
+  "id": 555,
+  "category": "multi_part",
+  "question": "Who was the first person to fly solo around the world and in what year did he complete the flight?",
+  "expect_all": [
+   "Wiley Post"
+  ],
+  "expect_any": [
+   "1933"
+  ]
+ },
+ {
+  "id": 556,
+  "category": "multi_part",
+  "question": "What is the highest mountain in North America and in which US state is it located?",
+  "expect_all": [
+   "Denali"
+  ],
+  "expect_any": [
+   "Alaska"
+  ]
+ },
+ {
+  "id": 557,
+  "category": "multi_part",
+  "question": "Who painted the fresco The School of Athens and in which country was he born?",
+  "expect_all": [
+   "Raphael"
+  ],
+  "expect_any": [
+   "Italy",
+   "Italian",
+   "Urbino"
+  ]
+ },
+ {
+  "id": 558,
+  "category": "multi_part",
+  "question": "What is the capital of Argentina and what language is mainly spoken there?",
+  "expect_all": [
+   "Buenos Aires"
+  ],
+  "expect_any": [
+   "Spanish"
+  ]
+ },
+ {
+  "id": 559,
+  "category": "multi_part",
+  "question": "Who wrote the novel The Picture of Dorian Gray and in which country was he born?",
+  "expect_all": [
+   "Wilde"
+  ],
+  "expect_any": [
+   "Ireland",
+   "Irish",
+   "Dublin"
+  ]
+ },
+ {
+  "id": 560,
+  "category": "multi_part",
+  "question": "Which dwarf planet was once considered the ninth planet and in what year was it reclassified?",
+  "expect_all": [
+   "Pluto"
+  ],
+  "expect_any": [
+   "2006"
+  ]
+ },
+ {
+  "id": 561,
+  "category": "multi_part",
+  "question": "Who discovered the circulation of the blood and what was his nationality?",
+  "expect_all": [
+   "Harvey"
+  ],
+  "expect_any": [
+   "English",
+   "England"
+  ]
+ },
+ {
+  "id": 562,
+  "category": "multi_part",
+  "question": "What is the main river of India and into which bay does it flow?",
+  "expect_all": [
+   "Ganges"
+  ],
+  "expect_any": [
+   "Bay of Bengal",
+   "Bengal"
+  ]
+ },
+ {
+  "id": 563,
+  "category": "multi_part",
+  "question": "Who composed the symphony known as the Eroica and in which year was it first performed?",
+  "expect_all": [
+   "Beethoven"
+  ],
+  "expect_any": [
+   "1804",
+   "1805",
+   "19th century",
+   "nineteenth century"
+  ]
+ },
+ {
+  "id": 564,
+  "category": "multi_part",
+  "question": "Which element has the chemical symbol P and what is its atomic number?",
+  "expect_all": [
+   "phosphorus"
+  ],
+  "expect_any": [
+   "15"
+  ]
+ },
+ {
+  "id": 565,
+  "category": "how_why",
+  "question": "Why does a bicycle stay upright while it is moving?",
+  "expect_all": [],
+  "expect_any": [
+   "gyroscopic",
+   "angular momentum",
+   "steering",
+   "trail",
+   "balance",
+   "centrifugal"
+  ]
+ },
+ {
+  "id": 566,
+  "category": "how_why",
+  "question": "Why can owls turn their heads so far around?",
+  "expect_all": [],
+  "expect_any": [
+   "fixed",
+   "eye sockets",
+   "vertebrae",
+   "neck",
+   "blood vessels",
+   "cannot move their eyes"
+  ]
+ },
+ {
+  "id": 567,
+  "category": "how_why",
+  "question": "How does a submarine dive below the surface and come back up?",
+  "expect_all": [],
+  "expect_any": [
+   "ballast",
+   "tanks",
+   "buoyancy",
+   "floods",
+   "compressed air"
+  ]
+ },
+ {
+  "id": 568,
+  "category": "how_why",
+  "question": "Why do cut apples turn brown?",
+  "expect_all": [],
+  "expect_any": [
+   "oxidation",
+   "oxygen",
+   "enzyme",
+   "polyphenol",
+   "air",
+   "melanin"
+  ]
+ },
+ {
+  "id": 569,
+  "category": "how_why",
+  "question": "How do spiders avoid sticking to their own webs?",
+  "expect_all": [],
+  "expect_any": [
+   "oily",
+   "oil",
+   "non-stick",
+   "droplets",
+   "claws",
+   "hairs",
+   "coating"
+  ]
+ },
+ {
+  "id": 570,
+  "category": "how_why",
+  "question": "Why do humans have two eyes instead of one?",
+  "expect_all": [],
+  "expect_any": [
+   "depth",
+   "stereoscopic",
+   "binocular",
+   "distance",
+   "peripheral",
+   "three-dimensional"
+  ]
+ },
+ {
+  "id": 571,
+  "category": "how_why",
+  "question": "How does glue stick to surfaces?",
+  "expect_all": [],
+  "expect_any": [
+   "adhesion",
+   "cohesion",
+   "surface",
+   "bonds",
+   "mechanical",
+   "absorbed"
+  ]
+ },
+ {
+  "id": 572,
+  "category": "how_why",
+  "question": "Why do zebras have stripes?",
+  "expect_all": [],
+  "expect_any": [
+   "camouflage",
+   "flies",
+   "insects",
+   "temperature",
+   "predators",
+   "confuse",
+   "cooling"
+  ]
+ },
+ {
+  "id": 573,
+  "category": "how_why",
+  "question": "How do trees move water from their roots to their leaves?",
+  "expect_all": [],
+  "expect_any": [
+   "transpiration",
+   "capillary",
+   "cohesion",
+   "xylem",
+   "evaporation",
+   "pull"
+  ]
+ },
+ {
+  "id": 574,
+  "category": "how_why",
+  "question": "Why does the wind blow?",
+  "expect_all": [],
+  "expect_any": [
+   "pressure",
+   "differences",
+   "heating",
+   "uneven",
+   "air moves",
+   "high to low"
+  ]
+ },
+ {
+  "id": 575,
+  "category": "science_facts",
+  "question": "Which organ is the largest internal organ of the human body?",
+  "expect_all": [],
+  "expect_any": [
+   "liver"
+  ]
+ },
+ {
+  "id": 576,
+  "category": "science_facts",
+  "question": "Which planet rotates on its side compared with the other planets?",
+  "expect_all": [],
+  "expect_any": [
+   "Uranus"
+  ]
+ },
+ {
+  "id": 577,
+  "category": "science_facts",
+  "question": "What is the chemical formula for carbon dioxide?",
+  "expect_all": [],
+  "expect_any": [
+   "CO2",
+   "CO\u2082"
+  ]
+ },
+ {
+  "id": 578,
+  "category": "science_facts",
+  "question": "Which vitamin does sunlight help the human body to produce?",
+  "expect_all": [],
+  "expect_any": [
+   "vitamin D"
+  ]
+ },
+ {
+  "id": 579,
+  "category": "science_facts",
+  "question": "What is the largest land animal in the world?",
+  "expect_all": [],
+  "expect_any": [
+   "elephant",
+   "African elephant",
+   "African bush elephant"
+  ]
+ },
+ {
+  "id": 580,
+  "category": "science_facts",
+  "question": "How many legs does a crab have?",
+  "expect_all": [],
+  "expect_any": [
+   "ten"
+  ]
+ },
+ {
+  "id": 581,
+  "category": "current_stable",
+  "question": "Who is the President of the International Court of Justice?",
+  "expect_all": [],
+  "expect_any": [
+   "Iwasawa",
+   "Yuji Iwasawa"
+  ]
+ },
+ {
+  "id": 582,
+  "category": "current_stable",
+  "question": "Who is the Ecumenical Patriarch of Constantinople?",
+  "expect_all": [],
+  "expect_any": [
+   "Bartholomew"
+  ]
+ },
+ {
+  "id": 583,
+  "category": "current_stable",
+  "question": "Who is the Chief Justice of India?",
+  "expect_all": [],
+  "expect_any": [
+   "Surya Kant"
+  ]
+ },
+ {
+  "id": 584,
+  "category": "current_stable",
+  "question": "Who is the President of World Athletics?",
+  "expect_all": [],
+  "expect_any": [
+   "Coe",
+   "Sebastian Coe"
+  ]
+ },
+ {
+  "id": 585,
+  "category": "current_stable",
+  "question": "Who is the current Dalai Lama?",
+  "expect_all": [],
+  "expect_any": [
+   "Tenzin Gyatso",
+   "14th Dalai Lama"
+  ]
+ },
+ {
+  "id": 586,
+  "category": "sports_facts",
+  "question": "How many players does a water polo team have in the water at once?",
+  "expect_all": [],
+  "expect_any": [
+   "seven"
+  ]
+ },
+ {
+  "id": 587,
+  "category": "sports_facts",
+  "question": "How many minutes does a standard rugby union match last?",
+  "expect_all": [],
+  "expect_any": [
+   "80",
+   "eighty"
+  ]
+ },
+ {
+  "id": 588,
+  "category": "sports_facts",
+  "question": "How many FIFA World Cup titles has Brazil won?",
+  "expect_all": [],
+  "expect_any": [
+   "five"
+  ]
+ },
+ {
+  "id": 589,
+  "category": "sports_facts",
+  "question": "In golf, what is a score of two strokes under par on a hole called?",
+  "expect_all": [],
+  "expect_any": [
+   "eagle"
+  ]
+ },
+ {
+  "id": 590,
+  "category": "sports_facts",
+  "question": "The pommel horse is an apparatus in which sport?",
+  "expect_all": [],
+  "expect_any": [
+   "gymnastics"
+  ]
+ },
+ {
+  "id": 591,
+  "category": "history_dates",
+  "question": "In what year were the first ancient Olympic Games traditionally held?",
+  "expect_all": [],
+  "expect_any": [
+   "776"
+  ]
+ },
+ {
+  "id": 592,
+  "category": "history_dates",
+  "question": "Who founded the Red Cross?",
+  "expect_all": [],
+  "expect_any": [
+   "Dunant",
+   "Henry Dunant"
+  ]
+ },
+ {
+  "id": 593,
+  "category": "history_dates",
+  "question": "In what year did the Russian Revolution take place?",
+  "expect_all": [],
+  "expect_any": [
+   "1917"
+  ]
+ },
+ {
+  "id": 594,
+  "category": "history_dates",
+  "question": "Who was the British monarch during World War II?",
+  "expect_all": [],
+  "expect_any": [
+   "George VI"
+  ]
+ },
+ {
+  "id": 595,
+  "category": "lead_word_traps",
+  "question": "What kind of animal is a sea horse?",
+  "expect_all": [],
+  "expect_any": [
+   "fish"
+  ]
+ },
+ {
+  "id": 596,
+  "category": "lead_word_traps",
+  "question": "A starfish is a type of what kind of animal?",
+  "expect_all": [],
+  "expect_any": [
+   "echinoderm",
+   "sea star",
+   "invertebrate"
+  ]
+ },
+ {
+  "id": 597,
+  "category": "lead_word_traps",
+  "question": "What is a buttercup?",
+  "expect_all": [],
+  "expect_any": [
+   "flower",
+   "plant"
+  ]
+ },
+ {
+  "id": 598,
+  "category": "lead_word_traps",
+  "question": "In computing, what is a bug?",
+  "expect_all": [],
+  "expect_any": [
+   "error",
+   "defect",
+   "fault",
+   "glitch"
+  ]
+ },
+ {
+  "id": 599,
+  "category": "technology_facts",
+  "question": "In what year was the first text message sent?",
+  "expect_all": [],
+  "expect_any": [
+   "1992"
+  ]
+ },
+ {
+  "id": 600,
+  "category": "capitals_geography",
+  "question": "What is the capital of Colombia?",
+  "expect_all": [],
+  "expect_any": [
+   "Bogot\u00e1",
+   "Bogota"
+  ]
+ }
+]
