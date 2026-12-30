@@ -115,6 +115,14 @@ class TestKeylessRoutes(OfflineTest):
         self.assertEqual(record["url"], "https://arxiv.org/abs/1")
         self.assertIn("2026-01-02", record["key_facts"])
 
+    def test_hostile_arxiv_feed_uses_web_search(self):
+        hostile = ('<!DOCTYPE feed [<!ENTITY a "aaaa">]>'
+                   '<feed xmlns="http://www.w3.org/2005/Atom">&a;</feed>')
+        with self.assertRaises(ValueError):
+            V._parse_arxiv(hostile)
+        self.get(text=hostile)
+        self.assertIsNone(V.lookup("arxiv mixture of experts"))
+
     def test_crypto(self):
         self.get({"bitcoin": {"usd": 90123.5, "usd_24h_change": -1.234}})
         [record] = V.lookup("bitcoin price")["payload"]["records"]

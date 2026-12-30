@@ -29,6 +29,7 @@ dependencies = [
     "httpx",
     "trafilatura",
     "beautifulsoup4",
+    "defusedxml>=0.7",
 ]
 
 [project.urls]

@@ -12,13 +12,13 @@ import html
 import logging
 import re
 import time
-import xml.etree.ElementTree as ET
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass
 from datetime import date, datetime, timedelta, timezone
 from email.utils import parsedate_to_datetime
 from typing import Any
 
+import defusedxml.ElementTree as ET
 import httpx
 
 from . import config
@@ -240,10 +240,8 @@ def parse_feed(raw: bytes, source: str) -> list[Headline]:
     if len(raw) > MAX_FEED_BYTES:
         raise ValueError("feed too large")
     text = raw.decode("utf-8-sig")
-    if "<!DOCTYPE" in text or "<!ENTITY" in text:
-        raise ValueError("feed declares a DTD")
     items = []
-    for item in ET.fromstring(text).iter("item"):
+    for item in ET.fromstring(text, forbid_dtd=True).iter("item"):
         title = _clean(item.findtext("title", ""))
         url = item.findtext("link", "").strip()
         try:

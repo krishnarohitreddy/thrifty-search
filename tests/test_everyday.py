@@ -93,6 +93,15 @@ class TestFeedParsing(unittest.TestCase):
             with self.assertRaises(ValueError):
                 news.parse_feed(raw, "X")
 
+    def test_hostile_feed_is_dropped_not_raised(self):
+        hostile = (b'<!DOCTYPE rss SYSTEM "http://x.test/evil.dtd">'
+                   b"<rss><channel></channel></rss>")
+        url = "https://x.test/hostile.xml"
+        with mock.patch.object(mw, "_cache_get", return_value=None), \
+                mock.patch.object(news.httpx, "get",
+                                  return_value=response(url, hostile)):
+            self.assertEqual(news._fetch_feed("X", url), ([], False))
+
 
 class TestNewsLookup(TempCache):
     def fake_get(self, url, **_):

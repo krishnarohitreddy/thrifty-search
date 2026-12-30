@@ -26,3 +26,4 @@ Nothing has been released yet.
 ### Changed
 
 - The minimum `mcp` version is 1.22.
+- RSS and arXiv feeds are parsed with `defusedxml`, a new dependency.

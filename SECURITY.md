@@ -13,6 +13,11 @@ Report it privately: [open a security advisory](https://github.com/krishnarohitr
 Include the steps to reproduce and the affected version. Remove API keys and
 private queries from anything you send.
 
+## Automated checks
+
+CodeQL, pip-audit, Bandit, Gitleaks, dependency review on pull requests and
+OpenSSF Scorecard run in GitHub Actions. Dependabot proposes updates weekly.
+
 ## Things to know when running it
 
 - Search results, page text and listing titles are untrusted input that can

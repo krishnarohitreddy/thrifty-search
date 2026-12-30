@@ -9,11 +9,11 @@ from __future__ import annotations
 import logging
 import re
 import time
-import xml.etree.ElementTree as ET
 from collections.abc import Callable
 from typing import Any
 from urllib.parse import quote, quote_plus
 
+import defusedxml.ElementTree as ET
 import httpx
 
 from . import config
@@ -178,11 +178,9 @@ def _package(intent: intents.Intent) -> Found | None:
 # ---------------------------------------------------------------- academic ---
 
 def _parse_arxiv(text: str) -> list[Record]:
-    if "<!DOCTYPE" in text or "<!ENTITY" in text:
-        raise ValueError("feed declares a DTD")
     ns = {"a": "http://www.w3.org/2005/Atom"}
     records = []
-    for entry in ET.fromstring(text).findall("a:entry", ns):
+    for entry in ET.fromstring(text, forbid_dtd=True).findall("a:entry", ns):
         def field(name: str) -> str:
             return " ".join(entry.findtext(f"a:{name}", "", ns).split())
 
