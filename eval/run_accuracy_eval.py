@@ -22,6 +22,7 @@ import tempfile
 import threading
 import time
 from collections import Counter
+from collections.abc import Callable
 from dataclasses import asdict
 from pathlib import Path
 from typing import Any
@@ -171,7 +172,20 @@ def stage_of_miss(spec: dict, seen: dict[str, list[str]]) -> str:
     return "source not reached"
 
 
-def run_engine(questions: list[dict], pace: float) -> list[dict]:
+def _wait_out_throttle() -> None:
+    from thrifty_search import middleware as mw
+
+    time.sleep(30)
+    mw._WIKI_DOWN_UNTIL[0] = 0.0
+    mw._WIKI_FAILS[0] = 0
+    for path in mw.CACHE_DIR.glob("*.json"):
+        path.unlink()
+
+
+def run_engine(questions: list[dict], pace: float,
+               throttled: Callable[[], int] | None = None) -> list[dict]:
+    """With `throttled` (a running count of Wikipedia refusals), a question
+    that was refused is asked again after a pause, as one user would see it."""
     from run_live_tests import correct, records_text
     from thrifty_search import middleware as mw
     from thrifty_search import server
@@ -200,14 +214,19 @@ def run_engine(questions: list[dict], pace: float) -> list[dict]:
 
     rows = []
     for spec in questions:
-        seen.update(pages=[], results=[], candidates=[])
-        started = time.perf_counter()
-        try:
-            reply = json.loads(server.web_search(spec["question"]))
-        except Exception as e:  # a crash is a miss, and is reported
-            logging.exception("web_search failed")
-            reply = {"records": [], "notice": type(e).__name__}
-        wall = time.perf_counter() - started
+        for attempt in range(5):
+            seen.update(pages=[], results=[], candidates=[])
+            refused = throttled() if throttled else 0
+            started = time.perf_counter()
+            try:
+                reply = json.loads(server.web_search(spec["question"]))
+            except Exception as e:  # a crash is a miss, and is reported
+                logging.exception("web_search failed")
+                reply = {"records": [], "notice": type(e).__name__}
+            wall = time.perf_counter() - started
+            if not throttled or throttled() == refused or attempt == 4:
+                break
+            _wait_out_throttle()
         records = reply.get("records", [])
         passed = correct(records_text(records), spec)
         rows.append({
@@ -274,6 +293,8 @@ def main() -> int:
     parser.add_argument("--serper-memo", type=Path, required=True)
     parser.add_argument("--free-memo", type=Path,
                         help="record and replay the keyless sources here")
+    parser.add_argument("--retry-throttled", action="store_true",
+                        help="needs --free-memo: repeat refused questions")
     parser.add_argument("--keyless", action="store_true",
                         help="ignore every search API key")
     parser.add_argument("--ids", help="comma-separated ids: run only these")
@@ -306,8 +327,13 @@ def main() -> int:
         questions = [q for q in questions if q["id"] in wanted]
 
     before = memo.spent()
-    run = run_engine if args.side == "engine" else run_regular
-    rows = run(questions, args.pace)
+    if args.side == "regular":
+        rows = run_regular(questions, args.pace)
+    else:
+        rows = run_engine(
+            questions, args.pace,
+            (lambda: free.live["wiki_429"])
+            if free and args.retry_throttled else None)
     report = {**summary(rows), "credits_this_run": memo.spent() - before,
               "credits_total": memo.spent()}
     if free:

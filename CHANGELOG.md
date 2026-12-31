@@ -7,6 +7,9 @@ Nothing has been released yet.
 
 ### Added
 
+- Better answers without a search key: keyword Wikipedia queries, off-topic web
+  hits dropped, and longer replies (up to about 1,500 tokens by default).
+
 - Known phishing and malware sites are refused: downloaded lists (URLhaus with
   your own key) and a Quad9 host-name check. New dependency: HTTP/2 support for
   `httpx` (`h2`).

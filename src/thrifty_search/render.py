@@ -45,10 +45,11 @@ def _pick(records: list[dict[str, str]]) -> list[dict[str, str]]:
     return [records[i] for i in sorted(keep)]
 
 
-def compact(records: list[dict[str, str]],
-            budget: int) -> list[dict[str, str]]:
+def compact(records: list[dict[str, str]], budget: int,
+            first: tuple[int, int] = _FIRST,
+            other: tuple[int, int] = _OTHER) -> list[dict[str, str]]:
     out = [t for i, r in enumerate(_pick(records))
-           if (t := _trim(r, _OTHER if i else _FIRST))]
+           if (t := _trim(r, other if i else first))]
     while len(out) > 3 and mw.est_tokens(dumps(out)) > budget:
         out.pop()
     return out

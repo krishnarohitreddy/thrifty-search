@@ -73,6 +73,7 @@ from . import fallback
 from . import housekeeping
 from . import hybrid as H
 from . import instant
+from . import keyless
 from . import middleware as mw
 from . import news
 from . import price_check
@@ -186,15 +187,20 @@ def web_search(query: str, token_budget: int = _DEFAULT_TOKEN_BUDGET) -> str:
     was found. A "notice" says how far to trust the records (no live
     value, conflicting figures, stale cache, failed search): pass it on."""
     query = clean(query)
-    mw.TOKEN_BUDGET = max(100, token_budget)
+    # without a keyed source a default reply is given more room
+    roomy = token_budget == _DEFAULT_TOKEN_BUDGET and mw.keyless_mode()
+    mw.TOKEN_BUDGET = (keyless.PAYLOAD_TOKENS if roomy
+                       else max(100, token_budget))
     res = fallback.answer(query)
     planner_info = res.get("planner") or {}
     # a budget the caller chose is honoured; the default is trimmed further
     limit = mw.TOKEN_BUDGET
     if token_budget == _DEFAULT_TOKEN_BUDGET:
-        limit = min(limit, render.TYPICAL_TOKENS)
+        limit = min(limit, keyless.REPLY_TOKENS if roomy
+                    else render.TYPICAL_TOKENS)
     failed = bool(res.get("failed"))
-    records = render.compact(res["payload"]["records"], limit)
+    sizes = ((keyless.FIRST_LIMITS, keyless.OTHER_LIMITS) if roomy else ())
+    records = render.compact(res["payload"]["records"], limit, *sizes)
     tokens = (res["payload_tokens_est"]
               if records == res["payload"]["records"]
               else mw.est_tokens(render.dumps(records)))

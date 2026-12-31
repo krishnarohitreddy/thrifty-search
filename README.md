@@ -14,12 +14,16 @@ Status: alpha, not yet published to PyPI. Developed for macOS and Linux.
 
 | | With a Serper key | Without a key | Regular search |
 |---|---|---|---|
-| Median tokens per question | 545 | 498 | 6,557 |
-| Expected answer found | 98% | 57% | 100% |
+| Median tokens per question | 545 | 758 | 6,557 |
+| Expected answer found | 98% | 77% | 100% |
 | What you get back | short ranked records | short ranked records | search results and full page text |
 
 With a Serper key, about 12 times fewer tokens and nearly as many answers found.
-Without a key, far fewer answers are found.
+Without a key, fewer answers are found. The 77% assumes Wikipedia is not
+limiting requests: the test waited and asked again when it did, which normal
+use does not, so expect less when many questions are asked in a row. On a small
+sample of harder public questions (TriviaQA, NQ Open, SimpleQA, HotpotQA), about
+a third were found without a key.
 
 Measured on 2026-12-30 with easy factual questions that were not used for
 tuning; harder or open-ended questions may do worse. "Answer found" means the
@@ -207,6 +211,9 @@ records under a token budget.
 | Stock quotes, sports scores | Yahoo Finance, ESPN (unofficial) |
 | Places, videos, jobs | Serper, else web search |
 | Common US tax limits for 2025 and 2026 | a table that cites irs.gov |
+
+Without a search key, a reply with the default budget may use up to about 1,500
+tokens, because nothing else checks the answer.
 
 If search fails or finds nothing relevant, it tries backup sources, reads the top
 pages, and says so in `notice`. If nothing is readable, it says the search failed.

@@ -45,6 +45,7 @@ from . import howto as _howto
 from . import live as _live
 from . import figures as _figures
 from . import intents as _intents
+from . import keyless as _keyless
 from . import llm_assist as _assist
 from . import planner as _planner
 from . import private_files as _private_files
@@ -667,6 +668,11 @@ def search_wikipedia_intros(query: str, n: int = 4) -> list[dict]:
     return out
 
 
+def keyless_mode() -> bool:
+    """True when no keyed search source is usable."""
+    return not _keyed_sources(None)
+
+
 def _wiki_cached(query: str) -> list[dict]:
     """Wikipedia results for a sub-query, cached under the same 'sq' kind
     (1 h TTL in server.py) with a 'wiki:' key prefix. A failed call is not
@@ -676,7 +682,8 @@ def _wiki_cached(query: str) -> list[dict]:
     if hit is not None:
         return hit
     try:
-        res = search_wikipedia_intros(query)
+        res = search_wikipedia_intros(
+            query, _keyless.WIKI_RESULTS if keyless_mode() else 4)
     except Exception as e:
         logger.warning("Wikipedia search failed: %s: %s", type(e).__name__, e)
         return []
@@ -1100,6 +1107,8 @@ def _run_once(question: str, t0: float, primary: str = None) -> dict:
     words = _relevance.terms(question)
 
     sink = getattr(DEADLINE, "partial", None)
+    lean = (keyless_mode() and not (is_coding or is_price or no_wiki)
+            and intent not in ("quote", "sports", "yearly", "practical"))
     # fan-out: all sub-query searches in parallel
     t = time.perf_counter()
     with ThreadPoolExecutor(max_workers=len(subs) + 1) as ex:
@@ -1111,13 +1120,23 @@ def _run_once(question: str, t0: float, primary: str = None) -> dict:
         # every one draws 429s, which cost more time than they help
         per_sub = list(ex.map(
             lambda i_s: _search_all(
-                i_s[1], shape["fact"] and (i_s[0] < 3 or shape["role"]),
+                i_s[1], (not lean and shape["fact"]
+                         and (i_s[0] < 3 or shape["role"])),
                 primary, sink), enumerate(subs)))
         so_records = so_future.result() if so_future else []
     keywords = _relevance.terms(_planner.keyword_sub(question))
     if not so_records and subs and _pool_is_junk(keywords, per_sub):
         again = _planner.rescue_query(question)
         per_sub[0] = per_sub[0] + _search_all(again, shape["fact"], primary)
+    if lean and per_sub:
+        found = [r for query in _keyless.wiki_queries(question)
+                 for r in _wiki_cached(query)]
+        if sink is not None:
+            sink.extend({**r, "sub_query": question} for r in found)
+        per_sub[0] = per_sub[0] + found
+        per_sub = [_keyless.on_topic(question, per_sub[0])] + [
+            [r for r in _keyless.on_topic(question, results + found)
+             if r not in found] for results in per_sub[1:]]
     if intent == "yearly" and per_sub:
         # the official page is often outranked by last year's summaries
         per_sub[0] = per_sub[0] + _search_all(f"{question} site:.gov",
@@ -1199,7 +1218,8 @@ def _run_once(question: str, t0: float, primary: str = None) -> dict:
         were the largest single source of Wikimedia calls."""
         rec, with_extract = args
         page = fetch_extract(rec["url"],
-                             max_chars=_config.fetch_max_chars())
+                             max_chars=_keyless.PAGE_CHARS if lean
+                             else _config.fetch_max_chars())
         page = page if page and not _looks_blocked(page) else ""
         title = _wiki_title(rec["url"])
         lead = _extract_cached(title) if title and with_extract else ""
@@ -1318,6 +1338,9 @@ def _run_once(question: str, t0: float, primary: str = None) -> dict:
             if steps := _howto.procedure(question, page):
                 steps_by_url[rec["url"]] = steps
     read_urls = {f["url"] for f in fetched_texts if f["page"]}
+    if lean:
+        _keyless.add_passages(question, fetch_targets, {
+            f["url"]: f"{f['lead']}\n{f['page']}" for f in fetched_texts})
     # snippet-only records: surface the snippet's answer sentence as
     # key_facts when it isn't already inside the (truncated) snippet
     fetched_ids = {id(r) for r in fetch_targets}
