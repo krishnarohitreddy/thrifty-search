@@ -53,14 +53,19 @@ Precedence: built-in defaults < config file < environment variables.
 
 import argparse
 import asyncio
+import functools
 import json
 import logging
 import os
 import time
 from collections import Counter
+from collections.abc import Callable
 from pathlib import Path
 
-from mcp.server.fastmcp import FastMCP
+try:
+    from mcp.server.mcpserver import MCPServer  # mcp 2
+except ImportError:
+    from mcp.server.fastmcp import FastMCP as MCPServer
 
 from . import blocklist
 from . import config
@@ -123,7 +128,21 @@ mw._cache_get = _ttl_cache_get
 
 # ----------------------------------------------------------------- server ---
 
-mcp = FastMCP("thrifty-search")
+mcp = MCPServer("thrifty-search")
+
+
+def _tool(function: Callable[..., str]) -> Callable[..., str]:
+    """Register a tool that runs on the event loop, one call at a time.
+
+    mcp 2 runs plain functions in worker threads, and these share state such
+    as the token budget. The function itself is returned unchanged.
+    """
+    @functools.wraps(function)
+    async def run(*args: object, **kwargs: object) -> str:
+        return function(*args, **kwargs)
+
+    mcp.tool()(run)
+    return function
 
 # web_search's default budget: config [budget] token_budget (800
 # unless a config file says otherwise); callers can still pass
@@ -147,7 +166,7 @@ def _without_listed(items: list) -> tuple[list, str]:
     return kept, f"Results removed: {'; '.join(removed.values())}."
 
 
-@mcp.tool()
+@_tool
 def web_search(query: str, token_budget: int = _DEFAULT_TOKEN_BUDGET) -> str:
     """Search the web for a question and get back small structured
     records (title, url, snippet, key facts) under a hard token budget
@@ -226,7 +245,7 @@ def web_search(query: str, token_budget: int = _DEFAULT_TOKEN_BUDGET) -> str:
     return text
 
 
-@mcp.tool()
+@_tool
 def product_search(query: str) -> str:
     """US product prices and picks. Name a model for its price ("Sony
     WH-1000XM5"), or a kind for up to 3 ranked picks ("best earbuds under
@@ -373,7 +392,7 @@ def _read_page(url: str, question: str, token_budget: int) -> str:
     return text
 
 
-@mcp.tool()
+@_tool
 def cache_stats() -> str:
     """How many entries the on-disk cache holds, and the TTL (seconds)
     applied per cache type. Prices (q2/pq) expire in minutes;

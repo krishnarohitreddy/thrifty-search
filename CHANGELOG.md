@@ -14,6 +14,7 @@ Nothing has been released yet.
   former price for listings. Pages needing JavaScript are rendered in headless
   Chromium, installed by `./setup.sh` (or `thrifty-search install-browser`).
   Sites that block it are reported as blocked.
+- Works with version 2 of the MCP Python SDK as well as 1.22 and later.
 - `eval/run_page_eval.py` for running `read_page` over many sites.
 - `web_search`, `product_search` and `cache_stats` MCP tools.
 - Offline daily usage report (`thrifty-search report`); `product_search` calls

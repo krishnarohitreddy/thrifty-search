@@ -25,7 +25,7 @@ classifiers = [
     "Typing :: Typed",
 ]
 dependencies = [
-    "mcp>=1.22,<2",
+    "mcp>=1.22,<3",
     "httpx[http2]",
     "trafilatura",
     "beautifulsoup4",
