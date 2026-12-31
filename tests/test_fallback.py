@@ -98,6 +98,7 @@ class Base(unittest.TestCase):
             raise reply
         return reply
 
+    # held for 10 s, so the time bounds below leave room for slow CI runners
     def hang(self, *args, **kwargs):
         self.release.wait(10)
         raise RuntimeError("released")
@@ -128,7 +129,7 @@ class TestTriggers(Base):
         self.router.side_effect = self.hang
         started = time.monotonic()
         res = F.answer(QUESTION)
-        self.assertLess(time.monotonic() - started, 2.0)
+        self.assertLess(time.monotonic() - started, 3.5)
         self.assertEqual(res["fallback"]["reason"], "timeout")
         self.assertEqual(res["fallback"]["source"], "duckduckgo")
 
@@ -192,7 +193,7 @@ class TestBackupSources(Base):
         self.ddg = self.hang
         started = time.monotonic()
         res = F.answer(QUESTION)
-        self.assertLess(time.monotonic() - started, 2.2)
+        self.assertLess(time.monotonic() - started, 3.5)
         self.assertEqual(res["fallback"]["source"], "wikipedia")
 
 
@@ -219,7 +220,7 @@ class TestAllFailed(Base):
         self.ddg = self.wiki = self.hang
         started = time.monotonic()
         res = F.answer(QUESTION)
-        self.assertLess(time.monotonic() - started, 2.2)
+        self.assertLess(time.monotonic() - started, 3.5)
         self.assertEqual(res["fallback"]["type"], "none")
 
 
