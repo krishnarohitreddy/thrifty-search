@@ -1,0 +1,33 @@
+# Usage report
+
+```sh
+thrifty-search report
+```
+
+It opens a local page showing, for each day, your queries, their answers
+and the estimated tokens saved.
+
+The page is written to `~/.cache/thrifty-search/report.html` (replaced
+each time), loads nothing from the network and is readable only by your
+account. It contains your queries and answers, so think before sharing
+it. The estimate compares each call with a fixed assumed baseline, not
+with a measurement of your query. Each `web_search` and full
+`product_search` reply carries the same per-call estimate in
+`meta.savings`.
+
+**Cleanup is automatic.** The server tidies up on a background thread at
+startup and then hourly, and the log is also trimmed as it is written. No
+command or cron job is needed. A report page older than the log's day
+limit is deleted too.
+
+| Limit | Default | Override |
+|---|---|---|
+| Days of log history | 30 | `THRIFTY_SEARCH_LOG_MAX_DAYS` |
+| Request log size | 5 MB | `THRIFTY_SEARCH_LOG_MAX_MB` |
+| Age of cache entries | 7 days | `THRIFTY_SEARCH_CACHE_MAX_DAYS` |
+| Cache size | 100 MB | `THRIFTY_SEARCH_CACHE_MAX_MB` |
+| One stored answer | 16,000 characters, then shortened | none |
+| Queries listed on the page | newest 200 | none |
+
+The oldest entries go first. Trimmed log entries are gone, including from
+the daily and overall totals.

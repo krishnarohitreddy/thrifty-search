@@ -14,6 +14,18 @@ Which source answers which question: [web-search.md](web-search.md).
 Each keyed source has a `[sources.<name>] enabled` switch. When one fails, the
 free sources still answer.
 
+`web_search` usually makes 2-4 sub-queries and calls **every** keyed source for
+each, so four keys can mean 16 paid calls for one uncached question. Set only
+the keys you want to pay for.
+
+## Free sources
+
+| Source | Key | Cost |
+|---|---|---|
+| Bing (scraped), DuckDuckGo (scraped, backup), Wikipedia | none | free |
+| Open-Meteo, RSS news feeds, Frankfurter, endoflife.date, PyPI, npm, arXiv, CoinGecko, Stack Exchange | none | free, subject to each service's limits |
+| Yahoo Finance, ESPN | none | free, **unofficial** endpoints |
+
 ## Optional LLM features
 
 Both are billed to your own account.

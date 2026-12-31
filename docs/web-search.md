@@ -45,3 +45,17 @@ user agent, obeys `robots.txt`, and skips pages that refuse it.
 Page fetching is limited to http and https on public addresses, checked after
 every redirect, and to 2 MB per page. Behind an HTTP proxy the proxy makes the
 connection, so only the name lookup is checked.
+
+## Example
+
+`web_search("latest python version")`
+
+```json
+{"question":"latest python version","records":[{"title":"Latest Python version","url":"https://endoflife.date/python","snippet":"Latest Python: 3.15.3 (released 2026-12-08).","key_facts":"Other recent release lines: 3.14.11, 3.13.18, 3.12.16. Source: endoflife.date (community maintained)."}],"meta":{"cache_hit":false,"approx_tokens":61,"n_records":1,"tier":"core","savings":{"approx_tokens":61,"browsing_equiv_tokens":8591,"saved_tokens":8530}}}
+```
+
+Token counts are estimates (characters / 4). `meta.savings` is the
+per-call estimate against the fixed browsing baseline the
+[usage report](usage-report.md) totals by day. Without a search key, a
+reply with the default budget may use up to about 1,500 tokens, because
+nothing else checks the answer.

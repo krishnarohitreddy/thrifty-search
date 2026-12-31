@@ -106,3 +106,16 @@ chromium-headless-shell to `~/.local/share/thrifty-search/browsers` (under
 uninstall. It is separate from Playwright's shared cache, so
 `thrifty-search uninstall` can delete it without touching other projects. If
 that directory is absent, Playwright's usual location is used.
+
+## Example: a store that refuses
+
+It does not get round anything. The browser says it is headless Chromium
+and thrifty-search, solves no bot checks, and reports `blocked`,
+`disallowed` (robots.txt), `empty` or `error` instead of guessing. Many
+large stores block it or disallow their search pages. On 2026-12-30,
+Target's search page (`target.com/s/...`) rendered its frame but refused
+the requests for products and prices (HTTP 435), so `read_page` reported
+it as blocked.
+
+Prices are read from the page layout and can be wrong; location, login
+and membership prices are not covered.

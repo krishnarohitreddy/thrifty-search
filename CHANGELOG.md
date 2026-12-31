@@ -34,6 +34,10 @@ Nothing has been released yet.
 - Product price checks and rating-based picks with explicit refusals.
 - Optional Pro tier and LLM query planner.
 - Documentation, contribution guidelines, CI and `py.typed`.
+- `meta.savings` on `web_search` and full `product_search` replies: the
+  per-call token estimate against the usage report's browsing baseline.
+- MCP directory manifests (`server.json`, `smithery.yaml`, `glama.json`),
+  ready for submission.
 
 ### Fixed
 
@@ -43,5 +47,8 @@ Nothing has been released yet.
 
 ### Changed
 
+- The README is a short overview; advanced installation, the usage
+  report and the limitations moved to `docs/installation.md`,
+  `docs/usage-report.md` and `docs/limitations.md`.
 - The minimum `mcp` version is 1.22.
 - RSS and arXiv feeds are parsed with `defusedxml`, a new dependency.

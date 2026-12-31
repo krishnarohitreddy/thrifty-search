@@ -39,6 +39,13 @@ cheaper half.
 A refusal is a normal result. It may list `near_misses` (a trusted listing that
 does not confirm the model). A near miss is not an answer.
 
+A request too vague to price, from a run with no API keys on 2026-12-30 —
+`product_search("cheapest one")`:
+
+```json
+{"mode":"exact","product":"cheapest one","source":"bing","refusal":"REFUSAL: no offer passed the trust gate, so no best price is named.","note":"Sellers checked by link domain where possible. Check before buying."}
+```
+
 ## Without Serper
 
 If there is no key, or Serper cannot be asked (bad key, no credit, network), the
