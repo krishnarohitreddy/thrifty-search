@@ -12,24 +12,29 @@ Status: alpha, not yet published to PyPI. Developed for macOS and Linux.
 
 ## Compared with regular search
 
-| | This server | Regular search |
-|---|---|---|
-| Median tokens per question | 736 | 9,742 |
-| Expected answer found | 80% | 99% |
-| What you get back | short ranked records | search results and full page text |
+| | With a Serper key | Without a key | Regular search |
+|---|---|---|---|
+| Median tokens per question | 545 | 498 | 6,557 |
+| Expected answer found | 98% | 57% | 100% |
+| What you get back | short ranked records | short ranked records | search results and full page text |
 
-About 13 times fewer tokens, but regular search finds the answer more often.
-"Regular search" is an assistant's built-in web search opening the top 3 pages.
-Measured on 2026-12-28 with an earlier version of this engine; it was not rerun
-and may differ from the assistant you use.
+With a Serper key, about 12 times fewer tokens and nearly as many answers found.
+Without a key, far fewer answers are found.
+
+Measured on 2026-12-30 with easy factual questions that were not used for
+tuning; harder or open-ended questions may do worse. "Answer found" means the
+expected words appear in the returned text, which does not prove the answer is
+right. "Regular search" is an approximation: one Google search through Serper
+plus the text of the top 3 pages, not any particular assistant's search. To
+rerun it, see `eval/run_accuracy_eval.py`.
 
 ## Why use it
 
 - **Fewer tokens.** Your model gets a few short records, not whole pages.
 - **Says when it does not know.** A product search refuses instead of naming an
   unconfirmed price, and a failed search says it failed.
-- **No key needed to start.** Free sources work out of the box; your own Serper,
-  Brave, Tavily or Exa key adds coverage.
+- **No key needed to start.** Free sources work out of the box, but find far
+  fewer answers; a Serper key is strongly recommended.
 - **Direct answers where possible.** Weather, currency, stock quotes, scores,
   package versions and common US tax limits come from dedicated sources.
 - **Local.** The server, cache and logs stay on your machine. Queries still go
