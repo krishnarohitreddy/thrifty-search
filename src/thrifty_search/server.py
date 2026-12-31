@@ -145,6 +145,20 @@ def _tool(function: Callable[..., str]) -> Callable[..., str]:
     mcp.tool()(run)
     return function
 
+def _savings(approx_tokens: int) -> dict:
+    """One call's savings estimate, on the usage report's baseline.
+
+    request_log's fixed baseline is the same one the report page
+    totals by day, so the per-call figure and the report agree."""
+    try:
+        tokens = int(approx_tokens)
+    except (TypeError, ValueError):
+        tokens = None  # unknown: saved_tokens_est claims no saving
+    return {"approx_tokens": tokens or 0,
+            "browsing_equiv_tokens": request_log.BASELINE_TOKENS,
+            "saved_tokens": request_log.saved_tokens_est(tokens)}
+
+
 # web_search's default budget: config [budget] token_budget (800
 # unless a config file says otherwise); callers can still pass
 # token_budget explicitly per call.
@@ -183,9 +197,11 @@ def web_search(query: str, token_budget: int = _DEFAULT_TOKEN_BUDGET) -> str:
     have their own routes.
     Returns compact JSON: {question, records[{title, url, snippet,
     key_facts?}], meta{cache_hit, approx_tokens, n_records, tier,
-    fallback?}, notice?}. The first record is the direct answer when one
-    was found. A "notice" says how far to trust the records (no live
-    value, conflicting figures, stale cache, failed search): pass it on."""
+    savings, fallback?}, notice?}. meta.savings estimates this call's
+    tokens against a fixed browsing baseline. The first record is the
+    direct answer when one was found. A "notice" says how far to trust
+    the records (no live value, conflicting figures, stale cache,
+    failed search): pass it on."""
     query = clean(query)
     # without a keyed source a default reply is given more room
     roomy = token_budget == _DEFAULT_TOKEN_BUDGET and mw.keyless_mode()
@@ -212,6 +228,7 @@ def web_search(query: str, token_budget: int = _DEFAULT_TOKEN_BUDGET) -> str:
             "approx_tokens": tokens,
             "n_records": len(records),
             "tier": res.get("tier") or tiers.current_tier(),
+            "savings": _savings(tokens),
         },
     }
     if res.get("fallback"):
@@ -282,6 +299,13 @@ def product_search(query: str) -> str:
             if error:
                 payload["serper_error"] = error
         text = render.dumps(payload)
+        if isinstance(payload.get("meta"), dict) \
+                and "savings" not in payload["meta"]:
+            # the compact reply has no meta to carry it; the full one
+            # reports the same per-call estimate as web_search (the
+            # free path already set it from its own token estimate)
+            payload["meta"]["savings"] = _savings(mw.est_tokens(text))
+            text = render.dumps(payload)
         records = payload.get("picks") or payload.get("offers_passed_gate")
         request_log.log_request(
             query,
@@ -361,6 +385,7 @@ def product_search(query: str) -> str:
         "meta": {
             "cache_hit": False,
             "approx_tokens": res["payload_tokens_est"],
+            "savings": _savings(res["payload_tokens_est"]),
             "expanded_queries": res["expanded_queries"],
             "timings_ms": res["timings"],
         },
