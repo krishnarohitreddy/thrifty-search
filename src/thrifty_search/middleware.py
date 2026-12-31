@@ -53,6 +53,7 @@ from . import safefetch as _safefetch
 from . import serper as _serper
 from . import tavily as _tavily
 from . import tiers as _tiers
+from .cleantext import clean as _clean
 
 logger = logging.getLogger(__name__)
 
@@ -604,7 +605,7 @@ def _cache_get(kind: str, key: str):
 
 
 def _cache_put(kind: str, key: str, value) -> None:
-    text = json.dumps(value)
+    text = json.dumps(_clean(value))
     _private_files.ensure_dir(CACHE_DIR)
     with open(_cache_path(kind, key), "w", encoding="utf-8",
               opener=_private_files.opener) as fh:

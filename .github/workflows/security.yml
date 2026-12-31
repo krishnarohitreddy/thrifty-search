@@ -23,7 +23,7 @@ jobs:
       - run: |
           python -m venv /tmp/audit
           /tmp/audit/bin/pip install --upgrade pip
-          /tmp/audit/bin/pip install ".[pro]"
+          /tmp/audit/bin/pip install ".[pro,browser]"
           pip-audit --path "$(/tmp/audit/bin/python -c 'import sysconfig; print(sysconfig.get_path("purelib"))')"
 
   bandit:

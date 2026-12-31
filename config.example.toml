@@ -95,6 +95,15 @@ wikipedia = true
 # read the top candidate pages and return their relevant passages
 scrape = true
 
+[safety]
+# refuse sites on downloaded phishing and malware lists (checked locally,
+# refreshed daily in the background)
+blocklists = true
+# ask Quad9 about a page's host name before reading it (Quad9 sees the name)
+quad9 = true
+# hosts never to block, for a listing you know is wrong
+allow = []
+
 [cache]
 # Per-type cache TTLs, seconds.
 ttl_q_seconds = 86400     # full web_search payloads (24 h)

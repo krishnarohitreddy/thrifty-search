@@ -40,6 +40,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 from . import config, log_retention
+from .cleantext import clean
 
 BASELINE_TOKENS = 8591
 BASELINE_LABEL = ("sequential-browsing baseline (~8,591 cumulative "
@@ -102,7 +103,7 @@ def append_entry(entry: dict, path=None) -> bool:
     never break the search that produced the entry.
     """
     try:
-        line = json.dumps(entry) + "\n"      # serialise before touching
+        line = json.dumps(clean(entry)) + "\n"  # serialise before touching
         p = Path(path) if path is not None else log_path()   # the file,
         log_retention.append(p, line)       # so a bad entry can never
         return True                         # leave a partial line behind

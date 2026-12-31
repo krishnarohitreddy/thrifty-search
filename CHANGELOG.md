@@ -7,6 +7,14 @@ Nothing has been released yet.
 
 ### Added
 
+- Known phishing and malware sites are refused: downloaded lists (URLhaus with
+  your own key) and a Quad9 host-name check. New dependency: HTTP/2 support for
+  `httpx` (`h2`).
+- `read_page` MCP tool: the relevant part of one page, with name, price and
+  former price for listings. Pages needing JavaScript are rendered in headless
+  Chromium, installed by `./setup.sh` (or `thrifty-search install-browser`).
+  Sites that block it are reported as blocked.
+- `eval/run_page_eval.py` for running `read_page` over many sites.
 - `web_search`, `product_search` and `cache_stats` MCP tools.
 - Offline daily usage report (`thrifty-search report`); `product_search` calls
   are now logged, and stored files are readable by their owner only.

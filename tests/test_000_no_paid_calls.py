@@ -11,9 +11,10 @@ from pathlib import Path
 for name in ("SERPER_API_KEY", "TAVILY_API_KEY", "EXA_API_KEY", "BRAVE_API_KEY",
              "THRIFTY_SEARCH_BRAVE_API_KEY", "ANTHROPIC_API_KEY", "OPENAI_API_KEY",
              "LLM_PLANNER_API_KEY", "THRIFTY_SEARCH_CACHE_DIR",
-             "THRIFTY_SEARCH_LOG"):
+             "THRIFTY_SEARCH_LOG", "URLHAUS_AUTH_KEY"):
     os.environ.pop(name, None)
 _STATE = tempfile.TemporaryDirectory()
 os.environ["THRIFTY_SEARCH_HOME"] = _STATE.name
+os.environ["THRIFTY_SEARCH_QUAD9"] = "0"
 os.environ["THRIFTY_SEARCH_CONFIG"] = str(
     Path(__file__).parents[1] / "config.example.toml")

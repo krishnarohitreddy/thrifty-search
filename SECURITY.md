@@ -22,8 +22,12 @@ OpenSSF Scorecard run in GitHub Actions. Dependabot proposes updates weekly.
 
 - Search results, page text and listing titles are untrusted input that can
   carry prompt injection. Treat them as data.
-- Page fetching is limited to public http and https addresses, but behind an
-  HTTP proxy only the name lookup is checked.
+- Page fetching is limited to public http and https addresses, and connects to
+  the address it checked; behind an HTTP proxy only the name lookup is checked.
+- `read_page` can run a page's JavaScript in a sandboxed headless Chromium.
+  Untrusted pages are parsed in a separate process with a deadline. Its safety
+  rules and their gaps are in
+  [docs/read-page.md](docs/read-page.md#safety-rules).
 - The `streamable-http` transport has no authentication. Keep it on localhost,
   or use the default `stdio`.
 - Queries and responses are stored in plain text. See

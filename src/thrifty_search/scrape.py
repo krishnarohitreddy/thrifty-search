@@ -25,6 +25,9 @@ logger = logging.getLogger(__name__)
 
 MAX_PAGES = 4
 PAGE_TIMEOUT_S = 6.0
+# RFC 9309 asks crawlers to read at least 500 KiB
+MAX_ROBOTS_CHARS = 512_000
+MAX_ROBOTS_LINES = 10_000
 PASSAGE_CHARS = 420
 ROBOTS_AGENT = "thrifty-search"
 
@@ -73,21 +76,69 @@ def matches(question: str, record: Record) -> int:
     return found if words and found >= need else 0
 
 
-def _robots_allows(url: str, expires: float) -> bool:
+class RobotsUnreadable(Exception):
+    """robots.txt could not be had, so nothing is known about the page."""
+
+
+def _rules(page: safefetch.Page) -> list[str]:
+    """The directives of a robots.txt, in a size the standard parser can take:
+    its time grows with the square of the repeated groups and user-agent
+    lines. Too large raises, since dropping rules could allow a page that the
+    site disallows."""
+    if page.truncated or len(page.text) > MAX_ROBOTS_CHARS:
+        raise RobotsUnreadable("it is too large")
+    lines: list[str] = []
+    agents: set[str] = set()  # named by the group being opened
+    for raw in page.text.splitlines():
+        line = raw.split("#", 1)[0].strip()
+        name, colon, value = line.partition(":")
+        if not colon:
+            continue
+        name = name.strip().lower()
+        if name == "user-agent":
+            agent = value.strip().lower()
+            if agent in agents:
+                continue
+            agents.add(agent)
+        elif name in ("allow", "disallow", "crawl-delay", "request-rate"):
+            agents = set()
+        lines.append(line)
+        if len(lines) > MAX_ROBOTS_LINES:
+            raise RobotsUnreadable("it is too large")
+    return lines
+
+
+def robots_check(url: str, expires: float) -> bool:
+    """Whether robots.txt allows `url`; raises RobotsUnreadable for network,
+    TLS and server errors."""
     parts = urlparse(url)
     robots = f"{parts.scheme}://{parts.netloc}/robots.txt"
     try:
         page = safefetch.fetch(robots, live.HEADERS,
                                _left(expires), expires=expires)
-    except Exception:  # unreachable rules count as "no"
-        return False
-    if page.status in (401, 403, 429) or page.status >= 500:
+    except safefetch.Blocked:
+        raise  # said as what it is
+    except safefetch.Refused as e:
+        raise RobotsUnreadable(str(e)) from e
+    except Exception as e:
+        raise RobotsUnreadable(type(e).__name__) from e
+    if page.status >= 500:
+        raise RobotsUnreadable(f"HTTP {page.status}")
+    if page.status in (401, 403, 429):
         return False
     if page.status >= 400:
         return True  # there are no rules
     parser = RobotFileParser()
-    parser.parse(page.text.splitlines())
+    parser.parse(_rules(page))
     return parser.can_fetch(ROBOTS_AGENT, url)
+
+
+def robots_allows(url: str, expires: float) -> bool:
+    """robots_check, with unreadable rules counting as "no"."""
+    try:
+        return robots_check(url, expires)
+    except (RobotsUnreadable, safefetch.Blocked):
+        return False
 
 
 def _left(expires: float) -> float:
@@ -123,7 +174,7 @@ def _read(question: str, candidate: Record,
     host = urlparse(url).hostname or url
     try:
         page = safefetch.fetch(url, live.HEADERS, _left(expires),
-                               allowed=lambda u: _robots_allows(u, expires),
+                               allowed=lambda u: robots_allows(u, expires),
                                expires=expires)
     except safefetch.Refused as e:
         return None, 0.0, f"{host} ({e})"

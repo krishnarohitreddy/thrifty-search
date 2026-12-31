@@ -13,17 +13,18 @@ docs/                 reference documentation
 A request to `web_search` goes `server.py` to `fallback.py` (time budget) to
 `router.py` (tax-limit table and live routes) to `middleware.py` (web search). `product_search` uses
 `price_check.py`, `price_rules.py` and `recommend.py` with Serper, else
-`hybrid.py` and `shopping.py`.
+`hybrid.py` and `shopping.py`. `read_page` is `readpage.py`, with
+`pagebrowser.py`, `egress.py` and `pagecontent.py`.
 
 ## Tests
 
 ```sh
-.venv/bin/pip install -e '.[dev,pro]'
+.venv/bin/pip install -e '.[dev,pro,browser]'
 cd tests && ../.venv/bin/python -m unittest
 cd .. && .venv/bin/ruff check .
 ```
 
-With uv: `uv pip install -e '.[dev,pro]'`.
+With uv: `uv pip install -e '.[dev,pro,browser]'`.
 
 Run unit tests from `tests/`. They need no keys and no network:
 `test_000_no_paid_calls.py` removes keys and redirects state before the other
@@ -32,6 +33,18 @@ modules load. New tests must fake every request.
 ## Live runs and evals
 
 These make real requests, and keys in your environment are used and cost money.
+
+`read_page` over a list of sites (no keys used; needs the browser, installed
+with `thrifty-search install-browser`):
+
+```sh
+.venv/bin/python eval/run_page_eval.py --sites eval/page_sites.txt --shard 1/4 \
+    --out eval/results-pages-1.jsonl --concurrency 8
+.venv/bin/python eval/run_page_eval.py --summary eval/results-pages-*.jsonl
+```
+
+Rerunning the command resumes; `--rerun timeout,error` reads those again. State
+goes to a temporary directory. Results are third-party data and are gitignored.
 
 Price check over `eval/products.json` (up to 2 Serper credits per product):
 

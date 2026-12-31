@@ -105,12 +105,29 @@ def _product(response: dict) -> str:
     ))
 
 
+def _page(response: dict) -> str:
+    items = "".join(
+        "<li>" + escape(" | ".join(filter(None, (
+            _text(p.get("name")), _text(p.get("price")),
+            _text(p.get("was_price")) and f"was {_text(p.get('was_price'))}"))))
+        + "</li>" for p in _items(response.get("products")))
+    return "".join((
+        _paragraph("Status", response.get("status")),
+        _paragraph("Notice", response.get("notice")),
+        f"<p>{_link(response.get('url'))}</p>",
+        f"<ul>{items}</ul>" if items else "",
+        _paragraph("Text", response.get("text")),
+    ))
+
+
 def answer_block(tool: str, response: object) -> str:
     """A collapsed block showing what the caller got back."""
     if not isinstance(response, dict):
         body = "<p>No answer was stored for this call.</p>"
     elif tool == "product_search":
         body = _product(response)
+    elif tool == "read_page":
+        body = _page(response)
     else:
         records = "".join(map(_record, _items(response.get("records"))))
         body = (_paragraph("Notice", response.get("notice"))

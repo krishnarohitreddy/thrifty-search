@@ -30,6 +30,18 @@ else:
 path.write_text(json.dumps(data))
 '''
 
+# the installed command: only `install-browser` is ever run by setup
+FAKE_INSTALLED = '''
+import os, sys
+from pathlib import Path
+home = Path(os.environ["HOME"])
+assert sys.argv[1:] == ["install-browser"], sys.argv
+if (home / "no-network").exists():
+    sys.exit(1)
+(home / ".local/share/thrifty-search/browsers/chromium-1").mkdir(
+    parents=True, exist_ok=True)
+'''
+
 FAKE_UV = '''
 import os, sys
 from pathlib import Path
@@ -42,7 +54,9 @@ elif args[:2] == ["tool", "list"]:
     print("thrifty-search v0.1.0" if command.exists() else "")
 elif args[:2] == ["tool", "install"]:
     bin_dir.mkdir(exist_ok=True)
-    command.write_text("")
+    command.write_text("#!" + sys.executable + chr(10) + INSTALLED)
+    command.chmod(0o755)
+    (Path(os.environ["HOME"]) / "installed-from").write_text(args[-1])
 elif args[:2] == ["tool", "uninstall"]:
     command.unlink()
 '''
@@ -57,7 +71,7 @@ class SetupTest(unittest.TestCase):
         self.fake.mkdir()
         (self.fake / "python3").symlink_to(sys.executable)
         self.add_fake("claude", FAKE_CLAUDE)
-        self.add_fake("uv", FAKE_UV)
+        self.add_fake("uv", f"INSTALLED = {FAKE_INSTALLED!r}\n{FAKE_UV}")
         self.config = self.home / ".claude"
         self.settings = self.config / "settings.json"
         self.memory = self.config / "CLAUDE.md"
@@ -197,6 +211,28 @@ class SetupTest(unittest.TestCase):
         self.assertEqual(self.servers(), {})
         self.assertFalse(self.settings.exists() or self.memory.exists())
         self.assertFalse((self.home / "bin" / "thrifty-search").exists())
+
+    def test_browser_is_installed_and_only_ours_removed(self):
+        ours = self.home / ".local/share/thrifty-search/browsers"
+        shared = self.home / "Library/Caches/ms-playwright/chromium-9"
+        shared.mkdir(parents=True)
+        out = self.ok("--yes")
+        self.assertIn("370 MB", out)
+        self.assertTrue((ours / "chromium-1").is_dir())
+        self.assertTrue((self.home / "installed-from").read_text()
+                        .endswith("[browser]"))
+        self.assertIn("delete the Chromium",
+                      self.command("uninstall", "--dry-run").stdout)
+        self.assertTrue(ours.exists())
+        self.ok("--uninstall", "--yes")
+        self.assertFalse(ours.parent.exists())
+        self.assertTrue(shared.exists())
+
+    def test_a_failed_browser_download_does_not_fail_setup(self):
+        (self.home / "no-network").write_text("")
+        out = self.ok("--yes")
+        self.assertIn("plain pages only", out)
+        self.assertIn("thrifty-search", self.servers())
 
     def history(self, state=None):
         """Files as the server and report write them."""

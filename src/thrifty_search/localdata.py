@@ -10,7 +10,9 @@ are recognisably ours are listed. Symlinks are never followed or removed.
 from __future__ import annotations
 
 import json
+import os
 import re
+import shutil
 from collections.abc import Mapping
 from itertools import islice
 from pathlib import Path
@@ -18,12 +20,57 @@ from pathlib import Path
 REPORT_MARK = "<title>thrifty-search usage</title>"
 # every kind the server caches; a test keeps this in step with its TTL table
 CACHE_KINDS = ("q", "sq", "q2", "pq", "shop", "wx", "news", "fx", "ver", "vt",
-               "vtlive", "teams")
+               "vtlive", "teams", "page")
 CACHE_NAME = re.compile(rf"^(?:{'|'.join(CACHE_KINDS)})_[0-9a-f]{{24}}\.json$")
 
 
 def _default_dir() -> Path:
     return Path.home() / ".cache" / "thrifty-search"
+
+
+def browsers_dir() -> Path:
+    """Where our own copy of Chromium goes. It is not Playwright's shared
+    cache, so uninstall can delete it without affecting anything else."""
+    base = os.environ.get("XDG_DATA_HOME")
+    # a relative one is ignored, as the XDG specification says
+    root = (Path(base) if base and Path(base).is_absolute()
+            else Path.home() / ".local" / "share")
+    return root / "thrifty-search" / "browsers"
+
+
+# what `playwright install` creates
+_BROWSER_ENTRY = re.compile(r"^(?:chromium|ffmpeg|\.links)")
+
+
+def recorded_browsers_dir(recorded: object) -> Path:
+    """Where setup put the browser: what it recorded, if that looks right."""
+    if isinstance(recorded, str):
+        path = Path(recorded)
+        if path.is_absolute() and path.parts[-2:] == ("thrifty-search",
+                                                      "browsers"):
+            return path
+    return browsers_dir()
+
+
+def find_browser(directory: Path) -> list[Path]:
+    """The downloaded browser files that are ours to delete."""
+    if directory.is_symlink() or not directory.is_dir():
+        return []
+    return sorted(p for p in directory.iterdir()
+                  if _BROWSER_ENTRY.match(p.name) and not p.is_symlink())
+
+
+def delete_browser(entries: list[Path], directory: Path) -> None:
+    for path in entries:
+        if path.is_dir():
+            shutil.rmtree(path)
+        else:
+            path.unlink(missing_ok=True)
+    for emptied in (directory, directory.parent):
+        try:
+            emptied.rmdir()
+        except OSError:
+            pass  # absent or not empty
 
 
 def _is_log(path: Path) -> bool:
@@ -90,6 +137,17 @@ def find(env: Mapping[str, str]) -> tuple[list[Path], list[Path]]:
                 links.add(path)
             elif path.is_file():
                 files.add(path)
+    # downloaded blocklists
+    lists = state / "blocklists"
+    ours = re.compile(r"(?:phishing\.txt|urlhaus\.txt|meta\.json)"
+                      r"(?:\.[a-z0-9_]{8}\.tmp)?")
+    if not lists.is_symlink():
+        for path in _listing(lists):
+            if ours.fullmatch(path.name):
+                if path.is_symlink():
+                    links.add(path)
+                elif path.is_file():
+                    files.add(path)
     return sorted(files), sorted(links)
 
 
@@ -97,6 +155,11 @@ def delete(files: list[Path]) -> None:
     """Delete `files`, then our default directory if that left it empty."""
     for path in files:
         path.unlink(missing_ok=True)
+    for folder in {p.parent for p in files if p.parent.name == "blocklists"}:
+        try:
+            folder.rmdir()
+        except OSError:
+            pass  # not empty
     try:
         _default_dir().rmdir()
     except OSError:

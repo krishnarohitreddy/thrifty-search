@@ -6,6 +6,7 @@ import json
 from typing import Any
 
 from . import middleware as mw
+from .cleantext import clean
 
 # a normal reply stays under this even when the budget allows more
 TYPICAL_TOKENS = 600
@@ -16,7 +17,7 @@ _OTHER = (200, 220)
 
 
 def dumps(value: Any) -> str:
-    return json.dumps(value, ensure_ascii=False, separators=(",", ":"))
+    return clean(json.dumps(value, ensure_ascii=False, separators=(",", ":")))
 
 
 def _trim(record: dict[str, str], limits: tuple[int, int]) -> dict[str, str]:

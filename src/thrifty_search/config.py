@@ -59,6 +59,7 @@ DEFAULTS = {
                  "duckduckgo": True, "wikipedia": True,
                  "scrape": True},
     "deadline_seconds": 15,
+    "safety": {"blocklists": True, "quad9": True, "allow": []},
     "cache_ttl": {"q": 24 * 3600, "sq": 3600, "q2": 15 * 60,
                   "pq": 15 * 60, "wx": 15 * 60},
     "fetch_max_chars": 20000,
@@ -127,6 +128,7 @@ def _parse(raw: dict) -> dict:
            "exa_enabled": DEFAULTS["exa_enabled"],
            "routes": dict(DEFAULTS["routes"]),
            "fallback": dict(DEFAULTS["fallback"]),
+           "safety": dict(DEFAULTS["safety"]),
            "deadline_seconds": DEFAULTS["deadline_seconds"],
            "cache_ttl": dict(DEFAULTS["cache_ttl"]),
            "fetch_max_chars": DEFAULTS["fetch_max_chars"],
@@ -135,7 +137,7 @@ def _parse(raw: dict) -> dict:
         _warn("top level is not a table; using defaults")
         return cfg
     known_top = {"tier", "assist", "planner", "sources", "cache",
-                 "fetch", "budget", "routes", "fallback"}
+                 "fetch", "budget", "routes", "fallback", "safety"}
     for k in raw:
         if k not in known_top:
             _warn(f"unknown key {k!r} ignored")
@@ -227,7 +229,7 @@ def _parse(raw: dict) -> dict:
     elif sources is not None:
         _warn("sources is not a table; ignored")
 
-    for table in ("routes", "fallback"):
+    for table in ("routes", "fallback", "safety"):
         given = raw.get(table)
         if given is None:
             continue
@@ -242,6 +244,12 @@ def _parse(raw: dict) -> dict:
                           "integer; ignored")
                 else:
                     cfg["deadline_seconds"] = v
+            elif table == "safety" and key == "allow":
+                if (isinstance(value, list)
+                        and all(isinstance(v, str) for v in value)):
+                    cfg[table][key] = value
+                else:
+                    _warn("safety.allow is not a list of host names; ignored")
             elif key not in cfg[table]:
                 _warn(f"unknown key {table}.{key} ignored")
             elif _as_bool(value) is None:

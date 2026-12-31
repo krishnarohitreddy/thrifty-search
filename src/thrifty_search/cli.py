@@ -16,6 +16,8 @@ Without a command, runs the MCP server over stdio (your MCP client does this).
 
 commands:
   report      open the usage report
+  install-browser
+              download Chromium for read_page (needs the 'browser' extra)
   uninstall   undo ./setup.sh and delete the local search history
 """
 
@@ -33,6 +35,25 @@ def _uninstall(argv: list[str]) -> int:
     return installer.main(["--uninstall", *argv])
 
 
+def _install_browser() -> int:
+    import os
+    import subprocess
+    from importlib.util import find_spec
+
+    from . import localdata
+
+    if find_spec("playwright") is None:
+        print("error: Playwright is not installed; install the 'browser' extra "
+              "first", file=sys.stderr)
+        return 1
+    return subprocess.run(
+        [sys.executable, "-m", "playwright", "install", "--only-shell",
+         "chromium"], check=False,
+        env={**os.environ,
+             "PLAYWRIGHT_BROWSERS_PATH": str(localdata.browsers_dir())},
+    ).returncode
+
+
 def main(argv: Sequence[str] | None = None) -> int:
     args = list(sys.argv[1:] if argv is None else argv)
     command = args[0] if args else ""
@@ -44,6 +65,8 @@ def main(argv: Sequence[str] | None = None) -> int:
         return report.main(args[1:])
     if command == "uninstall":
         return _uninstall(args[1:])
+    if command == "install-browser":
+        return _install_browser()
     if command and not command.startswith("-"):
         print(f"error: unknown command: {command}\n\n{HELP}", end="",
               file=sys.stderr)

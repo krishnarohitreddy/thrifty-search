@@ -155,12 +155,13 @@ def _day(day: date, calls: Sequence[Call], most_saved: int,
     saved = _sum_saved(calls)
     web = sum(c.tool == "web_search" for c in calls)
     product = sum(c.tool == "product_search" for c in calls)
+    pages = sum(c.tool == "read_page" for c in calls)
     tokens = sum(c.tokens or 0 for c in calls)
     width = 100 * saved / most_saved if most_saved else 0
     return (
         f"<details><summary><strong>{day:%a %d %b %Y}</strong>"
         f'<span class="figures">Queries: {len(calls):,} '
-        f"(web {web:,}, product {product:,}) &middot; "
+        f"(web {web:,}, product {product:,}, pages {pages:,}) &middot; "
         f"tokens returned: {tokens:,} &middot; "
         f"estimated tokens saved: {saved:,}</span>"
         f'<span class="track"><span class="bar" style="width:{width:.1f}%">'

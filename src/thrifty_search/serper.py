@@ -15,6 +15,7 @@ from urllib.parse import quote_plus
 import httpx
 
 from . import relevance
+from .cleantext import clean
 
 SERPER_URL = "https://google.serper.dev/search"
 SERPER_BASE = "https://google.serper.dev/"
@@ -42,7 +43,7 @@ def _flat(value) -> str:
     """Compact text of a nested answer object (scores, standings)."""
     if isinstance(value, str):
         return value
-    return json.dumps(value, ensure_ascii=False, separators=(",", ":"))
+    return clean(json.dumps(value, ensure_ascii=False, separators=(",", ":")))
 
 
 def direct_answer(data: dict, query: str) -> dict | None:

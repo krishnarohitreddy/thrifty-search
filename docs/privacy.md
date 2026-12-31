@@ -1,6 +1,7 @@
 # Privacy: what leaves your machine and what is kept
 
-The project runs no server of its own and contains no telemetry.
+The project runs no server of its own and contains no telemetry. Dangerous-site
+checks are described in [safety.md](safety.md).
 
 ## Sent to third parties
 
@@ -10,7 +11,10 @@ The project runs no server of its own and contains no telemetry.
 | DuckDuckGo, Stack Exchange | your query or its keywords | backup search; Stack Exchange also for how-tos |
 | Serper, Brave, Tavily, Exa | your query and rewrites | only with that key set |
 | Open-Meteo, Frankfurter, endoflife.date, PyPI, npm, arXiv, CoinGecko, Yahoo Finance, ESPN, news feeds | the place, currency, package, symbol, team or topic needed | the matching route |
+| Quad9 | the host name (never the path or query) of each page read and each request its browser makes | page reading; `[safety] quad9 = false` stops it |
+| phish.co.za and, with a key, abuse.ch | a list download; no address you visit | daily; `[safety] blocklists = false` stops it |
 | Sites in search results | a page request from your IP address | reading result pages |
+| The page given to `read_page`, and whatever its scripts load | ordinary browser requests from your IP address | `read_page` |
 | Anthropic | question, result records and fetched page text | Pro tier only |
 | OpenAI or your planner endpoint | your question | when a planner key is set, unless `LLM_PLANNER_MODE=rules` |
 
@@ -18,12 +22,18 @@ The project runs no server of its own and contains no telemetry.
 
 In `~/.cache/thrifty-search` (or `THRIFTY_SEARCH_HOME`):
 
-- `requests.jsonl`: every `web_search` and `product_search` query with the full
-  response, in plain text. `THRIFTY_SEARCH_LOG=/dev/null` turns it off.
+- `requests.jsonl`: every `web_search`, `product_search` and `read_page` call
+  (URL and question) with the full response, in plain text. `THRIFTY_SEARCH_LOG=/dev/null` turns it off.
 - `report.html`: written only when you run `thrifty-search report`. It contains
   your queries and their answers.
 - Cache files: responses for web and product searches, in plain text. Expired
   entries are not served as fresh, and are deleted later.
+
+`read_page` addresses with a password, a secret-looking query value or a
+`#fragment` are not cached, and those parts are removed before logging. The question, and the page text
+returned, are logged as they are.
+
+`blocklists/` holds the downloaded lists.
 
 Cleanup is automatic: the request log keeps at most 30 days and 5 MB, and cache
 entries are deleted after 7 days or when the cache passes 100 MB (see the README

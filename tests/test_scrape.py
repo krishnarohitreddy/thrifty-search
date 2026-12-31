@@ -1,5 +1,4 @@
 """Public-address checks and reading pages on the fallback path."""
-import contextlib
 import os
 import socket
 import time
@@ -30,14 +29,19 @@ class Net(OfflineTest):
         self.patch(socket, "getaddrinfo", lambda host, *a, **kw: [
             (0, 0, 0, "", (self.hosts.get(host, host if host[0].isdigit()
                                           or ":" in host else PUBLIC), 0))])
-        self.patch(httpx, "stream", self.stream)
+        self.patch(safefetch, "_client", self.client)
 
-    @contextlib.contextmanager
-    def stream(self, method, url, **kwargs):
+    def client(self, timeout, proxied):
+        return httpx.AsyncClient(transport=httpx.MockTransport(self.serve))
+
+    def serve(self, request):
+        # the connection goes to the checked address: put the name back
+        url = str(request.url.copy_with(
+            host=request.extensions["sni_hostname"]))
         self.asked.append(url)
         status, body, headers = self.pages.get(url, (404, "", {}))
-        yield httpx.Response(status, text=body, headers=headers,
-                             request=httpx.Request(method, url))
+        return httpx.Response(status, headers=headers,
+                              stream=httpx.ByteStream(body.encode()))
 
 
 class TestSafeFetch(Net):
@@ -67,11 +71,11 @@ class TestSafeFetch(Net):
     def test_name_that_resolves_differently_on_connect_is_refused(self):
         peer = mock.Mock()
         peer.get_extra_info.return_value = ("127.0.0.1", 443)
-        reply = httpx.Response(200, text="secret",
-                               extensions={"network_stream": peer})
+        def reply(request):
+            return httpx.Response(200, stream=httpx.ByteStream(b"secret"),
+                                  extensions={"network_stream": peer})
         self.patch(safefetch.urllib.request, "getproxies", lambda: {"rvm": "x"})
-        self.patch(httpx, "stream",
-                   lambda *a, **kw: contextlib.nullcontext(reply))
+        self.serve = reply
         with self.assertRaises(safefetch.Refused):
             safefetch.fetch("https://a.example/", {}, 1)
 

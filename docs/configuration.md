@@ -31,6 +31,7 @@ rotation off unless `THRIFTY_SEARCH_ROTATION=1`.
 | `TAVILY_API_KEY` | Tavily web search |
 | `EXA_API_KEY` | Exa web search |
 | `ANTHROPIC_API_KEY` | Pro tier |
+| `URLHAUS_AUTH_KEY` | URLhaus malware list ([terms](safety.md#lists)) |
 | `LLM_PLANNER_API_KEY`, `OPENAI_API_KEY` | LLM query planner (the first set wins) |
 
 ### Behaviour
@@ -46,6 +47,8 @@ rotation off unless `THRIFTY_SEARCH_ROTATION=1`.
 | `LLM_PLANNER_PLANS_FILE` | `tests/offline_plans.json` in the source tree | Plans for `file` mode |
 | `THRIFTY_SEARCH_DEADLINE_S` | `15` | Time budget for `web_search` |
 | `THRIFTY_SEARCH_PRODUCT_DETAIL` | unset | `1` returns every product field |
+| `THRIFTY_SEARCH_BLOCKLISTS` | config (on) | `0` turns off the downloaded blocklists |
+| `THRIFTY_SEARCH_QUAD9` | config (on) | `0` turns off the Quad9 check |
 | `THRIFTY_SEARCH_ROTATION` | off | `1` alternates the free engines |
 | `THRIFTY_SEARCH_BING_INTERVAL` | `0.5` | Minimum seconds between Bing calls (rotation) |
 | `THRIFTY_SEARCH_BRAVE_INTERVAL` | `0.5` | Same for Brave |
@@ -63,6 +66,7 @@ rotation off unless `THRIFTY_SEARCH_ROTATION=1`.
 | `THRIFTY_SEARCH_LOG_MAX_MB` | `5` | Size limit of the request log |
 | `THRIFTY_SEARCH_CACHE_MAX_DAYS` | `7` | Age at which cache entries are deleted |
 | `THRIFTY_SEARCH_CACHE_MAX_MB` | `100` | Size limit of the cache |
+| `XDG_DATA_HOME` | `~/.local/share` | Base of the `read_page` browser directory |
 | `THRIFTY_SEARCH_TRANSPORT` | `stdio` | `stdio` or `streamable-http` (also `--transport`) |
 
 The HTTP transport has no authentication. Do not expose it to a network.
@@ -75,12 +79,13 @@ by the HTTP client.
 `./setup.sh` installs or updates the package with uv or pipx, registers the
 server with Claude Code for your user, adds `WebSearch` to `permissions.deny` in
 `~/.claude/settings.json` and a short note to `~/.claude/CLAUDE.md`. WebFetch
-stays on. Edited files are backed up, `CLAUDE_CONFIG_DIR` is respected, and
+stays on. It also installs Playwright and downloads headless Chromium for
+[`read_page`](read-page.md). Edited files are backed up, `CLAUDE_CONFIG_DIR` is respected, and
 running it again is safe.
 
 `thrifty-search uninstall` removes what setup added (a package that was installed
 before setup is left in place) and deletes the request log, report and cache
-files. In a folder shared with other files only its own are deleted, and
+files and the Chromium setup downloaded. In a folder shared with other files only its own are deleted, and
 symlinks are left alone. Settings and `CLAUDE.md` backups are kept.
 
 | Option | Effect |

@@ -25,6 +25,7 @@ ENV_TO_DROP = (
     "LLM_PLANNER_API_KEY", "LLM_PLANNER_MODE", "LLM_ASSIST",
     "LLM_ASSIST_LOG", "THRIFTY_SEARCH_TIER", "THRIFTY_SEARCH_CACHE_DIR",
     "THRIFTY_SEARCH_DEADLINE_S",
+    "THRIFTY_SEARCH_BLOCKLISTS", "URLHAUS_AUTH_KEY",
 )
 EXAMPLE_CONFIG = Path(__file__).parents[1] / "config.example.toml"
 
@@ -47,6 +48,7 @@ class OfflineTest(unittest.TestCase):
         for name in ENV_TO_DROP:
             os.environ.pop(name, None)
         os.environ["THRIFTY_SEARCH_HOME"] = str(self.tmp)
+        os.environ["THRIFTY_SEARCH_QUAD9"] = "0"
         os.environ["THRIFTY_SEARCH_CONFIG"] = str(EXAMPLE_CONFIG)
         os.environ["THRIFTY_SEARCH_LOG"] = str(self.tmp / "requests.jsonl")
         C.reset_cache()

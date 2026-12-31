@@ -3,7 +3,8 @@
 Standard library only, and it must run on an older system Python, because it
 runs before anything is installed. Everything it changes is listed first and
 recorded in a state file, so `thrifty-search uninstall` removes only what it
-added. Uninstall also deletes the local search history.
+added. Uninstall also deletes the local search history and the browser setup
+downloaded.
 """
 
 from __future__ import annotations
@@ -24,6 +25,8 @@ from . import localdata
 NAME = "thrifty-search"
 KEY = "SERPER_API_KEY"
 DENY = "WebSearch"
+BROWSER_SIZE = ("about 160 MB to download (190 MB on Linux), 370 MB on disk; "
+                "less if already there")
 STATE_FILE = "thrifty-search-setup.json"
 START = "<!-- thrifty-search:start -->"
 END = "<!-- thrifty-search:end -->"
@@ -32,6 +35,9 @@ BLOCK = f"""{START}
 
 For web searches use the `thrifty-search` MCP server:
 `mcp__thrifty-search__web_search` and `mcp__thrifty-search__product_search`.
+To confirm a price or detail on a store page, call
+`mcp__thrifty-search__read_page` with its URL and your question. If it says
+blocked, disallowed, empty or error, say the page could not be checked.
 The built-in WebSearch is turned off.
 {END}
 """
@@ -183,9 +189,20 @@ def is_installed(tool: str) -> bool:
 def install_package(tool: str, repo: Path) -> None:
     if tool == "uv":
         run("uv", "tool", "install", "--force", "--reinstall",
-            "--python", ">=3.11", str(repo))
+            "--python", ">=3.11", f"{repo}[browser]")
     else:
-        run("pipx", "install", "--force", str(repo))
+        run("pipx", "install", "--force", f"{repo}[browser]")
+
+
+def install_browser(command: str) -> bool:
+    """Download Chromium with the installed program; its progress is shown.
+    A failure leaves everything else working."""
+    sys.stdout.flush()
+    try:
+        return not subprocess.run([command, "install-browser"],
+                                  check=False).returncode
+    except OSError:
+        return False
 
 
 def is_ours(entry: object) -> bool:
@@ -278,7 +295,9 @@ def install(args: argparse.Namespace, repo: Path) -> int:
 
     env = dict((previous or {}).get("env") or {})
     print("Setup will:")
-    print(f"  - install or update {NAME} with {tool}")
+    print(f"  - install or update {NAME} with {tool}, including Playwright")
+    print("  - download headless Chromium for read_page into "
+          f"{localdata.browsers_dir()}\n    (with Playwright: {BROWSER_SIZE})")
     print("  - register it as an MCP server in Claude Code (user scope)")
     print("  - turn OFF Claude's built-in web search "
           f"(\"{DENY}\" in {settings_path})")
@@ -317,6 +336,7 @@ def install(args: argparse.Namespace, repo: Path) -> int:
                      previous["command"] if previous else None)
     state.setdefault("created_settings", not settings_path.exists())
     state.setdefault("created_memory", not memory_path.exists())
+    state["browsers_dir"] = str(localdata.browsers_dir())
     write_json(state_path, state, backup=False)
 
     register({"type": "stdio", "command": command, "args": [], "env": env})
@@ -331,6 +351,9 @@ def install(args: argparse.Namespace, repo: Path) -> int:
     if updated != memory:
         write_file(memory_path, updated)
 
+    if not install_browser(command):
+        print("Warning: Chromium was not installed, so read_page reads plain "
+              "pages only. Run ./setup.sh again to retry.")
     print("Done. Restart Claude Code to use it.")
     print(f"  {shown_command(command)} report      (usage)")
     print(f"  {shown_command(command)} uninstall   (undo)")
@@ -373,7 +396,15 @@ def uninstall(args: argparse.Namespace) -> int:
     if history:
         folders = ", ".join(sorted({str(p.parent) for p in history}))
         steps.append("PERMANENTLY DELETE your local search history (log, "
-                     f"report, cache): {len(history)} file(s) in {folders}")
+                     f"report, cache) and downloaded blocklists: "
+                     f"{len(history)} file(s) in {folders}")
+    browsers = localdata.recorded_browsers_dir(state.get("browsers_dir"))
+    browser = localdata.find_browser(browsers)
+    if browser:
+        steps.append("delete the Chromium downloaded for read_page "
+                     f"({browsers})")
+        print("Note: other Playwright browsers on this computer are left "
+              "alone, as are Linux system libraries and uv or pipx caches.")
     for link in links:
         print(f"Note: {link} is a link; it and its target are left alone.")
     if not state and DENY in deny:
@@ -413,6 +444,7 @@ def uninstall(args: argparse.Namespace) -> int:
         else:
             run("claude", "mcp", "remove", "--scope", "user", NAME)
     localdata.delete(history)
+    localdata.delete_browser(browser, browsers)
     # last: this may be removing the very program that is running
     if remove_tool and is_installed(tool):
         run(*((tool, "tool", "uninstall", NAME) if tool == "uv"
