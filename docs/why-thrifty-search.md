@@ -61,12 +61,20 @@ flowchart LR
 
 ![Median tokens per question: browsing 9,742 vs Thrifty Search 736](images/tokens-per-question.svg)
 
-| | Answer found | Median tokens | Model cost per question |
+| | Result (275-question benchmark) | Median tokens | Model cost per question |
 |---|---|---|---|
 | Built-in browsing | 99.3% | 9,742 | — |
 | Thrifty Search — Core | 85.8% | 715 | $0 |
 | Thrifty Search — Pro | 92.0% | 725 | ≈ $0.008 |
 
+- **What the table measures.** Core's 85.8% and Pro's 92.0% are strict
+  accuracy on the 275-question benchmark — the expected answer,
+  mechanically scored. Browsing's 99.3% is answer presence — an
+  answer came back.
+- **Found rate is a different measure.** With a Serper key, Thrifty
+  Search finds the expected answer **98%** of the time, against 100%
+  for regular search (the README comparison; 545 median tokens with
+  the key, 758 without).
 - **13.2× fewer tokens — on the search step only** (736 vs 9,742,
   50 paired questions, both sides captured and counted in full).
 - Benchmark: 275 questions, expected answers fixed in advance,
@@ -77,8 +85,11 @@ flowchart LR
 
 ## The honest limit
 
-Browsing still wins on raw coverage: **99.3%** against 92.0% for Pro.
-Thrifty Search does not claim to find more. It claims the search step
+Browsing still wins — but how much depends on the measure. On **found
+rate**, Thrifty Search with a Serper key is at **98%**, against 100%
+for regular search: a gap of about 2 points. On **strict accuracy**,
+browsing's 99.3% answer presence still beats Pro's 92.0%. Thrifty
+Search does not claim to find more. It claims the search step
 should have a **known cost, a shaped result with provenance, and
 checks that refuse rather than guess**. If your agent searches all
 day, that is the trade that matters.
