@@ -28,8 +28,8 @@ prepare() {
     done
     git clone --quiet "$repo" "$demo/thrifty-search"
     echo "Prepared $demo"
-    echo "Sign in before recording (unless ANTHROPIC_API_KEY is set):"
-    echo "  env -i HOME=$demo/home PATH=$demo/bin:/usr/bin:/bin TERM=\$TERM claude auth login"
+    echo "Before recording, run this, sign in, trust the folder, then /exit:"
+    echo "  cd $demo/thrifty-search && env -i HOME=$demo/home PATH=$demo/bin:/usr/bin:/bin TERM=\$TERM claude"
     echo "Then record: $0 run $demo"
 }
 

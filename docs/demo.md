@@ -11,9 +11,11 @@ committed files, so your own settings, history and folder names are not used.
 
 1. Have [asciinema](https://docs.asciinema.org/) and
    [agg](https://docs.asciinema.org/manual/agg/) ready.
-2. Prepare, and sign in as the script prints. Signing in happens before the
-   recording starts. If the temporary home cannot keep a sign-in, export
-   `ANTHROPIC_API_KEY` instead; it is passed on without being printed.
+2. Prepare, then run the command the script prints: sign in, trust the folder
+   (otherwise `claude mcp list` does not check the server) and `/exit`. This
+   happens before the recording starts. If the temporary home cannot keep a
+   sign-in, export `ANTHROPIC_API_KEY` instead; it is passed on without being
+   printed.
 
    ```sh
    scripts/record_demo.sh prepare
