@@ -145,6 +145,7 @@ keys are read from environment variables only. Every setting:
 
 | Page | Covers |
 |---|---|
+| [Why Thrifty Search](docs/why-thrifty-search.md) | The problem with browsing, the measured results, and what it saves |
 | [Installation](docs/installation.md) | Manual installs, other clients, updating, uninstall |
 | [Web search](docs/web-search.md) | Routes, yearly limits, fallback and page reading |
 | [Product search](docs/product-search.md) | Matching rules, trusted sellers, refusals |
