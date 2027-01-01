@@ -1,1 +1,140 @@
-IyBXaHkgVGhyaWZ0eSBTZWFyY2gKClRoZSBSRUFETUUgY292ZXJzIHdoYXQgdGhpcyBzZXJ2ZXIgZG9lcyBhbmQgaG93IHRvIGluc3RhbGwgaXQuClRoaXMgcGFnZSBpcyB0aGUgKndoeSouIFRoZSBzZXJ2ZXIgaGFzIHR3byB0b29scyDigJQgKip3ZWIgc2VhcmNoKioKYW5kICoqcHJvZHVjdCBzZWFyY2gqKiDigJQgYW5kIHRoaXMgcGFnZSBrZWVwcyB0aGVtIHNlcGFyYXRlLgpQYXJ0IDEgaXMgd2ViIHNlYXJjaCwgYW5kIGl0IGhvbGRzIGFsbCB0aGUgbWVhc3VyZWQgZXZpZGVuY2UuClBhcnQgMiBpcyBwcm9kdWN0IHNlYXJjaCwgd2hpY2ggaXMgYmFja2VkIGRpZmZlcmVudGx5LCBhbmQgc2F5cyBzby4KCiMjIFBhcnQgMSDigJQgV2ViIHNlYXJjaAoKIyMjIFRoZSBwcm9ibGVtCgpCcm93c2luZyBoYW5kcyB5b3VyIHRva2VuIGJ1ZGdldCDigJQgYW5kIHRoZSByZWxpYWJpbGl0eSBvZiB0aGUgYW5zd2VyIOKAlAp0byB3aGF0ZXZlciB0aGUgd2ViIHJldHVybnM6CgotICoqWW91IHBheSBmb3Igd2hvbGUgcGFnZXMuKiogTmF2aWdhdGlvbiwgYWRzLCBhbmQgYm9pbGVycGxhdGUsCiAgdG8gcmVhY2ggb25lIG9yIHR3byBmYWN0cy4KLSAqKlRoZSBjb3N0IGlzIHVucHJlZGljdGFibGUuKiogTm8gYnVkZ2V0IHlvdSBjYW4gc2V0LCBubyBjZWlsaW5nCiAgeW91IGNhbiBlbmZvcmNlLgotICoqTm90aGluZyBpcyBjaGVja2VkLioqIERlY295IGxpbmtzLCB3cm9uZy1pdGVtIHJlY29yZHMsIGFuZAogIGNvbnRyYWRpY3RvcnkgdmFsdWVzIHJlYWNoIHlvdXIgbW9kZWwgYXMtaXMg4oCUIGFuZCBpdCBwaWNrcyBzb21ldGhpbmcuCi0gKipObyBob25lc3QgIkkgZG9uJ3Qga25vdy4iKiogV2VhayByZXN1bHRzIHN0aWxsIGdldCBhbnN3ZXJlZCBmcm9tLAogIGNvbmZpZGVudGx5LgoKYGBgbWVybWFpZApmbG93Y2hhcnQgTFIKICAgIHN1YmdyYXBoIEJbIk5vcm1hbCBicm93c2luZyJdCiAgICAgICAgQTFbQWdlbnQgYXNrc10gLS0+IEEyW09wZW5zIHdob2xlIHBhZ2VzXQogICAgICAgIEEyIC0tPiBBM1sifjksNzQyIHRva2Vuczxici8+dW52ZXJpZmllZCJdCiAgICBlbmQKICAgIHN1YmdyYXBoIFRbIldpdGggVGhyaWZ0eSBTZWFyY2giXQogICAgICAgIEIxW0FnZW50IGFza3NdIC0tPiBCMltUaHJpZnR5IFNlYXJjaF0KICAgICAgICBCMiAtLT4gQjNbIn43MzYgdG9rZW5zPGJyLz5zaGFwZWQgKyB2YWxpZGF0ZWQiXQogICAgZW5kCmBgYAoKIyMjIEhvdyBvbmUgc2VhcmNoIHdvcmtzCgpgYGBtZXJtYWlkCmZsb3djaGFydCBMUgogICAgUVtRdWVzdGlvbl0gLS0+IEZbRmFuIG91dCB0byBzb3VyY2VzXQogICAgRiAtLT4gU1tTaGFwZSBpbnRvIHJlY29yZHNdCiAgICBTIC0tPiBWe0RldGVybWluaXN0aWM8YnIvPnZhbGlkYXRpb259CiAgICBWIC0tPnxwYXNzZXN8IEFbQW5zd2VyLDxici8+dW5kZXIgYnVkZ2V0XQogICAgViAtLT58bm90aGluZyByZWxpYWJsZXwgUltTdHJ1Y3R1cmVkIHJlZnVzYWxdCiAgICBSIC0tPiBGQltBZ2VudCBmYWxscyBiYWNrIHRvIGl0czxici8+YnVpbHQtaW4gd2ViIHNlYXJjaF0KYGBgCgotICoqQSBmaXhlZCBidWRnZXQuKiogODAwIHRva2VucyBieSBkZWZhdWx0LCBlbmZvcmNlZCBieSBjb2RlLgogIFlvdSBrbm93IHRoZSBtb3N0IGEgc2VhcmNoIGNhbiBjb3N0IGJlZm9yZSB5b3UgcnVuIGl0LgotICoqVmFsaWRhdGlvbiwgbm90IGp1ZGdlbWVudC4qKiBMaW5rcyBhcmUgZGVjb2RlZCB0byB0aGVpciByZWFsCiAgZGVzdGluYXRpb24gYW5kIHJlamVjdGVkIGlmIGl0IGRvZXNuJ3QgbWF0Y2ggdGhlIGNsYWltZWQgaWRlbnRpdHkuCiAgV3JvbmctaXRlbSByZWNvcmRzIGFyZSBleGNsdWRlZC4gQ29uZmxpY3RpbmcgdmFsdWVzIGFyZSBkcm9wcGVkLAogIG5vdCBndWVzc2VkLgotICoqQSByZWZ1c2FsIGluc3RlYWQgb2YgYSBndWVzcy4qKiAiTm8gcmVsaWFibGUgcmVzdWx0IiBpcyBhCiAgZGlmZmVyZW50LCB2aXNpYmxlIHJlc3BvbnNlIOKAlCBhbmQgaXQgaXMgdGhlIHNpZ25hbCBmb3IgdGhlIGNhbGxpbmcKICBhZ2VudCB0byBmYWxsIGJhY2sgdG8gaXRzIG5vcm1hbCB3ZWIgc2VhcmNoLgotICoqRnJlc2huZXNzIHlvdSBjYW4gc2VlLioqIEV2ZXJ5IHJlY29yZCBjYXJyaWVzIHdoZW4gaXQgd2FzCiAgcmV0cmlldmVkOyByZXBlYXQgcXVlc3Rpb25zIGFyZSBzZXJ2ZWQgZnJvbSBjYWNoZS4KLSAqKk1vZGVsIGhlbHAsIG9uIGEgbGVhc2ggKFBybyB0aWVyKS4qKiBBIHNtYWxsIG1vZGVsIG1heSAqcHJvcG9zZSoKICByZXBhaXJzIGFuZCBleHRyYWN0aW9uczsgZGV0ZXJtaW5pc3RpYyBjaGVja3MgZGVjaWRlIHdoYXQgaXMKICBhZG1pdHRlZC4gVGhlIENvcmUgdGllciB1c2VzIG5vIG1vZGVsIGF0IGFsbC4KCiMjIyBUaGUgZXZpZGVuY2Ug4oCUIHdlYiBzZWFyY2gKCkV2ZXJ5IG51bWJlciBpbiB0aGlzIHNlY3Rpb24gaXMgZnJvbSB3ZWItc2VhcmNoIGJlbmNobWFya3MuClByb2R1Y3Qgc2VhcmNoIGhhcyBubyBudW1iZXJzIGhlcmUg4oCUIHNlZSBQYXJ0IDIgZm9yIHdoYXQgYmFja3MgaXQuCgohW01lZGlhbiB0b2tlbnMgcGVyIHF1ZXN0aW9uOiBicm93c2luZyA5LDc0MiB2cyBUaHJpZnR5IFNlYXJjaCA3MzZdKGltYWdlcy90b2tlbnMtcGVyLXF1ZXN0aW9uLnN2ZykKCnwgfCBSZXN1bHQgKDI3NS1xdWVzdGlvbiBiZW5jaG1hcmspIHwgTWVkaWFuIHRva2VucyB8IE1vZGVsIGNvc3QgcGVyIHF1ZXN0aW9uIHwKfC0tLXwtLS18LS0tfC0tLXwKfCBCdWlsdC1pbiBicm93c2luZyB8IDk5LjMlIHwgOSw3NDIgfCDigJQgfAp8IFRocmlmdHkgU2VhcmNoIOKAlCBDb3JlIHwgODUuOCUgfCA3MTUgfCAkMCB8CnwgVGhyaWZ0eSBTZWFyY2gg4oCUIFBybyB8IDkyLjAlIHwgNzI1IHwg4omIICQwLjAwOCB8CgotICoqV2hhdCB0aGUgdGFibGUgbWVhc3VyZXMuKiogQ29yZSdzIDg1LjglIGFuZCBQcm8ncyA5Mi4wJSBhcmUgc3RyaWN0CiAgYWNjdXJhY3kgb24gdGhlIDI3NS1xdWVzdGlvbiBiZW5jaG1hcmsg4oCUIHRoZSBleHBlY3RlZCBhbnN3ZXIsCiAgbWVjaGFuaWNhbGx5IHNjb3JlZC4gQnJvd3NpbmcncyA5OS4zJSBpcyBhbnN3ZXIgcHJlc2VuY2Ug4oCUIGFuCiAgYW5zd2VyIGNhbWUgYmFjay4KLSAqKkZvdW5kIHJhdGUgaXMgYSBkaWZmZXJlbnQgbWVhc3VyZS4qKiBXaXRoIGEgU2VycGVyIGtleSwgVGhyaWZ0eQogIFNlYXJjaCBmaW5kcyB0aGUgZXhwZWN0ZWQgYW5zd2VyICoqOTglKiogb2YgdGhlIHRpbWUsIGFnYWluc3QgMTAwJQogIGZvciByZWd1bGFyIHNlYXJjaCAodGhlIFJFQURNRSBjb21wYXJpc29uOyA1NDUgbWVkaWFuIHRva2VucyB3aXRoCiAgdGhlIGtleSwgNzU4IHdpdGhvdXQpLgotICoqMTMuMsOXIGZld2VyIHRva2VucyDigJQgb24gdGhlIHNlYXJjaCBzdGVwIG9ubHkqKiAoNzM2IHZzIDksNzQyLAogIDUwIHBhaXJlZCBxdWVzdGlvbnMsIGJvdGggc2lkZXMgY2FwdHVyZWQgYW5kIGNvdW50ZWQgaW4gZnVsbCkuCi0gQmVuY2htYXJrOiAyNzUgcXVlc3Rpb25zLCBleHBlY3RlZCBhbnN3ZXJzIGZpeGVkIGluIGFkdmFuY2UsCiAgbWVjaGFuaWNhbCBzY29yaW5nLiBNZXRob2Qgd3JpdHRlbiB1cCBpbiB0d28gcGFwZXJzIHVuZGVyIHJldmlldwogIGF0IElFRUUgQ09NUFNBQyAyMDI3IGFuZCBJRUVFIEJpZ0RhdGFTZXJ2aWNlIDIwMjcuCgohW09uZSB3ZWVrIG9mIHJlYWwgYWdlbnQgdXNlOiAzNTAgY2FsbHMsIGFib3V0IDg0JSBvZiB3ZWItcGF5bG9hZCB0b2tlbnMgYXZvaWRhYmxlLCBhYm91dCAxLjIgbWlsbGlvbiB0b2tlbnMgYXZvaWRlZF0oaW1hZ2VzL29uZS13ZWVrLnN2ZykKCiMjIyBUaGUgaG9uZXN0IGxpbWl0IOKAlCB3ZWIgc2VhcmNoCgpCcm93c2luZyBzdGlsbCB3aW5zIOKAlCBidXQgaG93IG11Y2ggZGVwZW5kcyBvbiB0aGUgbWVhc3VyZS4gT24gKipmb3VuZApyYXRlKiosIFRocmlmdHkgU2VhcmNoIHdpdGggYSBTZXJwZXIga2V5IGlzIGF0ICoqOTglKiosIGFnYWluc3QgMTAwJQpmb3IgcmVndWxhciBzZWFyY2g6IGEgZ2FwIG9mIGFib3V0IDIgcG9pbnRzLiBPbiAqKnN0cmljdCBhY2N1cmFjeSoqLApicm93c2luZydzIDk5LjMlIGFuc3dlciBwcmVzZW5jZSBzdGlsbCBiZWF0cyBQcm8ncyA5Mi4wJS4gVGhyaWZ0eQpTZWFyY2ggZG9lcyBub3QgY2xhaW0gdG8gZmluZCBtb3JlLiBJdCBjbGFpbXMgdGhlIHNlYXJjaCBzdGVwCnNob3VsZCBoYXZlIGEgKiprbm93biBjb3N0LCBhIHNoYXBlZCByZXN1bHQgd2l0aCBwcm92ZW5hbmNlLCBhbmQKY2hlY2tzIHRoYXQgcmVmdXNlIHJhdGhlciB0aGFuIGd1ZXNzKiouIElmIHlvdXIgYWdlbnQgc2VhcmNoZXMgYWxsCmRheSwgdGhhdCBpcyB0aGUgdHJhZGUgdGhhdCBtYXR0ZXJzLgoKIyMgUGFydCAyIOKAlCBQcm9kdWN0IHNlYXJjaAoKVGhlIHNhbWUgZGlzY2lwbGluZSwgYXBwbGllZCB0byBwcmljZXMuIEluc3RlYWQgb2YgcmF3IGxpc3RpbmcKcGFnZXMsIHlvdSBnZXQgYSBzaGFwZWQgcHJpY2UgcmVjb3JkOgoKLSAqKlByb3ZlbmFuY2Ugb24gZXZlcnkgcHJpY2UuKiogT25lIHByaWNlIGZyb20gYSBmaXhlZCBsaXN0IG9mCiAgdHJ1c3RlZCBzZWxsZXJzLCB3aXRoIHVwIHRvIDIgYWx0ZXJuYXRpdmVzIOKAlCBvciB1cCB0byAzIHJhbmtlZAogIHBpY2tzIHdoZW4geW91IG5hbWUgYSBraW5kIG9mIHByb2R1Y3QgaW5zdGVhZCBvZiBhIG1vZGVsLgotICoqSWRlbnRpdHkgY2hlY2tzLioqIEJyYW5kLCBtb2RlbCwgc2l6ZSBhbmQgdmFyaWFudCBtdXN0IG1hdGNoCiAgdGhlIGxpc3RpbmcgdGl0bGUuIEFjY2Vzc29yaWVzLCBidW5kbGVzLCB1c2VkIGl0ZW1zIGFuZCB0aGUKICB3cm9uZyBtb2RlbCBhcmUgcmVqZWN0ZWQg4oCUIGFuIGFjY2Vzc29yeSBpcyBub3QgdGhlIHByb2R1Y3QuCi0gKipPdXRsaWVyIHByaWNlcyBhcmUgcmVqZWN0ZWQuKiogQSBwcmljZSBiZWxvdyAwLjbDlyB0aGUgdHlwaWNhbAogIHByaWNlLCB3aXRoIG5vIG90aGVyIHNlbGxlciBuZWFyIGl0LCBpcyB0cmVhdGVkIGFzIGltcGxhdXNpYmxlCiAgYW5kIHJlZnVzZWQg4oCUIG5vdCBwYXNzZWQgdGhyb3VnaCBhcyBhIGJhcmdhaW4uCi0gKipBIHJlZnVzYWwgaW5zdGVhZCBvZiBhIGJhZCBwcmljZS4qKiBBc2sgc29tZXRoaW5nIHRvbyB2YWd1ZQogIHRvIHByaWNlIOKAlCAiY2hlYXBlc3Qgb25lIiDigJQgYW5kIHRoZSBhbnN3ZXIgaXMgYSByZWZ1c2FsLAogIG5vdCBhIG51bWJlci4KLSAqKlNhbWUgYnVkZ2V0LioqIFRoZSBhbnN3ZXIgaXMgYSBzbWFsbCByZWNvcmQsIG5vdCBhIHBhZ2UKICBkdW1wLCBzbyBwcm9kdWN0IHNlYXJjaCBzdGF5cyBpbnNpZGUgdGhlIHNhbWUgdG9rZW4gYnVkZ2V0CiAgYXMgd2ViIHNlYXJjaC4KCiMjIyBXaGF0IGJhY2tzIHRoaXMKClByb2R1Y3Qgc2VhcmNoIGhhcyAqKm5vIGJlbmNobWFyayB0YWJsZSB5ZXQqKiDigJQgbm8gYWNjdXJhY3kgb3IKdG9rZW4gbnVtYmVycyBsaWtlIFBhcnQgMS4gV2hhdCBleGlzdHMgaXMgZG9jdW1lbnRlZCBiZWhhdmlvdXIgaW4KW3Byb2R1Y3Qtc2VhcmNoLm1kXShwcm9kdWN0LXNlYXJjaC5tZCk6CgotIHRoZSBpZGVudGl0eSBjaGVja3MgYWJvdmUgKGJyYW5kLCBtb2RlbCwgc2l6ZSBhbmQgdmFyaWFudCBtdXN0CiAgbWF0Y2ggdGhlIGxpc3RpbmcgdGl0bGUpLAotIHRoZSAwLjbDlyBvdXRsaWVyIHJ1bGUsCi0gdGhlIGZpeGVkIHRydXN0ZWQtc2VsbGVyIGxpc3QsIGFuZAotIGEgcmVjb3JkZWQgcmVmdXNhbDogb24gMjAyNi0xMi0zMCwgYHByb2R1Y3Rfc2VhcmNoKCJjaGVhcGVzdCBvbmUiKWAKICDigJQgdG9vIHZhZ3VlIHRvIHByaWNlIOKAlCByZXR1cm5lZCBhIHJlZnVzYWwgaW5zdGVhZCBvZiBhIHByaWNlLgoKVGhhdCBpcyBiZWhhdmlvdXIgeW91IGNhbiByZWFkIGFuZCByZXByb2R1Y2UsIG5vdCBhIG1lYXN1cmVkCmJlbmNobWFyay4gSWYgcHJvZHVjdC1zZWFyY2ggYmVuY2htYXJrcyBhcmUgcnVuLCB0aGV5IHdpbGwgYmUKcHVibGlzaGVkIGhlcmUsIHNlcGFyYXRlbHkgZnJvbSB0aGUgd2ViLXNlYXJjaCBudW1iZXJzLgo=
+# Why Thrifty Search
+
+The README covers what this server does and how to install it.
+This page is the *why*. The server has two tools — **web search**
+and **product search** — and this page keeps them separate.
+Part 1 is web search, and it holds all the measured evidence.
+Part 2 is product search, which is backed differently, and says so.
+
+## Part 1 — Web search
+
+### The problem
+
+Browsing hands your token budget — and the reliability of the answer —
+to whatever the web returns:
+
+- **You pay for whole pages.** Navigation, ads, and boilerplate,
+  to reach one or two facts.
+- **The cost is unpredictable.** No budget you can set, no ceiling
+  you can enforce.
+- **Nothing is checked.** Decoy links, wrong-item records, and
+  contradictory values reach your model as-is — and it picks something.
+- **No honest "I don't know."** Weak results still get answered from,
+  confidently.
+
+```mermaid
+flowchart LR
+    subgraph B["Normal browsing"]
+        A1[Agent asks] --> A2[Opens whole pages]
+        A2 --> A3["~9,742 tokens<br/>unverified"]
+    end
+    subgraph T["With Thrifty Search"]
+        B1[Agent asks] --> B2[Thrifty Search]
+        B2 --> B3["~736 tokens<br/>shaped + validated"]
+    end
+```
+
+### How one search works
+
+```mermaid
+flowchart LR
+    Q[Question] --> F[Fan out to sources]
+    F --> S[Shape into records]
+    S --> V{Deterministic<br/>validation}
+    V -->|passes| A[Answer,<br/>under budget]
+    V -->|nothing reliable| R[Structured refusal]
+    R --> FB[Agent falls back to its<br/>built-in web search]
+```
+
+- **A fixed budget.** 800 tokens by default, enforced by code.
+  You know the most a search can cost before you run it.
+- **Validation, not judgement.** Links are decoded to their real
+  destination and rejected if it doesn't match the claimed identity.
+  Wrong-item records are excluded. Conflicting values are dropped,
+  not guessed.
+- **A refusal instead of a guess.** "No reliable result" is a
+  different, visible response — and it is the signal for the calling
+  agent to fall back to its normal web search.
+- **Freshness you can see.** Every record carries when it was
+  retrieved; repeat questions are served from cache.
+- **Model help, on a leash (Pro tier).** A small model may *propose*
+  repairs and extractions; deterministic checks decide what is
+  admitted. The Core tier uses no model at all.
+
+### The evidence — web search
+
+Every number in this section is from web-search benchmarks.
+Product search has no numbers here — see Part 2 for what backs it.
+
+![Median tokens per question: browsing 9,742 vs Thrifty Search 736](images/tokens-per-question.svg)
+
+| | Result (275-question benchmark) | Median tokens | Model cost per question |
+|---|---|---|---|
+| Built-in browsing | 99.3% | 9,742 | — |
+| Thrifty Search — Core | 85.8% | 715 | $0 |
+| Thrifty Search — Pro | 92.0% | 725 | ≈ $0.008 |
+
+- **What the table measures.** Core's 85.8% and Pro's 92.0% are strict
+  accuracy on the 275-question benchmark — the expected answer,
+  mechanically scored. Browsing's 99.3% is answer presence — an
+  answer came back.
+- **Found rate is a different measure.** With a Serper key, Thrifty
+  Search finds the expected answer **98%** of the time, against 100%
+  for regular search (the README comparison; 545 median tokens with
+  the key, 758 without).
+- **13.2× fewer tokens — on the search step only** (736 vs 9,742,
+  50 paired questions, both sides captured and counted in full).
+- Benchmark: 275 questions, expected answers fixed in advance,
+  mechanical scoring. Method written up in two papers under review
+  at IEEE COMPSAC 2027 and IEEE BigDataService 2027.
+
+![One week of real agent use: 350 calls, about 84% of web-payload tokens avoidable, about 1.2 million tokens avoided](images/one-week.svg)
+
+### The honest limit — web search
+
+Browsing still wins — but how much depends on the measure. On **found
+rate**, Thrifty Search with a Serper key is at **98%**, against 100%
+for regular search: a gap of about 2 points. On **strict accuracy**,
+browsing's 99.3% answer presence still beats Pro's 92.0%. Thrifty
+Search does not claim to find more. It claims the search step
+should have a **known cost, a shaped result with provenance, and
+checks that refuse rather than guess**. If your agent searches all
+day, that is the trade that matters.
+
+## Part 2 — Product search
+
+The same discipline, applied to prices. Instead of raw listing
+pages, you get a shaped price record:
+
+- **Provenance on every price.** One price from a fixed list of
+  trusted sellers, with up to 2 alternatives — or up to 3 ranked
+  picks when you name a kind of product instead of a model.
+- **Identity checks.** Brand, model, size and variant must match
+  the listing title. Accessories, bundles, used items and the
+  wrong model are rejected — an accessory is not the product.
+- **Outlier prices are rejected.** A price below 0.6× the typical
+  price, with no other seller near it, is treated as implausible
+  and refused — not passed through as a bargain.
+- **A refusal instead of a bad price.** Ask something too vague
+  to price — "cheapest one" — and the answer is a refusal,
+  not a number.
+- **Same budget.** The answer is a small record, not a page
+  dump, so product search stays inside the same token budget
+  as web search.
+
+### What backs this
+
+Product search has **no benchmark table yet** — no accuracy or
+token numbers like Part 1. What exists is documented behaviour in
+[product-search.md](product-search.md):
+
+- the identity checks above (brand, model, size and variant must
+  match the listing title),
+- the 0.6× outlier rule,
+- the fixed trusted-seller list, and
+- a recorded refusal: on 2026-12-30, `product_search("cheapest one")`
+  — too vague to price — returned a refusal instead of a price.
+
+That is behaviour you can read and reproduce, not a measured
+benchmark. If product-search benchmarks are run, they will be
+published here, separately from the web-search numbers.
