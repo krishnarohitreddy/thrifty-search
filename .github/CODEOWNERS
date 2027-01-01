@@ -1,0 +1,4 @@
+# Every file in this repository requires review by the owner.
+# With branch protection requiring code-owner review, no pull
+# request can merge without the owner's approval.
+* @krishnarohitreddy
