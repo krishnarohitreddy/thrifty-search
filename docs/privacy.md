@@ -15,6 +15,7 @@ checks are described in [safety.md](safety.md).
 | phish.co.za and, with a key, abuse.ch | a list download; no address you visit | daily; `[safety] blocklists = false` stops it |
 | Sites in search results | a page request from your IP address | reading result pages |
 | The page given to `read_page`, and whatever its scripts load | ordinary browser requests from your IP address | `read_page` |
+| GitHub | the report you reviewed, as a public issue | only when you run `thrifty-search feedback` and type `send` ([details](feedback.md)) |
 | Anthropic | question, result records and fetched page text | Pro tier only |
 | OpenAI or your planner endpoint | your question | when a planner key is set, unless `LLM_PLANNER_MODE=rules` |
 

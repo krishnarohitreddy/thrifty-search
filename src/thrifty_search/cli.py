@@ -16,6 +16,7 @@ Without a command, runs the MCP server over stdio (your MCP client does this).
 
 commands:
   report      open the usage report
+  feedback    review a report and file it as a public GitHub issue
   install-browser
               download Chromium for read_page (needs the 'browser' extra)
   uninstall   undo ./setup.sh and delete the local search history
@@ -63,6 +64,9 @@ def main(argv: Sequence[str] | None = None) -> int:
     if command == "report":
         from . import report
         return report.main(args[1:])
+    if command == "feedback":
+        from . import feedback
+        return feedback.main(args[1:])
     if command == "uninstall":
         return _uninstall(args[1:])
     if command == "install-browser":

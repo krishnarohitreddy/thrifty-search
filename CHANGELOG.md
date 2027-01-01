@@ -7,6 +7,9 @@ Nothing has been released yet.
 
 ### Added
 
+- `thrifty-search feedback`: review, edit or cancel a report, then open it as a
+  prefilled public GitHub issue. Keys and file paths are removed, and a query
+  is included only if you choose it. There is no MCP tool for it.
 - Better answers without a search key: keyword Wikipedia queries, off-topic web
   hits dropped, and longer replies (up to about 1,500 tokens by default).
 

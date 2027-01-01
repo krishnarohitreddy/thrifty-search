@@ -44,6 +44,7 @@ and what the server cannot do: [docs/limitations.md](docs/limitations.md).
 [Product search](#product-search) ·
 [Reading a page](#reading-a-page) ·
 [Usage report](#usage-report) ·
+[Feedback](#feedback) ·
 [Configuration](#configuration) ·
 [Documentation](#documentation) ·
 [Development](#development) ·
@@ -133,6 +134,13 @@ queries, their answers and the estimated tokens saved. Cleanup of the log
 and cache is automatic. The page, its limits and the cleanup rules:
 [docs/usage-report.md](docs/usage-report.md).
 
+## Feedback
+
+`thrifty-search feedback` builds a report, shows you all of it to edit or
+cancel, and opens it as a prefilled GitHub issue. Issues are public. Nothing
+is sent on its own. What a report contains:
+[docs/feedback.md](docs/feedback.md).
+
 ## Configuration
 
 No configuration is needed. To change sources, routes, fallbacks, cache
@@ -154,6 +162,7 @@ keys are read from environment variables only. Every setting:
 | [Sources and costs](docs/sources.md) | Keys, billing, optional LLM features |
 | [Configuration](docs/configuration.md) | Config file and environment variables |
 | [Usage report](docs/usage-report.md) | The report page, cleanup, limits |
+| [Feedback](docs/feedback.md) | Reporting a problem or idea, and what is sent |
 | [Privacy](docs/privacy.md) | What leaves your machine and what is kept |
 | [Limitations](docs/limitations.md) | What the server cannot do; what the comparison assumes |
 | [Development](docs/development.md) | Layout, tests, evals |
