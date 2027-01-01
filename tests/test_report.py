@@ -37,7 +37,9 @@ class ReportTest(OfflineTest):
         self.log.write_text("\n".join([
             line("old", approx_tokens=591),
             line("new", tool="product_search", approx_tokens=100,
-                 saved_tokens_est=8491, cache_hit=True),
+                 browsing_tokens=5000, saved_tokens_est=4900,
+                 cache_hit=True),
+            line("fixed", approx_tokens=100, saved_tokens_est=8491),
             line("bare"),
             "{not json", "[1]", '{"query": "no time"}', "",
         ]))
@@ -45,11 +47,14 @@ class ReportTest(OfflineTest):
         by_query = {c.query: c for c in calls}
         self.assertEqual(skipped, 3)
         self.assertEqual(by_query["old"].tool, "web_search")
-        self.assertEqual(by_query["old"].saved, 8000)
+        self.assertIsNone(by_query["old"].saved)
+        # a claim against the old fixed figure is not counted
+        self.assertIsNone(by_query["fixed"].saved)
+        self.assertEqual(by_query["new"].saved, 4900)
         self.assertEqual(by_query["new"].tool, "product_search")
         self.assertIsNone(by_query["bare"].saved)
         page = report.render_html(calls, skipped)
-        self.assertIn("16,491", page)
+        self.assertIn("<dt>Estimated tokens saved</dt><dd>4,900</dd>", page)
         self.assertIn("Skipped 3 unreadable", page)
 
     def test_queries_are_escaped_and_csp_blocks_loading(self):

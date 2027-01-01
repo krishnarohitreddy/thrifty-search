@@ -57,7 +57,8 @@ record() {
     isolated ./setup.sh --yes ${SERPER_API_KEY:+--with-key}
     show "claude mcp list"
     isolated claude mcp list
-    ask "Search the web: what is the latest stable Python release?"
+    # must open pages: a direct answer, like a version, has no savings line
+    ask "Search the web: who designed the Sydney Opera House?"
     ask "Use product search: what does a Kindle Paperwhite cost in the US?"
 }
 

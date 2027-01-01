@@ -64,7 +64,7 @@ flowchart LR
 ### The evidence — web search
 
 Every number in this section is from web-search benchmarks.
-Product search has no numbers here — see Part 2 for what backs it.
+Product search is measured separately, in Part 2.
 
 ![Median tokens per question: browsing 9,742 vs Thrifty Search 736](images/tokens-per-question.svg)
 
@@ -122,19 +122,43 @@ pages, you get a shaped price record:
   dump, so product search stays inside the same token budget
   as web search.
 
-### What backs this
+### What backs this — product search only
 
-Product search has **no benchmark table yet** — no accuracy or
-token numbers like Part 1. What exists is documented behaviour in
-[product-search.md](product-search.md):
+Measured on 2027-01-01 over 50 questions (40 named products, 10 "best X
+under $N"). Every price was checked on the listing it came from — never
+against the closest price on some other page. These figures are for
+product search alone and are not comparable with Part 1.
 
-- the identity checks above (brand, model, size and variant must
-  match the listing title),
-- the 0.6× outlier rule,
-- the fixed trusted-seller list, and
-- a recorded refusal: on 2026-12-30, `product_search("cheapest one")`
-  — too vague to price — returned a refusal instead of a price.
+| 50 questions | Thrifty Search (keyed) | Thrifty Search (no key) | Ordinary web search |
+|---|---|---|---|
+| A price was returned | 33 | 32 | 49 |
+| Checked on their own listing | 23 | 14 | 49 |
+| — price matched | 23 | 13 | 44 |
+| — price differed | 0 | 1 | 0 |
+| — used/refurb price shown as plain | 0 | 0 | 5 |
+| Could not be checked | 10 | 18 | 0 |
+| Median tokens | 128* | — | ≈4,400 (estimated) |
 
-That is behaviour you can read and reproduce, not a measured
-benchmark. If product-search benchmarks are run, they will be
-published here, separately from the web-search numbers.
+Read it with its caveats:
+
+- **Keyed checks are feed-verified**: the price was compared with the
+  listing record in the shopping response behind the pick — proof the
+  engine reported its listing faithfully, not that the seller's live
+  page shows the same price today. No-key checks are page-verified,
+  against the listing page itself.
+- **"Could not be checked" is mostly missing words, not wrong prices**:
+  9 of the 10 keyed cases are listings whose title never states the
+  size or capacity the question asked for, so the variant can be
+  confirmed neither way.
+- **Ordinary search answers more, and slips differently.** It returned
+  a price for 49 of 50 — but 5 of those prices belonged to used or
+  refurbished units, presented as plain prices. Thrifty Search refuses
+  instead: 17 of 50 keyed questions got no price at all.
+- One verified miss of another kind: asked for a tumbler **at Target**,
+  it answered with Cabela's. The price was right; the seller was not.
+- \*128 is the median from the first benchmark run, short refusals
+  included; the validation runs did not re-measure tokens.
+
+Method, every question's verdict, and how to re-run it:
+[benchmarks.md](benchmarks.md). The rules themselves are in
+[product-search.md](product-search.md).

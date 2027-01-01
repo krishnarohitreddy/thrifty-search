@@ -35,6 +35,9 @@ modules load. New tests must fake every request.
 
 ## Live runs and evals
 
+The web-search and product-search benchmarks are described in
+[benchmarks.md](benchmarks.md).
+
 These make real requests, and keys in your environment are used and cost money.
 
 `read_page` over a list of sites (no keys used; needs the browser, installed

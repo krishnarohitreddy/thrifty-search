@@ -156,6 +156,7 @@ keys are read from environment variables only. Every setting:
 | [Usage report](https://github.com/krishnarohitreddy/thrifty-search/blob/main/docs/usage-report.md) | The report page, cleanup, limits |
 | [Privacy](https://github.com/krishnarohitreddy/thrifty-search/blob/main/docs/privacy.md) | What leaves your machine and what is kept |
 | [Limitations](https://github.com/krishnarohitreddy/thrifty-search/blob/main/docs/limitations.md) | What the server cannot do; what the comparison assumes |
+| [Benchmarks](https://github.com/krishnarohitreddy/thrifty-search/blob/main/docs/benchmarks.md) | Run the web-search benchmark; product-search results |
 | [Development](https://github.com/krishnarohitreddy/thrifty-search/blob/main/docs/development.md) | Layout, tests, evals |
 
 ## Development

@@ -21,9 +21,9 @@ committed files, so your own settings, history and folder names are not used.
    scripts/record_demo.sh prepare
    ```
 
-3. Optionally export `SERPER_API_KEY`. Without it a product search can refuse,
-   and a refusal has no savings line. With it the script stores the key in the
-   temporary home and the setup output says so, without showing the key.
+3. Optionally export `SERPER_API_KEY`. Without it a product search can refuse.
+   With it the script stores the key in the temporary home and the setup
+   output says so, without showing the key.
 4. Record, with the folder from step 2:
 
    ```sh
@@ -33,8 +33,9 @@ committed files, so your own settings, history and folder names are not used.
    ```
 
 5. Before committing, watch it all. It should be about 60 seconds, show both
-   searches with their `Tokens saved (estimate)` lines, and show no key, email
-   address, account name or home path. Never edit the output; record again.
+   searches, end the web search with a `Tokens saved (estimate)` line, and show
+   no key, email address, account name or home path. The product search has
+   that line only if it opened pages; Serper prices and refusals have none. Never edit the output; record again.
    Keep the GIF small, a few MB at most.
 6. Add it under the title in `README.md`, using the full address so that it
    also shows on PyPI:

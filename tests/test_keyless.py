@@ -156,8 +156,19 @@ class Pipeline(OfflineTest):
         self.assertIn(OFF_TOPIC["url"], urls)
         self.assertTrue(self.search.call_args_list[0].args[1])
         self.wiki.assert_not_called()
-        self.assertEqual({c.kwargs["max_chars"]
-                          for c in self.read.call_args_list}, {1234})
+
+    def test_text_past_the_configured_limit_is_counted_but_never_used(self):
+        os.environ["SERPER_API_KEY"] = "test-key"
+        fact = "Liquid nitrogen has a boiling point of -196 C at sea level."
+        filler = "x" * 1300
+
+        for page, used in ((f"{fact} {filler}", True),
+                           (f"{filler}. {fact}", False)):
+            self.read.return_value = page
+            result = mw.run(QUESTION, use_cache=False)
+            self.assertEqual(
+                "at sea level" in json.dumps(result["payload"]), used)
+            self.assertEqual(result["browsing_tokens"], 3 * len(page) // 4)
 
 
 class ReplyBudget(OfflineTest):

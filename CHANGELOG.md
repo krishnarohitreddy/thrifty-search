@@ -7,6 +7,10 @@ Nothing has been released yet.
 
 ### Added
 
+- `./benchmark.sh`: run the web-search benchmark (found rate and median
+  tokens against search-and-read) from a fresh clone, with or without a key.
+- A 50-question product-search benchmark and its results, misses included
+  (`docs/benchmarks.md`).
 - Better answers without a search key: keyword Wikipedia queries, off-topic web
   hits dropped, and longer replies (up to about 1,500 tokens by default).
 
@@ -38,7 +42,9 @@ Nothing has been released yet.
   `savings_line` in search replies. Failed, refused and noticed replies claim no
   saving. Run `./setup.sh` again to update the `CLAUDE.md` note.
 - `meta.savings` on `web_search` and full `product_search` replies: the
-  per-call token estimate against the usage report's browsing baseline.
+  text of the first three pages the call opened, minus what it returned. A
+  reply that opened no page carries no estimate. The usage report uses the same
+  figure; calls logged with the earlier fixed baseline show a dash.
 - MCP directory manifests (`server.json`, `glama.json`). `server.json` names
   no package until there is one on PyPI.
 - `thrifty-search --version`.
@@ -54,7 +60,6 @@ Nothing has been released yet.
   manual update keeps the browser extra.
 - `thrifty-search uninstall` says that a manually installed package stays.
 - README links are absolute, so they also work on PyPI.
-
 - News questions with a month and year, extra words, or worded as "did X
   respond to Y" or "what did X say about Y" now get headlines; when none
   matches a news request, the answer carries a notice.
