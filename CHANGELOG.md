@@ -7,6 +7,10 @@ Nothing has been released yet.
 
 ### Added
 
+- `./benchmark.sh`: run the web-search benchmark (found rate and median
+  tokens against search-and-read) from a fresh clone, with or without a key.
+- A 50-question product-search benchmark and its results, misses included
+  (`docs/benchmarks.md`).
 - Better answers without a search key: keyword Wikipedia queries, off-topic web
   hits dropped, and longer replies (up to about 1,500 tokens by default).
 
