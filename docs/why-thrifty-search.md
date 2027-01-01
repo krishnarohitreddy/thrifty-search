@@ -57,6 +57,27 @@ flowchart LR
   repairs and extractions; deterministic checks decide what is
   admitted. The Core tier uses no model at all.
 
+## Product search
+
+The same discipline, applied to prices. Instead of raw listing
+pages, you get a shaped price record:
+
+- **Provenance on every price.** One price from a fixed list of
+  trusted sellers, with up to 2 alternatives — or up to 3 ranked
+  picks when you name a kind of product instead of a model.
+- **Identity checks.** Brand, model, size and variant must match
+  the listing title. Accessories, bundles, used items and the
+  wrong model are rejected — an accessory is not the product.
+- **Outlier prices are rejected.** A price below 0.6× the typical
+  price, with no other seller near it, is treated as implausible
+  and refused — not passed through as a bargain.
+- **A refusal instead of a bad price.** Ask something too vague
+  to price — "cheapest one" — and the answer is a refusal,
+  not a number.
+- **Same budget.** The answer is a small record, not a page
+  dump, so product search stays inside the same token budget
+  as web search.
+
 ## The evidence
 
 ![Median tokens per question: browsing 9,742 vs Thrifty Search 736](images/tokens-per-question.svg)
@@ -93,9 +114,3 @@ Search does not claim to find more. It claims the search step
 should have a **known cost, a shaped result with provenance, and
 checks that refuse rather than guess**. If your agent searches all
 day, that is the trade that matters.
-
-## Where this is going: stores
-
-The same layer is extending to local stores: they publish what they
-actually stock, agents search it through Thrifty, and the sale still
-happens at the store. Discovery only — no checkout, no commission.
