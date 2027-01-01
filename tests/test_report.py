@@ -136,7 +136,9 @@ class AnswerTest(unittest.TestCase):
             self.assertIn(shown, page)
         page = self.page(tool="product_search", response={
             "refusal": "REFUSAL: none",
+            "fallback": {"reason": "no_offers", "query": "Thing <1> price"},
             "near_misses": [{"price": 5, "seller": "S", "why_not": "size"}]})
+        self.assertIn("Thing &lt;1&gt; price", page)
         self.assertIn("REFUSAL: none", page)
         self.assertIn("Near misses (not an answer)", page)
 

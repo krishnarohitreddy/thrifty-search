@@ -56,7 +56,7 @@ class TestWithSerperKey(Base):
                     path.unlink()
                 self.fake_post(answer)
                 out = self.search()
-                self.assertLessEqual(set(out), {"refusal", "near_misses"})
+                self.assertLessEqual(set(out), {"refusal", "near_misses", "fallback"})
                 self.assertLessEqual(len(out.get("near_misses", [])), 2)
                 self.assertLess(len(json.dumps(out)) // 4, 120)
                 self.assertTrue(out["refusal"].startswith("REFUSAL:"))
@@ -68,6 +68,7 @@ class TestWithSerperKey(Base):
         self.assertEqual(out["serper_error"],
                          "Serper returned HTTP 403")
         self.assertTrue(out["refusal"].startswith("REFUSAL:"))
+        self.assertEqual(out["fallback"]["reason"], "no_offers")
         self.intake.assert_called()
 
     def test_serper_error_is_not_cached_with_the_fallback_answer(self):
@@ -103,6 +104,41 @@ class TestWithoutSerper(Base):
         out = json.loads(server.product_search("best headphones"))
         self.assertNotIn("pick", out)
         self.assertIn("SERPER_API_KEY", out["refusal"])
+        self.assertEqual(out["fallback"]["reason"], "ranking_needs_key")
+        self.assertEqual(out["fallback"]["query"], "best headphones")
+
+    def free_refusal(self, query, *offers):
+        self.intake.return_value = ([
+            {"title": title, "price": 200.0, "seller": "eBay",
+             "url": f"https://www.ebay.com/{n}", "via": "web_page"}
+            for n, title in enumerate(offers)], {})
+        return json.loads(server.product_search(query))["fallback"]
+
+    def test_free_path_refusals_say_what_to_search_for(self):
+        got = self.free_refusal(QUERY, "Sony WH-1000XM5 Headphones")
+        self.assertEqual(got, {
+            "reason": "no_trusted_seller",
+            "tried": "Bing Shopping and web pages: 1 listing "
+                     "(1 failed_trust_gate)",
+            "query": "Sony WH-1000XM5 new price"})
+
+    def test_free_path_names_the_condition_when_only_used_units_are_seen(self):
+        got = self.free_refusal(QUERY, "Sony WH-1000XM5 Headphones (Renewed)")
+        self.assertEqual(got["reason"], "condition_not_as_asked")
+
+    def test_free_path_has_no_query_for_a_question_naming_no_product(self):
+        got = self.free_refusal("cheapest one")
+        self.assertEqual(got["reason"], "query_unclear")
+        self.assertNotIn("query", got)
+
+    def test_a_pick_carries_no_fallback(self):
+        self.intake.return_value = ([
+            {"title": "Sony WH-1000XM5 Headphones", "price": 299.0,
+             "seller": "Best Buy", "url": "https://www.bestbuy.com/x",
+             "via": "bing_shop"}], {})
+        out = self.search()
+        self.assertIn("pick", out)
+        self.assertNotIn("fallback", out)
 
     def test_disabled_in_config_is_not_called(self):
         config = self.tmp / "off.toml"

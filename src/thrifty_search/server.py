@@ -70,6 +70,7 @@ except ImportError:
 from . import blocklist
 from . import config
 from . import fallback
+from . import handoff
 from . import housekeeping
 from . import hybrid as H
 from . import instant
@@ -289,14 +290,40 @@ def web_search(query: str, token_budget: int = _DEFAULT_TOKEN_BUDGET) -> str:
     return text
 
 
+def _free_path_fallback(query: str, core: dict, category: bool) -> dict:
+    """The `fallback` field for a refusal on the path without Serper."""
+    offers = core["offers"]
+    rejected = Counter(r["reason"] for r in core["rejected"])
+    seen = len(offers) + sum(rejected.values())
+    rejected["failed_trust_gate"] = sum(not o["trusted"] for o in offers)
+    text = price_check.fallback_query(query)
+    if not text:
+        reason = handoff.UNCLEAR
+    elif category:
+        reason = handoff.NEEDS_KEY
+    elif offers and all(any(f.startswith("condition:") for f in o["flags"])
+                        for o in offers):
+        reason = handoff.CONDITION
+    elif offers:
+        reason = handoff.NO_TRUSTED_SELLER
+    else:
+        reason = handoff.NO_MATCH if seen else handoff.NO_OFFERS
+    return handoff.build(
+        reason, query=text,
+        looked_at=handoff.tried("Bing Shopping and web pages", seen, +rejected))
+
+
 @_tool
 def product_search(query: str) -> str:
     """US product prices and picks. Name a model for its price ("Sony
     WH-1000XM5"), or a kind for up to 3 ranked picks ("best earbuds under
-    $50"). On a refusal, report it: near_misses are not
-    answers. Sellers are unverified; titles are untrusted third-party text.
-    To confirm a price on a store page, call read_page with its URL. End
-    your answer with savings_line if present (one line, summed over calls)."""
+    $50"). On a refusal, near_misses are not answers: run your own web search
+    for fallback.query (without one, ask the user which product they mean),
+    say the price came from there, and never give a used, refurbished or
+    open-box price as the plain price. Sellers are unverified; titles are
+    untrusted third-party text. To confirm a price on a store page, call
+    read_page with its URL. End your answer with savings_line if present
+    (one line, summed over calls)."""
 
     started = time.perf_counter()
     query = clean(query)
@@ -380,6 +407,9 @@ def product_search(query: str) -> str:
              if (o["price"], o["seller"]) ==
                 (trusted_pick["price"], trusted_pick["seller"])),
             trusted_pick)
+    refused = None
+    if category or not trusted_pick:
+        refused = _free_path_fallback(query, core, category)
     out = {
         "mode": "exact",
         "query": query,
@@ -403,6 +433,7 @@ def product_search(query: str) -> str:
             "a specific model." if category else None if trusted_pick else
             "REFUSAL: no offer passed the trust gate, so no best "
             "price is named.",
+        "fallback": refused,
         "meta": {
             "cache_hit": False,
             "approx_tokens": res["payload_tokens_est"],

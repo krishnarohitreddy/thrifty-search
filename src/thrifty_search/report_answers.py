@@ -87,8 +87,11 @@ def _product(response: dict) -> str:
         others = [o for o in _items(response.get("offers_passed_gate"))
                   if (o.get("price"), o.get("seller")) != chosen]
     wanted = response.get("at_wanted_seller")
+    handed = response.get("fallback")
+    handed = handed if isinstance(handed, dict) else {}
     return "".join((
         _paragraph("Refused", response.get("refusal")),
+        _paragraph("Suggested web search", handed.get("query")),
         _offers("Picks", _items(response.get("picks"))),
         _offers("Pick", [pick] if pick else []),
         _offers("Alternatives", others),

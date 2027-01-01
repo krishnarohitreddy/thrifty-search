@@ -393,7 +393,8 @@ def run_question(spec: dict) -> dict:
     row: dict[str, Any] = {
         "id": spec["id"], "kind": spec["kind"], "query": spec["query"],
         "source": reply.get("source"), "pick": pick,
-        "refusal": reply.get("refusal"), "verdict": None,
+        "refusal": reply.get("refusal"),
+        "fallback": reply.get("fallback"), "verdict": None,
     }
     if pick:
         feed = None

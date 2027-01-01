@@ -7,6 +7,9 @@ Nothing has been released yet.
 
 ### Added
 
+- A `product_search` refusal carries `fallback`: the reason, what was tried and
+  a query for the caller's own web search. `docs/product-search.md` says how to
+  use it without passing a used or refurbished price off as the plain one.
 - `./benchmark.sh`: run the web-search benchmark (found rate and median
   tokens against search-and-read) from a fresh clone, with or without a key.
 - A 50-question product-search benchmark and its results, misses included

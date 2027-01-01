@@ -39,12 +39,52 @@ cheaper half.
 A refusal is a normal result. It may list `near_misses` (a trusted listing that
 does not confirm the model). A near miss is not an answer.
 
-A request too vague to price, from a run with no API keys on 2026-12-30 —
-`product_search("cheapest one")`:
+Every refusal carries `fallback`, for the caller's own web search:
+
+| Field | Meaning |
+|---|---|
+| `reason` | why no price was named (below) |
+| `tried` | where it looked, how many listings it saw and the commonest reasons they were rejected; absent if nothing was searched |
+| `query` | what to search for instead, keeping the seller and price limit asked for; absent if the question names no product |
+
+| `reason` | No price because |
+|---|---|
+| `no_offers` | the source returned no listings |
+| `no_matching_listing` | none of the listings was the product |
+| `no_trusted_seller` | the product was listed, but by no seller on the trusted list (without Serper: none passed the trust gate) |
+| `variant_not_confirmed` | trusted listings name the model but another size, capacity or platform, or do not say which |
+| `condition_not_as_asked` | the matching listings are used or refurbished (or new, when a used one was asked for) |
+| `over_price_cap` | matching listings cost more than the limit |
+| `too_few_ratings` | recommend mode: too few or too low ratings to rank |
+| `ranking_needs_key` | recommend mode without Serper |
+| `query_unclear` | the question names no product, or is too long |
+
+The tests' faked reply with one eBay listing gives:
 
 ```json
-{"mode":"exact","product":"cheapest one","source":"bing","refusal":"REFUSAL: no offer passed the trust gate, so no best price is named.","note":"Sellers checked by link domain where possible. Check before buying."}
+{"refusal":"REFUSAL: no listing matched the product from a trusted seller, so no best price is named.","fallback":{"reason":"no_trusted_seller","tried":"Google Shopping: 1 listing (1 marketplace)","query":"Sony WH-1000XM5 new price"}}
 ```
+
+## Falling back to web search
+
+`product_search` never runs the fallback search itself. An agent, or the host
+it runs in, should:
+
+1. Call `product_search` first. If it returns a `pick` or `picks`, use them.
+2. On a `refusal`, search the web for `fallback.query`. Without a `query`, ask
+   the user which product they mean.
+3. Check the condition of what that search finds, in the listing's title and on
+   its page (`read_page` can open it). Never give a used, refurbished, renewed
+   or open-box price as the plain price: leave it out or label it. If the
+   condition is not stated, say so.
+4. Check that the size, capacity and model are the ones asked for, above all
+   after `variant_not_confirmed`.
+5. Say that the price came from a web search, not from `product_search`.
+
+The tool description tells the model the essentials of this. The server cannot
+enforce it: what the web search finds never passes through its checks. The
+combined path **has not been benchmarked**; [benchmarks.md](benchmarks.md)
+measures the tool and ordinary web search separately.
 
 ## Without Serper
 

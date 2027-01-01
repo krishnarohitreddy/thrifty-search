@@ -13,8 +13,9 @@ docs/                 reference documentation
 A request to `web_search` goes `server.py` to `fallback.py` (time budget) to
 `router.py` (tax-limit table and live routes) to `middleware.py` (web search). `product_search` uses
 `price_check.py`, `price_rules.py` and `recommend.py` with Serper, else
-`hybrid.py` and `shopping.py`. `read_page` is `readpage.py`, with
-`pagebrowser.py`, `egress.py` and `pagecontent.py`.
+`hybrid.py` and `shopping.py`; `handoff.py` words what a refusal passes on.
+`read_page` is `readpage.py`, with `pagebrowser.py`, `egress.py` and
+`pagecontent.py`.
 
 ## Tests
 
