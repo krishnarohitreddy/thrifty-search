@@ -64,7 +64,7 @@ flowchart LR
 ### The evidence — web search
 
 Every number in this section is from web-search benchmarks.
-Product search has no numbers here — see Part 2 for what backs it.
+Product search is measured separately, in Part 2.
 
 ![Median tokens per question: browsing 9,742 vs Thrifty Search 736](images/tokens-per-question.svg)
 
@@ -122,19 +122,18 @@ pages, you get a shaped price record:
   dump, so product search stays inside the same token budget
   as web search.
 
-### What backs this
+### What backs this — product search only
 
-Product search has **no benchmark table yet** — no accuracy or
-token numbers like Part 1. What exists is documented behaviour in
-[product-search.md](product-search.md):
+A 50-question run on 2027-01-01 with a Serper key. These figures are for
+product search alone and are not comparable with Part 1.
 
-- the identity checks above (brand, model, size and variant must
-  match the listing title),
-- the 0.6× outlier rule,
-- the fixed trusted-seller list, and
-- a recorded refusal: on 2026-12-30, `product_search("cheapest one")`
-  — too vague to price — returned a refusal instead of a price.
+| 50 questions | Thrifty Search | Regular search |
+|---|---|---|
+| A price was found | 31/50 | 50/50 |
+| Right product, reviewed by hand (of 31) | 19 right, 6 wrong, 6 unconfirmed | not measured |
+| Price matches the seller's page | 2 of 5 checked; 26 unverified | not measured |
+| Median tokens | 128 | 3,417 |
 
-That is behaviour you can read and reproduce, not a measured
-benchmark. If product-search benchmarks are run, they will be
-published here, separately from the web-search numbers.
+It refuses often, and the checks above do not stop every wrong item. Method,
+misses and how to re-run it: [benchmarks.md](benchmarks.md). The rules
+themselves are in [product-search.md](product-search.md).

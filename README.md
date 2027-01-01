@@ -156,7 +156,7 @@ keys are read from environment variables only. Every setting:
 | [Usage report](docs/usage-report.md) | The report page, cleanup, limits |
 | [Privacy](docs/privacy.md) | What leaves your machine and what is kept |
 | [Limitations](docs/limitations.md) | What the server cannot do; what the comparison assumes |
-| [Benchmarks](docs/benchmarks.md) | Run the web-search benchmark yourself |
+| [Benchmarks](docs/benchmarks.md) | Run the web-search benchmark; product-search results |
 | [Development](docs/development.md) | Layout, tests, evals |
 
 ## Development
