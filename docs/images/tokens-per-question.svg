@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 196" width="760" height="196" role="img" aria-label="Bar chart: median tokens per question, search step. Built-in browsing 9,742; Thrifty Search 736.">
+  <rect x="0" y="0" width="760" height="196" fill="#ffffff"/>
+  <g font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+    <text x="24" y="36" font-size="17" font-weight="600" fill="#111827">Median tokens per question &#8212; search step only</text>
+
+    <text x="24" y="76" font-size="14" fill="#374151">Built-in browsing</text>
+    <rect x="24" y="84" width="560" height="26" rx="3" fill="#9ca3af"/>
+    <text x="596" y="103" font-size="15" font-weight="600" fill="#111827">9,742</text>
+
+    <text x="24" y="140" font-size="14" fill="#374151">Thrifty Search</text>
+    <rect x="24" y="148" width="42" height="26" rx="3" fill="#2563eb"/>
+    <text x="78" y="167" font-size="15" font-weight="600" fill="#111827">736</text>
+
+    <text x="24" y="190" font-size="11.5" fill="#6b7280">Fair capture, 50 paired questions: both sides counted in full, same tokenisation rule.</text>
+  </g>
+</svg>
