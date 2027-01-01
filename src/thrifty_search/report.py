@@ -97,9 +97,9 @@ def parse_line(line: str) -> Call | None:
     if not isinstance(query, str):
         return None
     tokens = _count(entry.get("approx_tokens"))
-    saved = _count(entry.get("saved_tokens_est"))
-    if saved is None and tokens is not None:
-        saved = request_log.saved_tokens_est(tokens)
+    # older lines compared every call with one fixed figure: not counted
+    saved = (_count(entry.get("saved_tokens_est"))
+             if _count(entry.get("browsing_tokens")) else None)
     tool = entry.get("tool")
     return Call(at=at, query=query,
                 tool=tool if isinstance(tool, str) else "web_search",
@@ -208,10 +208,11 @@ def render_html(calls: Sequence[Call], skipped: int = 0) -> str:
         + "".join(f"<div><dt>{label}</dt><dd>{value:,}</dd></div>"
                   for label, value in totals)
         + '</dl><p class="note">"Saved" is an estimate, not a measurement of '
-        "your queries. Each call counts as a fixed assumed baseline of "
-        f"{request_log.BASELINE_TOKENS:,} tokens, taken from one early "
-        "measurement of sequential browsing, minus the tokens returned (never "
-        "below zero). Cache hits, refusals and failed searches count too. "
+        "what your assistant would have read. Each call counts the text of "
+        "the first three pages it opened, minus the tokens "
+        "returned (never below zero). A dash means no claim: no page was "
+        "opened, the search failed or refused, or the line was logged by an "
+        "older version that used a fixed figure. Cache hits count again. "
         "Days use this computer's local time. This file contains your "
         "queries and their answers. Answers are untrusted third-party "
         "text; opening a link visits that site.</p>"

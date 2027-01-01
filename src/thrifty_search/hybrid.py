@@ -439,6 +439,9 @@ def expand_queries(question: str, spec: dict, reason: str) -> list[str]:
 # PART C — PIPELINE (intake reuses round 2's fan-out; decisions in A)
 # ======================================================================
 
+PAGE_CHARS = 6000   # page text searched for prices
+
+
 def _intake(sub_queries: list[str], spec: dict) -> tuple[list[dict], dict]:
     """Fan-out intake, same shape as shopping.run_shopping: shop index
     (narrow pool + retry; Bing throttles >~4 concurrent) + top web page
@@ -468,15 +471,20 @@ def _intake(sub_queries: list[str], spec: dict) -> tuple[list[dict], dict]:
                 seen.add(r["url"])
                 targets.append(r)
     t = time.perf_counter()
-    web_offers = []
+    web_offers, page_chars = [], []
     if targets:
         with ThreadPoolExecutor(max_workers=len(targets)) as ex:
-            texts = list(ex.map(lambda r: mw.fetch_extract(r["url"]), targets))
-        for r, text in zip(targets, texts):
+            texts = list(ex.map(
+                lambda r: mw.fetch_extract(r["url"], mw.BROWSED_PAGE_CHARS),
+                targets))
+        for r, full in zip(targets, texts):
+            text = full[:PAGE_CHARS]
             web_offers += _web_prices(text, r["url"], spec)
+            page_chars.append(0 if mw._looks_blocked(text) else len(full))
     fetch_ms = (time.perf_counter() - t) * 1000
     return shop_offers + web_offers, {"search_ms": round(search_ms, 1),
-                                      "fetch_extract_ms": round(fetch_ms, 1)}
+                                      "fetch_extract_ms": round(fetch_ms, 1),
+                                      "page_chars": page_chars}
 
 
 def _web_prices(text: str, url: str, spec: dict, limit: int = 3) -> list[dict]:
@@ -526,12 +534,14 @@ def run_hybrid(question: str, spec: dict) -> dict:
     showing raw cheapest AND trusted pick side by side."""
     t0 = time.perf_counter()
     raw, timings = _intake(spec["sub_queries"], spec)
+    page_chars = timings.pop("page_chars", [])
     core = run_core(raw, spec)
     expanded = []
     if core["n_trusted"] < 2:
         expanded = expand_queries(question, spec, "few_trusted")
         if expanded:
             raw2, t2 = _intake(expanded, spec)
+            page_chars += t2.pop("page_chars", [])
             core2 = run_core(raw + raw2, spec)
             if core2["n_trusted"] > core["n_trusted"]:
                 core = core2
@@ -555,6 +565,7 @@ def run_hybrid(question: str, spec: dict) -> dict:
         payload["trusted_offers"].pop()
     return {"question": question, "core": core, "payload": payload,
             "payload_tokens_est": mw.est_tokens(json.dumps(payload)),
+            "browsing_tokens": mw.browsing_tokens(page_chars),
             "expanded_queries": expanded,
             "timings": {**timings, "total_ms": round(total_ms, 1)}}
 

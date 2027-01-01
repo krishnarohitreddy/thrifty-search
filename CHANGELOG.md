@@ -38,7 +38,9 @@ Nothing has been released yet.
   `savings_line` in search replies. Failed, refused and noticed replies claim no
   saving. Run `./setup.sh` again to update the `CLAUDE.md` note.
 - `meta.savings` on `web_search` and full `product_search` replies: the
-  per-call token estimate against the usage report's browsing baseline.
+  text of the first three pages the call opened, minus what it returned. A
+  reply that opened no page carries no estimate. The usage report uses the same
+  figure; calls logged with the earlier fixed baseline show a dash.
 - MCP directory manifests (`server.json`, `smithery.yaml`, `glama.json`),
   ready for submission.
 
