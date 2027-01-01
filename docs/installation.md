@@ -11,6 +11,9 @@ manual install, and trying the server without a client.
 uv tool install .      # or: pipx install .
 ```
 
+pipx uses the Python it runs on. If that is older than 3.11, name a newer
+one: `pipx install --python python3.12 .`
+
 That installs no browser, so `read_page` reads plain pages only. For pages
 that need JavaScript:
 
@@ -19,11 +22,18 @@ uv tool install '.[browser]'      # or: pipx install '.[browser]'
 thrifty-search install-browser
 ```
 
-To update, `git pull` and run `uv tool install --reinstall .` (or
-`pipx install --force .`). To remove it, run
-`uv tool uninstall thrifty-search` (or `pipx uninstall thrifty-search`);
-this keeps the files in `~/.cache/thrifty-search`. The server speaks MCP
-over stdio, so your client starts it for you.
+To update, `git pull` and run `uv tool install --reinstall '.[browser]'` (or
+`pipx install --force '.[browser]'`). Keep `[browser]` if you installed with
+it: reinstalling from `.` alone removes Playwright. Then run
+`thrifty-search install-browser` again, since a newer Playwright may need a
+newer Chromium.
+
+To remove it, run `uv tool uninstall thrifty-search` (or
+`pipx uninstall thrifty-search`); this keeps the files in
+`~/.cache/thrifty-search`. `thrifty-search uninstall` does not remove a
+package you installed yourself, and says so. `thrifty-search --version` shows
+what is installed. The server speaks MCP over stdio, so your client starts it
+for you.
 
 If your shell cannot find `thrifty-search`, run `uv tool update-shell` or
 `pipx ensurepath` and open a new terminal.
@@ -37,10 +47,12 @@ may not see your shell's `PATH`, so in their config files replace
 **Claude Code**
 
 ```sh
-claude mcp add thrifty-search -- thrifty-search
+claude mcp add --scope user thrifty-search -- thrifty-search
 ```
 
-To pass a key, add `--env SERPER_API_KEY="$SERPER_API_KEY"` before the `--`.
+`--scope user` makes it available in every project, not only the current
+folder. To pass a key, add `--env SERPER_API_KEY="$SERPER_API_KEY"` before the
+`--`.
 
 **Claude Desktop** (`claude_desktop_config.json`, opened from Settings,
 Developer) and **Cursor** (`~/.cursor/mcp.json`, or `.cursor/mcp.json` in a

@@ -39,10 +39,21 @@ Nothing has been released yet.
   saving. Run `./setup.sh` again to update the `CLAUDE.md` note.
 - `meta.savings` on `web_search` and full `product_search` replies: the
   per-call token estimate against the usage report's browsing baseline.
-- MCP directory manifests (`server.json`, `smithery.yaml`, `glama.json`),
-  ready for submission.
+- MCP directory manifests (`server.json`, `glama.json`). `server.json` names
+  no package until there is one on PyPI.
+- `thrifty-search --version`.
+- A release workflow for PyPI Trusted Publishing, run only by publishing a
+  GitHub release; steps in `docs/publishing.md`.
+- `scripts/record_demo.sh` and `docs/demo.md`, to record the README demo.
 
 ### Fixed
+
+- `./setup.sh` with pipx passes a Python 3.11 or newer interpreter, so it works
+  when pipx itself runs on an older one.
+- The documented `claude mcp add` uses `--scope user`, and the documented
+  manual update keeps the browser extra.
+- `thrifty-search uninstall` says that a manually installed package stays.
+- README links are absolute, so they also work on PyPI.
 
 - News questions with a month and year, extra words, or worded as "did X
   respond to Y" or "what did X say about Y" now get headlines; when none

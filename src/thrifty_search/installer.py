@@ -189,12 +189,34 @@ def is_installed(tool: str) -> bool:
     return any(line.split()[:1] == [NAME] for line in listing.splitlines())
 
 
-def install_package(tool: str, repo: Path) -> None:
+def python_for_pipx() -> str:
+    """A 3.11+ interpreter: pipx otherwise uses the Python it runs on, which
+    may be older than the package allows."""
+    names = ("python3", "python3.14", "python3.13", "python3.12",
+             "python3.11")
+    for path in (sys.executable, *map(shutil.which, names)):
+        if not path:
+            continue
+        try:
+            done = subprocess.run(
+                [path, "-c", "import sys; sys.exit(sys.version_info < (3, 11))"],
+                capture_output=True, check=False)
+        except OSError:
+            continue
+        if not done.returncode:
+            return path
+    raise SetupError("pipx needs Python 3.11 or newer and none was found on "
+                     "PATH. Install it, or install uv, then run this again; "
+                     "nothing was changed.")
+
+
+def install_package(tool: str, repo: Path, python: str | None = None) -> None:
     if tool == "uv":
         run("uv", "tool", "install", "--force", "--reinstall",
             "--python", ">=3.11", f"{repo}[browser]")
     else:
-        run("pipx", "install", "--force", f"{repo}[browser]")
+        run("pipx", "install", "--force", "--python",
+            python or python_for_pipx(), f"{repo}[browser]")
 
 
 def install_browser(command: str) -> bool:
@@ -292,6 +314,7 @@ def install(args: argparse.Namespace, repo: Path) -> int:
         raise SetupError("the `claude` command was not found. Install Claude "
                          "Code first; nothing was changed.")
     tool = package_tool()
+    python = python_for_pipx() if tool == "pipx" else None
     command = str(bin_dir(tool) / NAME)
     denied = DENY in settings.get("permissions", {}).get("deny", [])
     others, overridden = other_search_servers()
@@ -328,7 +351,7 @@ def install(args: argparse.Namespace, repo: Path) -> int:
         env[KEY] = key
 
     had_package = is_installed(tool)
-    install_package(tool, repo)
+    install_package(tool, repo, python)
     if not Path(command).exists():
         raise SetupError(f"{command} is missing after the install")
 
@@ -393,6 +416,10 @@ def uninstall(args: argparse.Namespace) -> int:
         why = (f"{tool} was not found" if tool else
                "it was installed before setup")
         print(f"Note: the {NAME} package stays installed because {why}.")
+    else:
+        print(f"Note: the {NAME} package is not removed, because there is no "
+              "record that setup installed it. If you installed it yourself, "
+              f"run `uv tool uninstall {NAME}` or `pipx uninstall {NAME}`.")
     # settings the server was registered with say where its data is
     env = (entry.get("env") or {}) if is_ours(entry) else {}
     history, links = localdata.find({**env, **os.environ})

@@ -16,6 +16,9 @@ A request to `web_search` goes `server.py` to `fallback.py` (time budget) to
 `hybrid.py` and `shopping.py`. `read_page` is `readpage.py`, with
 `pagebrowser.py`, `egress.py` and `pagecontent.py`.
 
+Releasing and directory listings: [publishing.md](publishing.md). Recording
+the demo: [demo.md](demo.md).
+
 ## Tests
 
 ```sh
