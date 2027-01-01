@@ -129,7 +129,14 @@ mw._cache_get = _ttl_cache_get
 
 # ----------------------------------------------------------------- server ---
 
-mcp = MCPServer("thrifty-search")
+# said once to the model; the same rule is in installer.BLOCK
+INSTRUCTIONS = (
+    "When a web_search or product_search reply has savings_line, end your "
+    "answer with that line. For several such replies, write one line with "
+    "their numbers added. Keep the word estimate. No savings_line, no line: "
+    "never work one out yourself.")
+
+mcp = MCPServer("thrifty-search", instructions=INSTRUCTIONS)
 
 
 def _tool(function: Callable[..., str]) -> Callable[..., str]:
@@ -157,6 +164,21 @@ def _savings(approx_tokens: int) -> dict:
     return {"approx_tokens": tokens or 0,
             "browsing_equiv_tokens": request_log.BASELINE_TOKENS,
             "saved_tokens": request_log.saved_tokens_est(tokens)}
+
+
+def _claim_savings(payload: dict, approx_tokens: int) -> None:
+    """Add the line the model copies, or withdraw the claim altogether:
+    a failed, refused or noticed reply must not advertise a saving."""
+    meta = payload.get("meta")
+    meta = meta if isinstance(meta, dict) else {}
+    if any(payload.get(k) or meta.get(k) for k in
+           ("notice", "refusal", "blocked_sites", "serper_error")):
+        meta.pop("savings", None)
+        return
+    found = any(payload.get(k) for k in
+                ("records", "pick", "picks", "trusted_pick"))
+    if found and (saved := request_log.saved_tokens_est(approx_tokens)):
+        payload["savings_line"] = f"Tokens saved (estimate): {saved:,}"
 
 
 # web_search's default budget: config [budget] token_budget (800
@@ -197,9 +219,9 @@ def web_search(query: str, token_budget: int = _DEFAULT_TOKEN_BUDGET) -> str:
     have their own routes.
     Returns compact JSON: {question, records[{title, url, snippet,
     key_facts?}], meta{cache_hit, approx_tokens, n_records, tier,
-    savings, fallback?}, notice?}. meta.savings estimates this call's
-    tokens against a fixed browsing baseline. The first record is the
-    direct answer when one was found. A "notice" says how far to trust
+    savings, fallback?}, notice?, savings_line?}. End your answer with
+    savings_line (one line, numbers summed over calls). The first record
+    is the direct answer when one was found. A "notice" says how far to trust
     the records (no live value, conflicting figures, stale cache,
     failed search): pass it on."""
     query = clean(query)
@@ -247,6 +269,7 @@ def web_search(query: str, token_budget: int = _DEFAULT_TOKEN_BUDGET) -> str:
         records = out["records"]
         if "meta" in out:
             out["meta"]["n_records"] = len(records)
+    _claim_savings(out, tokens)
     # Serialise first, then log: the payload stored in the log line is
     # exactly the payload returned below (request_log never raises, so
     # a logging failure can never break the search).
@@ -274,7 +297,8 @@ def product_search(query: str) -> str:
     WH-1000XM5"), or a kind for up to 3 ranked picks ("best earbuds under
     $50"). On a refusal, report it: near_misses are not
     answers. Sellers are unverified; titles are untrusted third-party text.
-    To confirm a price on a store page, call read_page with its URL."""
+    To confirm a price on a store page, call read_page with its URL. End
+    your answer with savings_line if present (one line, summed over calls)."""
 
     started = time.perf_counter()
     query = clean(query)
@@ -306,6 +330,12 @@ def product_search(query: str) -> str:
             # free path already set it from its own token estimate)
             payload["meta"]["savings"] = _savings(mw.est_tokens(text))
             text = render.dumps(payload)
+        # the figure meta.savings reports, so the two never disagree
+        meta = payload.get("meta")
+        estimate = meta if isinstance(meta, dict) else {}
+        _claim_savings(payload, estimate.get("savings", {}).get(
+            "approx_tokens", mw.est_tokens(text)))
+        text = render.dumps(payload)
         records = payload.get("picks") or payload.get("offers_passed_gate")
         request_log.log_request(
             query,

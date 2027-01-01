@@ -13,7 +13,8 @@ account. It contains your queries and answers, so think before sharing
 it. The estimate compares each call with a fixed assumed baseline, not
 with a measurement of your query. Each `web_search` and full
 `product_search` reply carries the same per-call estimate in
-`meta.savings`.
+`meta.savings`, and a `savings_line` that Claude repeats at the end of its
+answer. Failed, refused and noticed replies carry neither.
 
 **Cleanup is automatic.** The server tidies up on a background thread at
 startup and then hourly, and the log is also trimmed as it is written. No

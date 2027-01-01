@@ -51,11 +51,14 @@ connection, so only the name lookup is checked.
 `web_search("latest python version")`
 
 ```json
-{"question":"latest python version","records":[{"title":"Latest Python version","url":"https://endoflife.date/python","snippet":"Latest Python: 3.15.3 (released 2026-12-08).","key_facts":"Other recent release lines: 3.14.11, 3.13.18, 3.12.16. Source: endoflife.date (community maintained)."}],"meta":{"cache_hit":false,"approx_tokens":61,"n_records":1,"tier":"core","savings":{"approx_tokens":61,"browsing_equiv_tokens":8591,"saved_tokens":8530}}}
+{"question":"latest python version","records":[{"title":"Latest Python version","url":"https://endoflife.date/python","snippet":"Latest Python: 3.15.3 (released 2026-12-08).","key_facts":"Other recent release lines: 3.14.11, 3.13.18, 3.12.16. Source: endoflife.date (community maintained)."}],"meta":{"cache_hit":false,"approx_tokens":61,"n_records":1,"tier":"core","savings":{"approx_tokens":61,"browsing_equiv_tokens":8591,"saved_tokens":8530}},"savings_line":"Tokens saved (estimate): 8,530"}
 ```
 
 Token counts are estimates (characters / 4). `meta.savings` is the
 per-call estimate against the fixed browsing baseline the
-[usage report](usage-report.md) totals by day. Without a search key, a
+[usage report](usage-report.md) totals by day. `savings_line` is the same
+figure as a ready-made line that Claude is told to end its answer with, adding
+the numbers when it made several searches. A failed search, a refusal or a
+reply with a notice carries neither. Without a search key, a
 reply with the default budget may use up to about 1,500 tokens, because
 nothing else checks the answer.

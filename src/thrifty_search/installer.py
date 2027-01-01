@@ -39,6 +39,9 @@ To confirm a price or detail on a store page, call
 `mcp__thrifty-search__read_page` with its URL and your question. If it says
 blocked, disallowed, empty or error, say the page could not be checked.
 The built-in WebSearch is turned off.
+When a reply from either search tool has `savings_line`, end your answer with
+that line; with several, write one line with their numbers added. Keep the
+word estimate. No `savings_line`, no line: never work one out yourself.
 {END}
 """
 

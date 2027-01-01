@@ -73,6 +73,19 @@ class TestWebSearch(OfflineTest):
                            savings["approx_tokens"])
         check_consistent(savings)
 
+    def test_line_copies_the_saved_figure(self):
+        self.answer_with(found([record()]))
+        out = json.loads(server.web_search(QUESTION))
+        saved = out["meta"]["savings"]["saved_tokens"]
+        self.assertEqual(out["savings_line"],
+                         f"Tokens saved (estimate): {saved:,}")
+
+    def test_no_claim_with_a_notice(self):
+        self.answer_with({**found([record()]), "notice": "Stale."})
+        out = json.loads(server.web_search(QUESTION))
+        self.assertNotIn("savings_line", out)
+        self.assertNotIn("savings", out["meta"])
+
     def test_failed_search_has_no_meta_and_does_not_crash(self):
         self.answer_with({"question": QUESTION, "cache_hit": False,
                           "payload": {"question": QUESTION, "records": []},
@@ -83,6 +96,7 @@ class TestWebSearch(OfflineTest):
         out = json.loads(server.web_search(QUESTION))
         self.assertEqual(out["records"], [])
         self.assertNotIn("meta", out)
+        self.assertNotIn("savings_line", out)
 
 
 class TestProductSearch(OfflineTest):
@@ -91,19 +105,29 @@ class TestProductSearch(OfflineTest):
         self.intake = self.patch(
             server.H, "_intake", mock.Mock(return_value=([], {})))
 
-    def test_savings_on_the_full_free_payload(self):
+    def test_full_refusal_claims_no_saving(self):
         with mock.patch.dict(os.environ,
                              {"THRIFTY_SEARCH_PRODUCT_DETAIL": "1"}):
             out = json.loads(server.product_search("Sony WH-1000XM5"))
-        savings = out["meta"]["savings"]
-        self.assertEqual(savings["approx_tokens"],
-                         out["meta"]["approx_tokens"])
-        check_consistent(savings)
+        self.assertTrue(out["refusal"])
+        self.assertNotIn("savings", out["meta"])
+        self.assertNotIn("savings_line", out)
 
     def test_compact_refusal_has_no_meta_and_does_not_crash(self):
         out = json.loads(server.product_search("Sony WH-1000XM5"))
         self.assertTrue(out["refusal"].startswith("REFUSAL:"))
         self.assertNotIn("meta", out)
+        self.assertNotIn("savings_line", out)
+
+    def test_line_on_the_compact_reply(self):
+        with mock.patch.dict(os.environ,
+                             {"SERPER_API_KEY": "fake-serper-key"}):
+            self.fake_post(response(P.SHOPPING_URL, data={"shopping": [
+                {"price": "$300.00", "source": "Target",
+                 "title": "Sony WH-1000XM5 Headphones"}]}))
+            out = json.loads(server.product_search("Sony WH-1000XM5"))
+        self.assertRegex(out["savings_line"],
+                         r"^Tokens saved \(estimate\): [\d,]+$")
 
     def test_savings_on_the_serper_payload(self):
         env = {"SERPER_API_KEY": "fake-serper-key",
@@ -116,6 +140,7 @@ class TestProductSearch(OfflineTest):
         self.assertEqual(out["source"], "serper_shopping")
         check_consistent(out["meta"]["savings"])
         self.assertGreater(out["meta"]["savings"]["approx_tokens"], 0)
+        self.assertIn("savings_line", out)
 
 
 if __name__ == "__main__":

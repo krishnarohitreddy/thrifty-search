@@ -34,6 +34,9 @@ Nothing has been released yet.
 - Product price checks and rating-based picks with explicit refusals.
 - Optional Pro tier and LLM query planner.
 - Documentation, contribution guidelines, CI and `py.typed`.
+- Claude ends its answer with one `Tokens saved (estimate)` line, copied from
+  `savings_line` in search replies. Failed, refused and noticed replies claim no
+  saving. Run `./setup.sh` again to update the `CLAUDE.md` note.
 - `meta.savings` on `web_search` and full `product_search` replies: the
   per-call token estimate against the usage report's browsing baseline.
 - MCP directory manifests (`server.json`, `smithery.yaml`, `glama.json`),
