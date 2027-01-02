@@ -5,7 +5,7 @@ Every web_search and product_search call appends one JSON line:
 
     {timestamp, tool, query, planner_mode, planner_ms, records_returned,
      approx_tokens, cache_hit, latency_ms, browsing_tokens, saved_tokens_est,
-     fallback, response}
+     fallback, response, trace}
 
 `tool` names the MCP tool; lines written before it existed are web_search.
 
@@ -13,6 +13,9 @@ Every web_search and product_search call appends one JSON line:
 ({question, records, meta}) so the observability board can show, per
 call, precisely what the caller got back. Older log lines written
 before this field existed simply have no `response` key.
+
+`trace` is how the search went, step by step (see trace.py); null or
+missing when nothing recorded one.
 
 browsing_tokens is the text of the top pages the call itself opened, as
 estimated tokens: what reading them in full would have cost. It is null
@@ -47,7 +50,7 @@ from .cleantext import clean
 ENTRY_KEYS = ("timestamp", "tool", "query", "planner_mode", "planner_ms",
               "records_returned", "approx_tokens", "cache_hit",
               "latency_ms", "browsing_tokens", "saved_tokens_est",
-              "fallback", "response")
+              "fallback", "response", "trace")
 
 
 def log_path() -> Path:
@@ -72,7 +75,7 @@ def make_entry(query, planner_mode=None, planner_ms=None,
                records_returned=0, approx_tokens=0, cache_hit=False,
                latency_ms=None, timestamp=None, response=None,
                fallback=None, tool="web_search",
-               browsing_tokens=None) -> dict:
+               browsing_tokens=None, trace=None) -> dict:
     """Build one log line's dict, in ENTRY_KEYS order.
 
     `response` is the exact payload returned to the caller for this
@@ -96,6 +99,7 @@ def make_entry(query, planner_mode=None, planner_ms=None,
                                              browsing_tokens),
         "fallback": fallback,
         "response": log_retention.cap_response(response),
+        "trace": trace,
     }
 
 
@@ -119,7 +123,7 @@ def log_request(query, planner_mode=None, planner_ms=None,
                 records_returned=0, approx_tokens=0, cache_hit=False,
                 latency_ms=None, path=None, response=None,
                 fallback=None, tool="web_search",
-                browsing_tokens=None) -> bool:
+                browsing_tokens=None, trace=None) -> bool:
     """Build + append one entry. Never raises."""
     try:
         entry = make_entry(query, planner_mode=planner_mode,
@@ -128,7 +132,8 @@ def log_request(query, planner_mode=None, planner_ms=None,
                            approx_tokens=approx_tokens,
                            cache_hit=cache_hit, latency_ms=latency_ms,
                            response=response, fallback=fallback,
-                           tool=tool, browsing_tokens=browsing_tokens)
+                           tool=tool, browsing_tokens=browsing_tokens,
+                           trace=trace)
         return append_entry(entry, path=path)
     except Exception:
         return False

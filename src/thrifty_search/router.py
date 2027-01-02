@@ -18,6 +18,7 @@ from . import intents
 from . import live
 from . import middleware as mw
 from . import news
+from . import trace
 from . import verticals
 from . import weather
 from . import yearly_limits
@@ -54,17 +55,31 @@ def answer(question: str) -> dict[str, Any]:
             found = route(question)
         except Exception as e:  # a broken route must not fail the call
             logger.warning("live route failed: %s: %s", type(e).__name__, e)
+            trace.step("search", "live route", kept=0,
+                       error=trace.error_name(e))
             continue
         if found is None:
             continue
         if "unmatched" in found:
             unmatched = found["unmatched"]
+            trace.step("search", "live route", kept=0, error="nothing_current")
             continue
+        _traced(found)
         return _noted(found, unmatched)
     # a day-old cached page is wrong for "weather today"
     res = mw.run(question,
                  use_cache=not (unmatched or is_volatile(question)))
     return _noted(res, unmatched)
+
+
+def _traced(found: dict[str, Any]) -> None:
+    """Record a live route's answer, or that it knows there is none."""
+    kept = len((found.get("payload") or {}).get("records") or [])
+    trace.step("search", str(found.get("primary_engine") or "live route"),
+               kept=kept, ms=(found.get("timings") or {}).get("total_ms"),
+               cached=bool(found.get("cache_hit")))
+    if not kept:
+        trace.decide("search", "no_live_value")
 
 
 def _noted(res: dict[str, Any], notice: str) -> dict[str, Any]:

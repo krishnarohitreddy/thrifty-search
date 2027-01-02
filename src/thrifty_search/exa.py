@@ -9,6 +9,8 @@ from __future__ import annotations
 
 import httpx
 
+from . import trace
+
 EXA_URL = "https://api.exa.ai/search"
 TIMEOUT = 5.0
 SNIPPET_CHARS = 600
@@ -36,6 +38,7 @@ def parse_exa_response(data: object, n: int = 6) -> list[dict[str, str]]:
     return out
 
 
+@trace.searches("exa")
 def search_exa(query: str, api_key: str, n: int = 6) -> list[dict[str, str]]:
     """One Exa search. Raises on HTTP or transport errors."""
     r = httpx.post(EXA_URL,

@@ -9,6 +9,8 @@ from __future__ import annotations
 
 import httpx
 
+from . import trace
+
 TAVILY_URL = "https://api.tavily.com/search"
 TIMEOUT = 5.0
 SNIPPET_CHARS = 600
@@ -32,6 +34,7 @@ def parse_tavily_response(data: object, n: int = 6) -> list[dict[str, str]]:
     return out
 
 
+@trace.searches("tavily")
 def search_tavily(query: str, api_key: str, n: int = 6) -> list[dict[str, str]]:
     """One Tavily search. Raises on HTTP or transport errors."""
     r = httpx.post(TAVILY_URL, json={"query": query, "max_results": n},

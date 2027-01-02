@@ -65,6 +65,7 @@ rotation off unless `THRIFTY_SEARCH_ROTATION=1`.
 | `THRIFTY_SEARCH_LOG` | `requests.jsonl` in the state directory | Request log |
 | `THRIFTY_SEARCH_LOG_MAX_DAYS` | `30` | Days of history kept in the request log |
 | `THRIFTY_SEARCH_LOG_MAX_MB` | `5` | Size limit of the request log |
+| `THRIFTY_SEARCH_TRACE` | `full` | `counts` (or `0`) keeps queries and addresses out of each call's [trace](usage-report.md#how-a-search-went) |
 | `THRIFTY_SEARCH_CACHE_MAX_DAYS` | `7` | Age at which cache entries are deleted |
 | `THRIFTY_SEARCH_CACHE_MAX_MB` | `100` | Size limit of the cache |
 | `XDG_DATA_HOME` | `~/.local/share` | Base of the `read_page` browser directory |

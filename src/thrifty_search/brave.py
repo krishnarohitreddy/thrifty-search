@@ -13,6 +13,8 @@ same as search_bing / the Wikipedia searches in middleware.py.
 """
 import httpx
 
+from . import trace
+
 BRAVE_URL = "https://api.search.brave.com/res/v1/web/search"
 TIMEOUT = 12.0
 
@@ -41,6 +43,7 @@ def parse_brave_response(data: dict, n: int = 6) -> list[dict]:
     return out
 
 
+@trace.searches("brave")
 def search_brave(query: str, api_key: str, n: int = 6,
                  client=None) -> list[dict]:
     """One Brave web search. Raises on HTTP/transport errors — the

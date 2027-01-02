@@ -54,6 +54,7 @@ from . import safefetch as _safefetch
 from . import serper as _serper
 from . import tavily as _tavily
 from . import tiers as _tiers
+from . import trace as _trace
 from .cleantext import clean as _clean
 
 logger = logging.getLogger(__name__)
@@ -124,11 +125,17 @@ def _decode_bing_url(href: str) -> str:
 
 
 def search_bing(query: str, n: int = 6) -> list[dict]:
-    r = httpx.get("https://www.bing.com/search",
-                  # without strict SafeSearch the scraped page returned porn
-                  # for "Berkshire Hathaway CEO"
-                  params={"q": query, "count": n, "adlt": "strict"},
-                  headers=UA, timeout=TIMEOUT)
+    started = time.perf_counter()
+    try:
+        r = httpx.get("https://www.bing.com/search",
+                      # without strict SafeSearch the scraped page returned
+                      # porn for "Berkshire Hathaway CEO"
+                      params={"q": query, "count": n, "adlt": "strict"},
+                      headers=UA, timeout=TIMEOUT)
+    except Exception as e:
+        _trace.searched("bing", query, started=started,
+                        error=_trace.error_name(e))
+        raise
     soup = BeautifulSoup(r.text, "html.parser")
     out = []
     for li in soup.select("li.b_algo")[:n]:
@@ -139,6 +146,9 @@ def search_bing(query: str, n: int = 6) -> list[dict]:
         out.append({"title": a.get_text(" ", strip=True),
                     "url": _decode_bing_url(a.get("href", "")),
                     "snippet": snip.get_text(" ", strip=True) if snip else ""})
+    _trace.searched("bing", query, out, started=started,
+                    error="" if r.status_code == 200
+                    else f"HTTP {r.status_code}")
     return out
 
 
@@ -153,6 +163,10 @@ _WIKI_FAIL_LIMIT = 6        # consecutive 429s that trip the breaker
 _WIKI_COOLDOWN = 90.0       # seconds of Bing-only service per trip
 
 
+class Paused(RuntimeError):
+    """The circuit breaker is open: no request was made."""
+
+
 class _Throttled:
     """Synthetic 429 returned while the circuit breaker is open, so
     callers take their normal failure path without any network call."""
@@ -160,7 +174,7 @@ class _Throttled:
     headers: dict = {}
 
     def raise_for_status(self):
-        raise RuntimeError("wikimedia circuit breaker open")
+        raise Paused("wikimedia circuit breaker open")
 
     def json(self):
         return {}
@@ -390,8 +404,10 @@ def _bing_cached(query: str) -> list[dict]:
     key = "bing:" + query
     hit = _cache_get("sq", key)
     if hit is not None:
+        _trace.searched("bing", query, hit, cached=True)
         return hit
     if not _engine_gate("bing"):
+        _trace.searched("bing", query, error="paused")
         return []
     try:
         res = search_bing(query)
@@ -410,6 +426,7 @@ def _wiki_primary(query: str) -> list[dict]:
     if _cache_get("sq", "wiki:" + query) is not None:
         return _wiki_cached(query)
     if not _engine_gate("wiki"):
+        _trace.searched("wikipedia", query, error="paused")
         return []
     res = _wiki_cached(query)
     _engine_note("wiki", "ok" if res else "empty")
@@ -426,12 +443,14 @@ def _brave_cached(query: str) -> list[dict]:
     key = "brave:" + query
     hit = _cache_get("sq", key)
     if hit is not None:
+        _trace.searched("brave", query, hit, cached=True)
         return hit
     api_key = _config.brave_api_key()
     if not _config.source_enabled("brave") or not api_key:
         return []
     _ensure_engine("brave")
     if not _engine_gate("brave"):
+        _trace.searched("brave", query, error="paused")
         return []
     try:
         res = _brave.search_brave(query, api_key)
@@ -451,8 +470,10 @@ def _keyed_cached(name: str, query: str) -> list[dict]:
     key = f"{name}:{query}"
     hit = _cache_get("sq", key)
     if hit is not None:
+        _trace.searched(name, query, hit, cached=True)
         return hit
     if not _engine_gate(name):
+        _trace.searched(name, query, error="paused")
         return []
     search_fn, api_key = {
         "serper": (_serper.search_serper, _config.serper_api_key),
@@ -491,6 +512,7 @@ def _keyed_sources(primary: str | None) -> list[str]:
     return names
 
 
+@_trace.searches("wikipedia titles")
 def search_wikipedia(query: str, n: int = 4) -> list[dict]:
     r = _wiki_get({"action": "opensearch", "search": query,
                    "limit": n, "format": "json"})
@@ -508,13 +530,16 @@ def search(query: str, n: int = 6) -> list[dict]:
     call (False while the engine's breaker is open); with both
     sources on (the default) and the gate open this is exactly the
     historical behaviour."""
-    if _config.source_enabled("bing") and _engine_gate("bing"):
-        try:
-            res = search_bing(query, n)
-            if res:
-                return res
-        except Exception:
-            pass
+    if _config.source_enabled("bing"):
+        if _engine_gate("bing"):
+            try:
+                res = search_bing(query, n)
+                if res:
+                    return res
+            except Exception:
+                pass
+        else:
+            _trace.searched("bing", query, error="paused")
     if not _config.source_enabled("wiki"):
         return []
     try:
@@ -561,13 +586,22 @@ def fetch_extract(url: str, max_chars: int = 6000) -> str:
     snippet survived for those records."""
     headers = WIKI_UA if ("wikipedia.org" in url
                           or "wikimedia.org" in url) else UA
+    started = time.perf_counter()
+    text = error = ""
     try:
         page = _safefetch.fetch(url, headers, TIMEOUT)
         # an error page's text is not the article
-        return extract_text(page.text)[:max_chars] if page.status == 200 \
-            else ""
-    except Exception:
-        return ""
+        if page.status == 200:
+            text = extract_text(page.text)[:max_chars]
+            error = ("no_text" if not text else
+                     "bot_check" if _looks_blocked(text) else "")
+        else:
+            error = f"HTTP {page.status}"
+    except Exception as e:
+        error = _trace.error_name(e)
+    _trace.step("fetch", "page", url=url, kept=int(not error),
+                tokens=len(text) // 4, started=started, error=error)
+    return text
 
 
 def extract_text(markup: str) -> str:
@@ -629,6 +663,8 @@ def _cache_put(kind: str, key: str, value) -> None:
 def _search_cached(query: str) -> list[dict]:
     hit = _cache_get("sq", query)
     if hit is not None:
+        # Bing, or the Wikipedia titles search() tried after it
+        _trace.searched("web", query, hit, cached=True)
         return hit
     res = search(query)
     _cache_put("sq", query, res)
@@ -654,6 +690,7 @@ def search_wikipedia_titles(query: str, n: int = 3) -> list[dict]:
             for t, d, u in zip(titles, descs, urls) if u]
 
 
+@_trace.searches("wikipedia")
 def search_wikipedia_intros(query: str, n: int = 4) -> list[dict]:
     """Full-text search that returns each hit's lead section, in ONE request.
 
@@ -691,6 +728,7 @@ def _wiki_cached(query: str) -> list[dict]:
     key = "wiki:" + query
     hit = _cache_get("sq", key)
     if hit is not None:
+        _trace.searched("wikipedia", query, hit, cached=True)
         return hit
     try:
         res = search_wikipedia_intros(
@@ -749,6 +787,7 @@ def _prefetch_extracts(titles: list[str]) -> None:
                if _cache_get("sq", "extract:" + t) is None]
     if len(missing) < 2:
         return
+    started = time.perf_counter()
     found: dict = {}
     try:
         r = _wiki_get({"action": "query", "prop": "extracts",
@@ -765,7 +804,11 @@ def _prefetch_extracts(titles: list[str]) -> None:
     except Exception as e:
         logger.warning("Wikipedia extracts failed: %s: %s",
                        type(e).__name__, e)
+        _trace.step("fetch", "wikipedia leads", seen=len(missing), kept=0,
+                    started=started, error=_trace.error_name(e))
         return
+    _trace.step("fetch", "wikipedia leads", seen=len(missing),
+                kept=len(found), started=started)
     for title in missing:
         _cache_put("sq", "extract:" + title, found.get(title, ""))
 
@@ -812,6 +855,7 @@ def _enforce_budget(payload: dict) -> None:
     MAXIMUM count (lowest priority within it), so sub counts stay
     balanced and no sub reaches zero while another holds more."""
     records = payload["records"]
+    seen, tokens_in = len(records), est_tokens(json.dumps(payload))
     while est_tokens(json.dumps(payload)) > TOKEN_BUDGET \
             and len(records) > 1:
         counts: dict = {}
@@ -829,6 +873,11 @@ def _enforce_budget(payload: dict) -> None:
             last["snippet"] = last["snippet"][:60]
         else:
             break
+    tokens = est_tokens(json.dumps(payload))
+    if tokens < tokens_in:
+        _trace.step("filter", "token budget", seen=seen, kept=len(records),
+                    drops={"over_budget": seen - len(records)},
+                    tokens_in=tokens_in, tokens=tokens)
 
 
 def _weak_subs(subs, per_sub, records) -> list:
@@ -869,10 +918,11 @@ def _search_all(query: str, fact: bool, primary: str = None,
         return res
     ex = ThreadPoolExecutor(max_workers=len(names) + 1)
     try:
-        futures = [ex.submit(_brave_cached if name == "brave"
-                             else lambda q, n=name: _keyed_cached(n, q), query)
+        futures = [ex.submit(_trace.carry(
+                                 _brave_cached if name == "brave" else
+                                 lambda q, n=name: _keyed_cached(n, q)), query)
                    for name in names]
-        free = ex.submit(_search_free, query, fact, primary)
+        free = ex.submit(_trace.carry(_search_free), query, fact, primary)
         for future in (*futures, free):
             future.add_done_callback(arrived)
         found, seen = [], set()
@@ -883,6 +933,8 @@ def _search_all(query: str, fact: bool, primary: str = None,
                     found.append(r)
         done, _ = wait([free], timeout=FREE_GRACE_S if found else None)
         pool = free.result() if done else []
+        if not done:
+            _trace.searched("free engines", query, error="too_slow")
     finally:
         ex.shutdown(wait=False)
     return found + [r for r in pool if r["url"] not in seen]
@@ -1012,6 +1064,10 @@ def _procedures_first(question: str, records: list[dict], steps: dict[str, str],
         _howto.is_social(r["url"]) and r["url"] not in read))
 
 
+def _flat(per_sub: list[list[dict]]) -> list[dict]:
+    return [r for results in per_sub for r in results]
+
+
 def _is_official(url: str) -> bool:
     return (urlparse(url).hostname or "").endswith(".gov")
 
@@ -1068,6 +1124,10 @@ def run(question: str, use_cache: bool = True) -> dict:
             # label them with the currently resolved tier
             hit.setdefault("tier", _tiers.current_tier())
             hit["timings"]["total_ms"] = round((time.perf_counter() - t0) * 1000, 1)
+            _trace.step("search", "saved answer", kept=hit.get("n_records"),
+                        ms=hit["timings"]["total_ms"], cached=True)
+            if hit.get("failed"):
+                _trace.decide("verify", "not_settled")
             return hit
     # rotation (round 6): alternate the primary engine per question
     primary = _pick_primary() if _ROTATION_ON else None
@@ -1098,6 +1158,8 @@ def _run_once(question: str, t0: float, primary: str = None) -> dict:
     plan_res = _planner.plan(question)
     subs = plan_res["sub_queries"]
     plan_ms = plan_res["planner_ms"]
+    _trace.step("plan", plan_res["mode"], queries=subs, kept=len(subs),
+                ms=plan_ms, error="llm_failed" if plan_res["error"] else "")
 
     # Intent-aware intake (extract.py) starts here: the question shape
     # decides whether the Wikipedia full-text supplement joins the
@@ -1123,17 +1185,18 @@ def _run_once(question: str, t0: float, primary: str = None) -> dict:
     # fan-out: all sub-query searches in parallel
     t = time.perf_counter()
     with ThreadPoolExecutor(max_workers=len(subs) + 1) as ex:
-        so_future = (ex.submit(_coding.stackoverflow_records, question)
+        so_future = (ex.submit(_trace.carry(_coding.stackoverflow_records),
+                               question)
                      if is_coding
                      and _config.route_enabled("stackoverflow") else None)
         # Wikipedia supplements the first three sub-queries only (all of
         # them for office holders, whose names sit deep): asking about
         # every one draws 429s, which cost more time than they help
         per_sub = list(ex.map(
-            lambda i_s: _search_all(
+            _trace.carry(lambda i_s: _search_all(
                 i_s[1], (not lean and shape["fact"]
                          and (i_s[0] < 3 or shape["role"])),
-                primary, sink), enumerate(subs)))
+                primary, sink)), enumerate(subs)))
         so_records = so_future.result() if so_future else []
     keywords = _relevance.terms(_planner.keyword_sub(question))
     if not so_records and subs and _pool_is_junk(keywords, per_sub):
@@ -1145,18 +1208,22 @@ def _run_once(question: str, t0: float, primary: str = None) -> dict:
         if sink is not None:
             sink.extend({**r, "sub_query": question} for r in found)
         per_sub[0] = per_sub[0] + found
+        pooled = _flat(per_sub)
         per_sub = [_keyless.on_topic(question, per_sub[0])] + [
             [r for r in _keyless.on_topic(question, results + found)
              if r not in found] for results in per_sub[1:]]
+        _trace.filtered("relevance", "off_topic", pooled, _flat(per_sub))
     if intent == "yearly" and per_sub:
         # the official page is often outranked by last year's summaries
         per_sub[0] = per_sub[0] + _search_all(f"{question} site:.gov",
                                               False, primary)
     if no_wiki:
         # encyclopedia text only when there is nothing else at all
+        pooled = _flat(per_sub)
         per_sub = [[r for r in results if r.get("direct")
                     or "wikipedia.org" not in r["url"]] or results
                    for results in per_sub]
+        _trace.filtered("relevance", "encyclopedia", pooled, _flat(per_sub))
     search_ms = (time.perf_counter() - t) * 1000
 
     # which engines actually contributed to each sub-query's pool
@@ -1220,6 +1287,7 @@ def _run_once(question: str, t0: float, primary: str = None) -> dict:
             # many how-to sites refuse readers, so try further down
             if i < (5 if how_to else 3) and len(fetch_targets) < 10:
                 fetch_targets.append(rec)
+    _trace.filtered("ranking", "ranked_low", _flat(per_sub), records)
 
     def _fetch_text(args):
         """(lead_extract, page_text) for a fetch target. Wikipedia
@@ -1326,13 +1394,18 @@ def _run_once(question: str, t0: float, primary: str = None) -> dict:
     ex = ThreadPoolExecutor(max_workers=len(fetch_targets) + 1)
     try:
         if not is_coding:
-            wait([ex.submit(_prefetch_extracts,
+            wait([ex.submit(_trace.carry(_prefetch_extracts),
                             [title for rec in fetch_targets[:5]
                              if (title := _wiki_title(rec["url"]))])],
                  timeout=time_left())
-        futures = [ex.submit(_fetch_text, (rec, i < 5 and not is_coding))
+        futures = [ex.submit(_trace.carry(_fetch_text),
+                             (rec, i < 5 and not is_coding))
                    for i, rec in enumerate(fetch_targets)]
         done, late = wait(futures, timeout=time_left())
+        for rec, future in zip(fetch_targets, futures):
+            if future in late:
+                _trace.step("fetch", "page", url=rec["url"], kept=0,
+                            error="too_slow")
         # a page that has not arrived leaves its record with the snippet
         texts = [f.result() if f in done else ("", "") for f in futures]
     finally:
@@ -1341,6 +1414,7 @@ def _run_once(question: str, t0: float, primary: str = None) -> dict:
                       "sub_query": rec["sub_query"], "lead": lead,
                       "page": page}
                      for rec, (lead, page) in zip(fetch_targets, texts)]
+    extract_started = time.perf_counter()
     for rec, (lead, page) in zip(fetch_targets, texts):
         if how_to:
             page = "\n".join(_howto.sentences(page))
@@ -1369,6 +1443,9 @@ def _run_once(question: str, t0: float, primary: str = None) -> dict:
             if kf and kf not in rec["snippet"]:
                 rec["key_facts"] = kf
     fetch_ms = (time.perf_counter() - t) * 1000
+    _trace.step("extract", "key facts", seen=len(records),
+                kept=sum(bool(r.get("key_facts")) for r in records),
+                started=extract_started)
 
     # global intent-aware ordering, so the token budget below sheds
     # demoted records first and keeps authoritative ones
@@ -1381,20 +1458,30 @@ def _run_once(question: str, t0: float, primary: str = None) -> dict:
                       (2.0 if _relevance.names_entity(question, r["title"])
                        else 0.0),
         reverse=True)
+    gathered = records
     records = _order_records(question, shape, records, keyed_order)
+    _trace.filtered("relevance", "weak_match", gathered, records)
     if how_to:
+        gathered = records
         records = _procedures_first(question, records, steps_by_url,
                                     full_snippets, read_urls)
+        _trace.filtered("how-to", "no_steps", gathered, records)
     if so_records:
         # an actual answer outranks any scraped page
         records = so_records + [r for r in records
                                 if r["url"] not in
                                 {s["url"] for s in so_records}]
 
-    found = bool(records)
+    found = len(records)
     records, notice = _answer_first(
         question, intent, records,
         {f["url"]: f"{f['lead']}\n{f['page']}" for f in fetched_texts})
+    if found and not records:
+        _trace.step("verify", "figures", seen=found, kept=0,
+                    drops={"not_settled": found})
+        _trace.decide("verify", "not_settled")
+    elif not found:
+        _trace.decide("filter" if any(per_sub) else "search", "no_results")
 
     # ---- LLM-assist stack (pro tier only; ported Dec 28, 2026
     # V1 query repair
@@ -1441,7 +1528,7 @@ def _run_once(question: str, t0: float, primary: str = None) -> dict:
                         with ThreadPoolExecutor(
                                 max_workers=len(new_targets)) as ex2:
                             texts2 = list(ex2.map(
-                                _fetch_text,
+                                _trace.carry(_fetch_text),
                                 [(rec, True) for rec in new_targets]))
                         for rec, (lead, page) in zip(new_targets, texts2):
                             fetched_texts.append(
@@ -1510,7 +1597,7 @@ def _run_once(question: str, t0: float, primary: str = None) -> dict:
         "notice": notice,
         "partial": bool(late),
         # there were records and none could be stood behind
-        "failed": found and not records,
+        "failed": bool(found and not records),
         "timings": {"plan_ms": round(plan_ms, 1),
                     "search_ms": round(search_ms, 1),
                     "fetch_extract_ms": round(fetch_ms, 1),

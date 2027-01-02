@@ -55,6 +55,7 @@ from urllib.parse import parse_qs, unquote, urlparse
 
 from . import middleware as mw
 from . import shopping
+from . import trace
 
 # ======================================================================
 # PART A — DETERMINISTIC STAGES (pure functions; unit-tested)
@@ -456,12 +457,14 @@ def _intake(sub_queries: list[str], spec: dict) -> tuple[list[dict], dict]:
         return res
 
     with ThreadPoolExecutor(max_workers=3) as ex:
-        shop_offers = [o for lst in ex.map(shop_with_retry, sub_queries)
+        shop_offers = [o for lst in ex.map(trace.carry(shop_with_retry),
+                                         sub_queries)
                        for o in lst]
     with ThreadPoolExecutor(max_workers=3) as ex:
         web_results = {sq: r for sq, r in
-                       zip(sub_queries, ex.map(lambda s: mw.search(s, 3),
-                                               sub_queries))}
+                       zip(sub_queries, ex.map(
+                           trace.carry(lambda s: mw.search(s, 3)),
+                           sub_queries))}
     search_ms = (time.perf_counter() - t) * 1000
 
     targets, seen = [], set()
@@ -475,7 +478,8 @@ def _intake(sub_queries: list[str], spec: dict) -> tuple[list[dict], dict]:
     if targets:
         with ThreadPoolExecutor(max_workers=len(targets)) as ex:
             texts = list(ex.map(
-                lambda r: mw.fetch_extract(r["url"], mw.BROWSED_PAGE_CHARS),
+                trace.carry(lambda r: mw.fetch_extract(
+                    r["url"], mw.BROWSED_PAGE_CHARS)),
                 targets))
         for r, full in zip(targets, texts):
             text = full[:PAGE_CHARS]

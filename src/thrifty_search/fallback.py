@@ -38,6 +38,7 @@ from . import relevance
 from . import router
 from . import scrape
 from . import serper
+from . import trace
 
 logger = logging.getLogger(__name__)
 
@@ -93,7 +94,7 @@ def _call_within(seconds: float, fn: Callable[[], T],
         except Exception as e:  # handed to the waiting thread
             outcome["error"] = e
 
-    thread = threading.Thread(target=work, daemon=True)
+    thread = threading.Thread(target=trace.carry(work), daemon=True)
     thread.start()
     thread.join(seconds)
     if thread.is_alive():
@@ -130,6 +131,7 @@ def _ddg_target(href: str) -> str:
     return href
 
 
+@trace.searches("duckduckgo")
 def _duckduckgo(question: str, timeout: float) -> list[Record]:
     response = httpx.get(DDG_URL, params={"q": question, "kp": "1"},
                          headers=mw.UA, timeout=timeout)
@@ -154,6 +156,7 @@ def _duckduckgo(question: str, timeout: float) -> list[Record]:
     return records[:BACKUP_MAX_RECORDS]
 
 
+@trace.searches("wikipedia")
 def _wikipedia(question: str, timeout: float) -> list[Record]:
     # not mw._wiki_get: a hung primary call may be holding its lock
     if time.monotonic() < mw._WIKI_DOWN_UNTIL[0]:
@@ -202,7 +205,8 @@ def _bing(question: str, timeout: float) -> list[Record]:
     scraped page answers badly."""
     forms = dict.fromkeys((question, " ".join(scrape.keywords(question))))
     with ThreadPoolExecutor(max_workers=len(forms)) as pool:
-        found = [r for results in pool.map(mw.search_bing, forms)
+        found = [r for results in pool.map(
+                     trace.carry(mw.search_bing), forms)
                  for r in results]
     # the caller keeps only the relevant ones, so none is cut off here
     return [record for r in found for record in _listed([r], question)]
@@ -269,12 +273,13 @@ def _backup_search(
             return [], f"{name}: {type(e).__name__}{said}"[:120]
         kept = [{**r, "sub_query": question} for r in found
                 if scrape.matches(question, r)]
+        trace.filtered(name, "off_topic", found, kept)
         if kept:
             return kept, ""
         return [], f"{name}: {'nothing relevant' if found else 'no results'}"
 
     with ThreadPoolExecutor(max_workers=len(sources)) as pool:
-        answers = list(pool.map(lambda s: ask(*s), sources))
+        answers = list(pool.map(trace.carry(lambda s: ask(*s)), sources))
     records: dict[str, Record] = {}
     used = None
     for (name, _), (found, _problem) in zip(sources, answers):
@@ -356,6 +361,7 @@ def _fall_back(question: str, reason: str, detail: str, started: float,
     if stale is not None:
         records, age_s = stale
         info.update(type="stale_cache", cache_age_s=age_s)
+        trace.step("search", "stale cache", kept=len(records), cached=True)
         engine = "stale-cache"
         notice = (f"STALE ({reason}): cached {_age_text(age_s)} ago, may be "
                   "out of date.")
@@ -377,6 +383,7 @@ def _fall_back(question: str, reason: str, detail: str, started: float,
         info.update(type="none", search_url=url)
         engine = "none"
         notice = f"SEARCH FAILED. Do not guess. {url}"
+        trace.decide("search", reason)
     res = live.result(question, records, mode="fallback", engine=engine,
                       cache_hit=stale is not None, started=started)
     res.update(fallback=info, notice=notice, failed=engine == "none")
@@ -407,6 +414,9 @@ def _rescue(question: str, res: dict[str, Any], started: float,
     if not info.get("pages_read"):
         res["notice"] = "May not answer the question; do not guess."
         return res
+    off_topic = len(res["payload"]["records"])
+    trace.step("filter", "relevance", seen=off_topic, kept=0,
+               drops={"off_topic": off_topic})
     info.update(type="backup_search", source=source)
     better = live.result(question, records, mode="fallback", engine=source,
                          cache_hit=False, started=started)
@@ -446,4 +456,5 @@ def answer(question: str) -> dict[str, Any]:
     except Exception as e:  # whatever broke, the caller still gets a reply
         logger.warning("search failed: %s: %s", type(e).__name__, e)
         reason, detail = "error", f"{type(e).__name__}: {e}"[:200]
+    trace.step("search", "normal search", kept=0, started=started, error=reason)
     return _fall_back(question, reason, detail, started, expires, partial)

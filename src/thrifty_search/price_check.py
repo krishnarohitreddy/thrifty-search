@@ -29,7 +29,7 @@ from . import config, handoff
 from . import middleware as mw
 from . import price_rules as rules
 from . import price_sellers as sellers
-from . import recommend
+from . import recommend, trace
 from .spec import CAP2_RE, CAP_RE, FILLER, SELLER_RE, cap_value
 
 SHOPPING_URL = "https://google.serper.dev/shopping"
@@ -189,12 +189,15 @@ def fetch_shopping(
     query: str, timeout: float = TIMEOUT
 ) -> tuple[dict[str, Any], bool]:
     """Raw Serper Shopping response for `query`, and whether it was cached."""
+    started = time.perf_counter()
     path = mw._cache_path(CACHE_KIND, query)
     try:
         fresh = time.time() - path.stat().st_mtime < config.cache_ttl("pq")
     except OSError:
         fresh = False
     if fresh and (hit := mw._cache_get(CACHE_KIND, query)) is not None:
+        trace.step("search", "google shopping", query=query,
+                   kept=len(hit.get("shopping") or []), cached=True)
         return hit, True
     try:
         reply = httpx.post(
@@ -216,6 +219,8 @@ def fetch_shopping(
         mw._cache_put(CACHE_KIND, query, data)
     except OSError as exc:
         logger.warning("could not cache shopping reply: %s", type(exc).__name__)
+    trace.step("search", "google shopping", query=query,
+               kept=len(data["shopping"]), started=started)
     return data, False
 
 

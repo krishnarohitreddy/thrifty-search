@@ -15,6 +15,7 @@ from urllib.parse import quote_plus
 import httpx
 
 from . import relevance
+from . import trace
 from .cleantext import clean
 
 SERPER_URL = "https://google.serper.dev/search"
@@ -96,6 +97,7 @@ def post(endpoint: str, body: dict, api_key: str) -> dict:
     return data if isinstance(data, dict) else {}
 
 
+@trace.searches("serper")
 def search_serper(query: str, api_key: str, n: int = 6) -> list[dict]:
     """One Serper search: Google's direct answer first, if it gave one."""
     data = post("search", {"q": query, "num": n, "safe": "active"}, api_key)

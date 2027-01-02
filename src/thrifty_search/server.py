@@ -85,6 +85,7 @@ from . import render
 from . import safefetch
 from . import request_log
 from . import tiers
+from . import trace
 from . import verticals
 from . import weather
 from .cleantext import clean
@@ -203,6 +204,16 @@ def _without_listed(items: list) -> tuple[list, str]:
     return kept, f"Results removed: {'; '.join(removed.values())}."
 
 
+def _trace_reply_size(found: list, records: list) -> None:
+    """Record what shaping the reply cut from the records found."""
+    before, after = (mw.est_tokens(render.dumps(r)) for r in (found, records))
+    dropped = len(found) - len(records)
+    if dropped or after < before:
+        trace.step("filter", "reply size", seen=len(found), kept=len(records),
+                   drops={"over_budget": dropped}, tokens_in=before,
+                   tokens=after)
+
+
 @_tool
 def web_search(query: str, token_budget: int = _DEFAULT_TOKEN_BUDGET) -> str:
     """Search the web for a question and get back small structured
@@ -224,6 +235,7 @@ def web_search(query: str, token_budget: int = _DEFAULT_TOKEN_BUDGET) -> str:
     is the direct answer when one was found. A "notice" says how far to trust
     the records (no live value, conflicting figures, stale cache,
     failed search): pass it on."""
+    trace.begin()
     query = clean(query)
     # without a keyed source a default reply is given more room
     roomy = token_budget == _DEFAULT_TOKEN_BUDGET and mw.keyless_mode()
@@ -238,7 +250,9 @@ def web_search(query: str, token_budget: int = _DEFAULT_TOKEN_BUDGET) -> str:
                     else render.TYPICAL_TOKENS)
     failed = bool(res.get("failed"))
     sizes = ((keyless.FIRST_LIMITS, keyless.OTHER_LIMITS) if roomy else ())
-    records = render.compact(res["payload"]["records"], limit, *sizes)
+    found = res["payload"]["records"]
+    records = render.compact(found, limit, *sizes)
+    _trace_reply_size(found, records)
     tokens = (res["payload_tokens_est"]
               if records == res["payload"]["records"]
               else mw.est_tokens(render.dumps(records)))
@@ -265,6 +279,9 @@ def web_search(query: str, token_budget: int = _DEFAULT_TOKEN_BUDGET) -> str:
     out["records"], removed = _without_listed(out["records"])
     if removed:
         out["notice"] = " ".join(filter(None, (out.get("notice"), removed)))
+        trace.filtered("safety", "blocked_site", records, out["records"])
+        if not out["records"]:
+            trace.decide("filter", "blocked_site")
         records = out["records"]
         if "meta" in out:
             out["meta"]["n_records"] = len(records)
@@ -287,6 +304,7 @@ def web_search(query: str, token_budget: int = _DEFAULT_TOKEN_BUDGET) -> str:
         response=out,
         fallback=res.get("fallback"),
         browsing_tokens=browsed,
+        trace=trace.finish(refused=failed or not records),
     )
     return text
 
@@ -314,6 +332,25 @@ def _free_path_fallback(query: str, core: dict, category: bool) -> dict:
         looked_at=handoff.tried("Bing Shopping and web pages", seen, +rejected))
 
 
+# a refusal for one of these reasons was not decided by the listing checks
+_DECIDED_EARLIER = {handoff.NO_OFFERS: "search", handoff.UNCLEAR: "plan",
+                    handoff.NEEDS_KEY: "plan"}
+
+
+def _trace_offers(payload: dict) -> None:
+    """Record how the listing and seller checks went, from the full result."""
+    kept = len(payload.get("picks") or []) or payload.get("n_trusted", 0)
+    drops = dict(payload.get("rejection_reasons") or {})
+    if "n_offers_kept_after_filters" in payload:  # the path without Serper
+        drops["failed_trust_gate"] = (payload["n_offers_kept_after_filters"]
+                                      - kept)
+    if kept or drops:
+        trace.step("verify", "listing checks", kept=kept, drops=drops)
+    if payload.get("refusal"):
+        reason = (payload.get("fallback") or {}).get("reason", "refused")
+        trace.decide(_DECIDED_EARLIER.get(reason, "verify"), reason)
+
+
 @_tool
 def product_search(query: str) -> str:
     """US product prices and picks. Name a model for its price ("Sony
@@ -327,10 +364,12 @@ def product_search(query: str) -> str:
     read_page with its URL. End your answer with savings_line if present
     (one line, summed over calls)."""
 
+    trace.begin()
     started = time.perf_counter()
     query = clean(query)
 
     def reply(payload: dict) -> str:
+        _trace_offers(payload)
         notes = []
         for key, value in list(payload.items()):
             if isinstance(value, list):
@@ -366,6 +405,7 @@ def product_search(query: str) -> str:
             latency_ms=round((time.perf_counter() - started) * 1000, 1),
             response=payload,
             browsing_tokens=browsed,
+            trace=trace.finish(refused=bool(payload.get("refusal"))),
         )
         return text
 
@@ -375,6 +415,8 @@ def product_search(query: str) -> str:
             return reply(price_check.check(query))
         except price_check.SerperError as exc:
             serper_error = str(exc)
+            trace.step("search", "google shopping", kept=0,
+                       error=serper_error)
             logger.warning("shopping fallback: %s", serper_error)
 
     def served(payload: dict) -> str:
@@ -386,9 +428,12 @@ def product_search(query: str) -> str:
     hit = mw._cache_get("pq", query)
     if hit is not None:
         hit["meta"]["cache_hit"] = True
+        trace.step("search", "saved answer", cached=True)
         return served(hit)
 
     spec = build_spec(query)
+    trace.step("plan", "rules", queries=spec["sub_queries"],
+               kept=len(spec["sub_queries"]))
     res = H.run_hybrid(query, spec)
     core = res["core"]
 
@@ -464,9 +509,21 @@ async def read_page(url: str, question: str = "",
 
 
 def _read_page(url: str, question: str, token_budget: int) -> str:
+    trace.begin()
     started = time.perf_counter()
     out = readpage.read(url, question, token_budget)
     text = render.dumps(out)
+    read = out["status"] == "ok"
+    trace.step("fetch", out["via"], url=out["url"], kept=int(read),
+               tokens=mw.est_tokens(text) if read else None, started=started,
+               cached=out["meta"]["cache_hit"],
+               error="" if read else out["status"])
+    if more := out.get("more_products"):
+        shown = len(out["products"])
+        trace.step("filter", "token budget", seen=shown + more, kept=shown,
+                   drops={"over_budget": more})
+    if not read:
+        trace.decide("fetch", out["status"])
     request_log.log_request(
         f"{safefetch.redact(url)} {question}".strip(),
         tool="read_page",
@@ -475,6 +532,7 @@ def _read_page(url: str, question: str, token_budget: int) -> str:
         cache_hit=out["meta"]["cache_hit"],
         latency_ms=round((time.perf_counter() - started) * 1000, 1),
         response={**out, "url": safefetch.redact(out["url"])},
+        trace=trace.finish(refused=not read),
     )
     return text
 
