@@ -122,7 +122,7 @@ class HookTest(unittest.TestCase):
 
     def test_the_searches_are_named_as_the_server_logged_them(self):
         from thrifty_search import server
-        url = "https://user:pw@example.org/a?token=abcdef123456"
+        url = "https://user:pw@example.org/a?token=x"
         page = {"status": "blocked", "url": url, "via": "plain",
                 "meta": {"cache_hit": False}}
         with mock.patch.object(server.readpage, "read", return_value=page):
