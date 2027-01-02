@@ -29,6 +29,13 @@ In `~/.cache/thrifty-search` (or `THRIFTY_SEARCH_HOME`):
   each source, the addresses read (without passwords, secret-looking values or
   fragments), counts, reasons and timings, but no page text.
   `THRIFTY_SEARCH_TRACE=counts` leaves the rewrites and addresses out.
+  When the assistant passes it, the line also has `user_question`: a short
+  label for the question the search was made for.
+  In Claude Code with the hook `./setup.sh` adds, the log also keeps your
+  message and the assistant's final answer for every reply that searched,
+  read from the session transcript. `THRIFTY_SEARCH_REPLIES=0` turns it off.
+  `THRIFTY_SEARCH_TRACE=counts` keeps the label, your message and the answer out
+  of the log too. None of them is put in a feedback issue.
 - `report.html`: written only when you run `thrifty-search report`. It contains
   your queries and their answers.
 - Cache files: responses for web and product searches, in plain text. Expired

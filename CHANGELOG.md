@@ -7,6 +7,21 @@ Nothing has been released yet.
 
 ### Added
 
+- The usage report lists the searches made for one question under it, with a
+  timeline of the calls. Tools take an optional `user_question` (the user's
+  question in a few words), logged with each call; calls without it are
+  grouped when they ran close together. The report counts questions and
+  searches.
+- The report shows the final answer under each question, headed by the user's
+  exact words. `./setup.sh` adds a Claude Code `Stop` hook running
+  `thrifty-search log-reply`, which logs them from the session transcript
+  after each reply that searched, with the searches it was written from, so
+  sessions searching at once keep their own answers. `THRIFTY_SEARCH_REPLIES=0`
+  or `THRIFTY_SEARCH_TRACE=counts` turns it off.
+- Trace steps record when they started (`at`) and the trace its length (`ms`).
+  The report draws each call's steps as a waterfall, so parallel searches and
+  page reads show as overlapping bars, and a question's timeline nests each
+  call's steps (query rewrites, searches, page reads) under it.
 - Each request-log line has a `trace`: what every source returned, which pages
   were read, what each filter dropped and why, with tokens and timings, and the
   step that decided a refusal. The usage report shows it under the answer.

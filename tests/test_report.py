@@ -232,5 +232,102 @@ class ProductLoggingTest(OfflineTest):
         self.assertIn("REFUSAL", server.product_search(""))
 
 
+class GroupTest(unittest.TestCase):
+    """Searches made for one question are listed under it."""
+
+    def test_questions_searched_in_turns_are_two(self):
+        calls = self.calls(*(
+            (q, f"2026-12-30T12:00:{at:02}+00:00", {"user_question": asked})
+            for q, at, asked in (("a1", 0, "one"), ("b1", 5, "two"),
+                                 ("a2", 10, "One "), ("b2", 15, "two"))))
+        self.assertEqual([[c.query for c in g]
+                          for g in report.group_calls(calls)],
+                         [["b1", "b2"], ["a1", "a2"]])
+
+    def test_overlapping_calls_are_placed_where_they_started(self):
+        # the later read ends, and is logged, first
+        asked = {"user_question": "q", "tool": "read_page"}
+        calls = self.calls(
+            ("fast", "2026-12-30T12:00:06+00:00",
+             {**asked, "latency_ms": 2000}),
+            ("slow", "2026-12-30T12:00:10+00:00",
+             {**asked, "latency_ms": 10000}))
+        page = report.render_html(calls)
+        self.assertLess(page.index("read_page: slow"),
+                        page.index("read_page: fast"))
+        self.assertIn('style="left:0.00%;width:100.00%"', page)
+        self.assertIn('style="left:40.00%;width:20.00%"', page)
+        self.assertIn(f'<tr class="g"><td>{calls[0].started:%H:%M:%S}', page)
+
+    def test_the_row_limit_does_not_change_a_questions_figures(self):
+        calls = self.calls(*(
+            (f"{n}-{i}", f"2026-12-30T12:{n}:0{i}+00:00",
+             {"user_question": f"q{n}", "approx_tokens": 100})
+            for n in (10, 20) for i in range(3)))
+        with mock.patch.object(report, "MAX_ROWS", 4):
+            page = report.render_html(calls)
+        self.assertEqual(page.count('<tr class="sub">'), 4)
+        self.assertEqual(page.count("<td>3 searches</td>"), 2)
+        self.assertEqual(page.count('<td class="n">300</td>'), 2)
+        self.assertIn("2 older searches not listed", page)
+
+    def calls(self, *logged):
+        return [report.parse_line(line(q, t, **f)) for q, t, f in logged][::-1]
+
+    def test_one_question_two_rewrites(self):
+        asked = "who is the <president> of gaza"
+        calls = self.calls(
+            ("who governs Gaza", "2026-12-30T12:00:10+00:00",
+             {"user_question": asked, "latency_ms": 4000,
+              "approx_tokens": 700, "saved_tokens_est": 9000,
+              "browsing_tokens": 9700}),
+            ("Gaza committee head", "2026-12-30T12:00:30+00:00",
+             {"user_question": asked, "latency_ms": 5000,
+              "approx_tokens": 600}))
+        self.assertEqual([len(g) for g in report.group_calls(calls)], [2])
+        page = report.render_html(calls)
+        self.assertEqual(page.count('<tr class="g">'), 1)
+        self.assertEqual(page.count('<tr class="sub">'), 2)
+        self.assertIn("&lt;president&gt;", page)
+        self.assertNotIn("<president>", page)
+        self.assertIn("<td>2 searches</td>", page)
+        self.assertIn('<td class="n">1,300</td><td class="n">9,000</td>', page)
+        self.assertIn("<dt>Questions</dt><dd>1</dd>", page)
+        self.assertIn("<dt>Searches</dt><dd>2</dd>", page)
+        # the first call started 4 s before it was logged
+        first = calls[-1].started
+        self.assertEqual(f"{first:%M:%S}", "00:06")
+        self.assertIn(f'<tr class="g"><td>{first:%H:%M:%S}</td>', page)
+        self.assertIn("<summary>Timeline</summary>", page)
+
+    def test_questions_are_kept_apart(self):
+        calls = self.calls(
+            ("a", "2026-12-30T12:00:00+00:00", {"user_question": "first"}),
+            ("b", "2026-12-30T12:00:05+00:00", {"user_question": "second"}),
+            ("c", "2026-12-30T12:00:10+00:00", {}),
+            ("d", "2026-12-30T12:50:00+00:00", {"user_question": "second"}))
+        self.assertEqual([[c.query for c in g]
+                          for g in report.group_calls(calls)],
+                         [["d"], ["c"], ["b"], ["a"]])
+
+    def test_without_a_question_calls_close_together_are_one(self):
+        calls = self.calls(
+            ("a", "2026-12-30T12:00:00+00:00", {}),
+            ("b", "2026-12-30T12:00:40+00:00", {}),
+            ("c", "2026-12-30T12:10:00+00:00", {}))
+        self.assertEqual([[c.query for c in g]
+                          for g in report.group_calls(calls)],
+                         [["c"], ["a", "b"]])
+        page = report.render_html(calls)
+        self.assertIn("2 searches close together", page)
+        # a busy hour is not one question
+        busy = [report.parse_line(line(
+            str(n), f"2026-12-30T12:{n:02}:00+00:00")) for n in range(60)][::-1]
+        self.assertGreater(len(report.group_calls(busy)), 4)
+        # a lone search keeps its plain row
+        self.assertEqual(page.count('<tr class="g">'), 1)
+        self.assertEqual(page.count('<tr class="sub">'), 2)
+
+
 if __name__ == "__main__":
     unittest.main()

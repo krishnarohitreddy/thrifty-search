@@ -159,6 +159,19 @@ class SetupTest(unittest.TestCase):
         self.assertEqual(self.servers(), other)
         self.assertFalse((self.home / "bin" / "thrifty-search").exists())
 
+    def test_the_reply_hook_is_added_once_and_theirs_are_kept(self):
+        theirs = {"hooks": [{"type": "command", "command": "say done"}]}
+        self.seed({"hooks": {"Stop": [theirs]}})
+        self.assertIn("Stop hook", self.ok("--yes"))
+        self.ok("--yes")
+        stop = json.loads(self.settings.read_text())["hooks"]["Stop"]
+        self.assertEqual(stop, [theirs, {"hooks": [{
+            "type": "command",
+            "command": f"{self.home / 'bin' / 'thrifty-search'} log-reply"}]}])
+        self.ok("--uninstall", "--yes")
+        self.assertEqual(json.loads(self.settings.read_text()),
+                         {"hooks": {"Stop": [theirs]}})
+
     def test_fresh_home_is_left_without_our_files(self):
         self.ok("--yes")
         self.ok("--uninstall", "--yes")

@@ -4,8 +4,42 @@
 thrifty-search report
 ```
 
-It opens a local page showing, for each day, your queries, their answers
-and the estimated tokens saved.
+It opens a local page showing, for each day, your questions, the searches
+made for each, their answers and the estimated tokens saved.
+
+## One question, several searches
+
+An assistant often searches more than once for one question, rewriting it
+as it goes. The page lists those searches under the question, with their
+tokens added up, the **Final answer** (see below) and a **Timeline**: every
+call on one time axis, each a collapsed row that opens to show its steps (the query rewrites,
+each source searched with the query it was sent, page reads, filters and
+extraction), like a distributed trace in an APM tool.
+
+The server never sees your message, only the search text, so the assistant
+passes a short label for your question (at most about 12 words, to keep it
+cheap) to each tool as `user_question`. Calls with the same label within 30
+minutes are one question, also when another question was searched in between.
+Calls logged without one (an assistant that leaves it out, or an older version)
+are grouped when each began within 90 seconds of the last one ending, for at
+most 10 minutes. The top of the page
+counts questions and searches separately.
+
+## Final answers
+
+In Claude Code, `./setup.sh` adds a `Stop` hook that runs
+`thrifty-search log-reply` after every reply. If the turn used a
+thrifty-search tool, it reads your message and the assistant's final answer
+(the text after its last tool call) from the session's transcript and adds
+them to the request log, with the searches that turn made, so that two sessions
+searching at once keep their own answers. The report heads the question with your exact words
+and shows the answer, collapsed, above the searches made for it. A message you send
+while the assistant is still working counts as a new question.
+
+Other clients have no such hook, so their questions are headed by the
+`user_question` label and have no final answer. `THRIFTY_SEARCH_REPLIES=0`
+turns the hook off, and so does `THRIFTY_SEARCH_TRACE=counts`;
+`thrifty-search uninstall` removes it. Very long answers are shortened.
 
 The page is written to `~/.cache/thrifty-search/report.html` (replaced
 each time), loads nothing from the network and is readable only by your
@@ -29,9 +63,14 @@ and answer, as a public GitHub issue. Nothing is sent until you click one. See
 
 ## How a search went
 
-Open **Answer** next to a query to see what the caller got and, below it, the
-steps behind it. This comes from the `trace` field of the request log; calls
-logged by an older version have none.
+Open **Answer** under a search to see what the caller got and, below it,
+**How the search went**: the steps behind it. This comes from the `trace` field of
+the request log; calls logged by an older version have none.
+
+The steps are drawn as a waterfall, as in an APM trace view: one bar per step,
+placed where it started on the call's time axis and as long as it took, so
+searches and page reads that ran side by side overlap. Hover a bar for its
+counts. The numbered list under it is the same steps as text.
 
 | Step | Shows |
 |---|---|
@@ -52,11 +91,14 @@ Where an answer was lost shows up as:
 
 A call that ended without an answer names the step that decided it, and the top
 of the page counts those calls by step. Steps of parallel searches are listed in
-the order they finished.
+the order they finished. Calls logged before steps had start times show each step's
+length as a bar from zero instead, without overlaps.
 
 Traces hold counts, reasons and timings, never page text. They take room in the
 request log, so its size limit may be reached sooner.
-`THRIFTY_SEARCH_TRACE=counts` leaves out queries and addresses.
+`THRIFTY_SEARCH_TRACE=counts` leaves queries and addresses out of them, and
+keeps your question and the final answer out of the log. The search text itself
+is still logged.
 
 ## Cleanup
 

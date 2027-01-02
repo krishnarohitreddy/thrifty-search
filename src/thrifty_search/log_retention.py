@@ -26,6 +26,7 @@ try:
 except ImportError:  # not on Windows
     fcntl = None
 
+TRACE_ENV = "THRIFTY_SEARCH_TRACE"
 DEFAULT_MAX_DAYS = 30
 DEFAULT_MAX_MB = 5
 MAX_RESPONSE_CHARS = 16_000
@@ -35,6 +36,12 @@ _LOCK_WAIT_S = 1.0
 _TRIM_TO = 0.8
 
 logger = logging.getLogger(__name__)
+
+
+def counts_only() -> bool:
+    """Whether the user asked for a log without the text of what was asked
+    beyond each search itself (THRIFTY_SEARCH_TRACE=counts)."""
+    return os.environ.get(TRACE_ENV, "").strip().lower() in ("counts", "0")
 
 
 def setting(name: str, default: int) -> int:

@@ -121,6 +121,12 @@ class TestAppendEntry(unittest.TestCase):
         # and a hopeless path still does not raise
         self.assertFalse(RL.log_request("q", path="/proc/nope/x.jsonl"))
 
+    def test_user_question_is_capped_and_blank_is_none(self):
+        self.assertIsNone(RL.make_entry("q", user_question="  ")["user_question"])
+        self.assertIsNone(RL.make_entry("q")["user_question"])
+        long = RL.make_entry("q", user_question="x" * 5000)["user_question"]
+        self.assertEqual(len(long), RL.MAX_USER_QUESTION_CHARS)
+
     def test_response_round_trips_through_jsonl_verbatim(self):
         payload = {"question": "q?",
                    "records": [{"title": "T", "url": "https://x.org/",
@@ -203,6 +209,24 @@ class TestServerWiring(unittest.TestCase):
             self.assertEqual(got["response"]["records"],
                              [{"url": "https://en.wikipedia.org/x"}])
             self.assertEqual(got["response"]["meta"]["n_records"], 1)
+
+    def test_the_users_question_is_logged_with_the_search(self):
+        from thrifty_search import server
+        with tempfile.TemporaryDirectory() as td:
+            logp = Path(td) / "requests.jsonl"
+            with mock.patch.dict(os.environ,
+                                 {"THRIFTY_SEARCH_LOG": str(logp)}), \
+                 mock.patch.object(server.mw, "run",
+                                   return_value=self._fake_res()):
+                server.web_search("capital of Australia?",
+                                  user_question="Which city is Australia's "
+                                                "capital?")
+                server.web_search("capital of Australia?")
+            first, second = map(json.loads,
+                                logp.read_text(encoding="utf-8").splitlines())
+        self.assertEqual(first["user_question"],
+                         "Which city is Australia's capital?")
+        self.assertIsNone(second["user_question"])
 
     def test_broken_log_target_does_not_break_search(self):
         from thrifty_search import server

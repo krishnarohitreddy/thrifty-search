@@ -28,6 +28,9 @@ DENY = "WebSearch"
 BROWSER_SIZE = ("about 160 MB to download (190 MB on Linux), 370 MB on disk; "
                 "less if already there")
 STATE_FILE = "thrifty-search-setup.json"
+# the Stop hook that logs each final answer for the usage report
+HOOK_EVENT = "Stop"
+HOOK_ARG = "log-reply"
 START = "<!-- thrifty-search:start -->"
 END = "<!-- thrifty-search:end -->"
 BLOCK = f"""{START}
@@ -87,7 +90,54 @@ def read_settings(path: Path) -> dict:
     if (not isinstance(permissions, dict)
             or not isinstance(permissions.get("deny", []), list)):
         raise SetupError(f"{path}: permissions.deny is not a list; not changed")
+    hooks = data.get("hooks", {})
+    if (not isinstance(hooks, dict)
+            or not isinstance(hooks.get(HOOK_EVENT, []), list)):
+        raise SetupError(f"{path}: hooks.{HOOK_EVENT} is not a list; not "
+                         "changed")
     return data
+
+
+def _runs_log_reply(hook: object) -> bool:
+    command = hook.get("command") if isinstance(hook, dict) else None
+    try:
+        words = shlex.split(command) if isinstance(command, str) else []
+    except ValueError:
+        return False
+    return len(words) == 2 and Path(words[0]).name == NAME \
+        and words[1] == HOOK_ARG
+
+
+def _is_our_hook(group: object) -> bool:
+    hooks = group.get("hooks") if isinstance(group, dict) else None
+    return isinstance(hooks, list) and any(map(_runs_log_reply, hooks))
+
+
+def has_hook(settings: dict) -> bool:
+    return any(map(_is_our_hook, settings.get("hooks", {}).get(HOOK_EVENT, [])))
+
+
+def add_hook(settings: dict, command: str) -> bool:
+    """Add our Stop hook for `command`, replacing an older one of ours.
+    Returns whether `settings` changed."""
+    ours = {"hooks": [{"type": "command",
+                       "command": f"{shlex.quote(command)} {HOOK_ARG}"}]}
+    groups = settings.setdefault("hooks", {}).setdefault(HOOK_EVENT, [])
+    if ours in groups:
+        return False
+    groups[:] = [g for g in groups if not _is_our_hook(g)] + [ours]
+    return True
+
+
+def remove_hook(settings: dict) -> None:
+    """Remove our Stop hook, and the containers it leaves empty."""
+    hooks = settings.get("hooks", {})
+    hooks[HOOK_EVENT] = [g for g in hooks.get(HOOK_EVENT, [])
+                         if not _is_our_hook(g)]
+    if not hooks[HOOK_EVENT]:
+        del hooks[HOOK_EVENT]
+    if not hooks and "hooks" in settings:
+        del settings["hooks"]
 
 
 def read_text(path: Path) -> str:
@@ -328,6 +378,9 @@ def install(args: argparse.Namespace, repo: Path) -> int:
     print("  - turn OFF Claude's built-in web search "
           f"(\"{DENY}\" in {settings_path})")
     print(f"  - add a short note to {memory_path}")
+    print("  - log the final answer of each reply that searched, for the "
+          f"usage report\n    (a {HOOK_EVENT} hook in {settings_path}; "
+          "THRIFTY_SEARCH_REPLIES=0 turns it off)")
     if args.with_key:
         print(f"  - store {KEY} in PLAIN TEXT in {claude_json()}")
     print("Edited files are backed up.")
@@ -369,8 +422,10 @@ def install(args: argparse.Namespace, repo: Path) -> int:
 
     settings = read_settings(settings_path)
     deny = settings.setdefault("permissions", {}).setdefault("deny", [])
-    if DENY not in deny:
+    changed = DENY not in deny
+    if changed:
         deny.append(DENY)
+    if add_hook(settings, command) or changed:
         write_json(settings_path, settings)
     memory = read_text(memory_path)
     updated = with_block(memory, memory_path)
@@ -397,12 +452,16 @@ def uninstall(args: argparse.Namespace) -> int:
     entry = user_entry()
     deny = settings.get("permissions", {}).get("deny", [])
     undeny = bool(state.get("added_deny")) and DENY in deny
+    unhook = has_hook(settings)
     previous = state.get("previous_command")
     tool = state.get("tool")
 
     steps = []
     if undeny:
         steps.append(f"turn Claude's built-in web search back on "
+                     f"({settings_path})")
+    if unhook:
+        steps.append(f"remove the {HOOK_EVENT} hook that logs final answers "
                      f"({settings_path})")
     if cleaned != memory:
         steps.append(f"remove our block from {memory_path}")
@@ -453,12 +512,15 @@ def uninstall(args: argparse.Namespace) -> int:
     if is_ours(entry) and not shutil.which("claude"):
         raise SetupError("the `claude` command was not found; nothing changed")
 
-    if undeny:
-        deny.remove(DENY)
-        if not deny:
-            del settings["permissions"]["deny"]
-        if not settings["permissions"]:
-            del settings["permissions"]
+    if undeny or unhook:
+        if undeny:
+            deny.remove(DENY)
+            if not deny:
+                del settings["permissions"]["deny"]
+            if not settings["permissions"]:
+                del settings["permissions"]
+        if unhook:
+            remove_hook(settings)
         if not settings and state.get("created_settings"):
             settings_path.unlink()
         else:

@@ -157,9 +157,10 @@ class RowCapTest(unittest.TestCase):
             {"query": f"query-{n}.", "timestamp": "2026-12-30T12:00:00+00:00"}))
             for n in range(report.MAX_ROWS + 5)]
         page = report.render_html(calls)
-        self.assertEqual(page.count('class="q"'), report.MAX_ROWS)
-        self.assertIn("5 older queries not listed", page)
-        self.assertIn(f"Queries: {report.MAX_ROWS + 5}", page)
+        # logged at one moment: one question, its searches listed under it
+        self.assertEqual(page.count('<tr class="sub">'), report.MAX_ROWS)
+        self.assertIn("5 older searches not listed", page)
+        self.assertIn(f"searches: {report.MAX_ROWS + 5}", page)
 
 
 if __name__ == "__main__":
