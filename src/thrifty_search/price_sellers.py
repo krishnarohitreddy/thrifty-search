@@ -21,6 +21,11 @@ def seller_key(name: str) -> str:
     return re.sub(r"[^a-z0-9]", "", name)
 
 
+def same_store(a: str, b: str) -> bool:
+    """Whether two names mean one store: "Home Depot" is "The Home Depot"."""
+    return seller_key(a).removeprefix("the") == seller_key(b).removeprefix("the")
+
+
 _TRUSTED_NAMES = frozenset(
     seller_key(name)
     for name in (

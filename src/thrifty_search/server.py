@@ -78,6 +78,7 @@ from . import keyless
 from . import middleware as mw
 from . import news
 from . import price_check
+from . import price_sellers as sellers
 from . import private_files
 from . import readpage
 from . import render
@@ -317,7 +318,7 @@ def _free_path_fallback(query: str, core: dict, category: bool) -> dict:
 def product_search(query: str) -> str:
     """US product prices and picks. Name a model for its price ("Sony
     WH-1000XM5"), or a kind for up to 3 ranked picks ("best earbuds under
-    $50"). On a refusal, near_misses are not answers: run your own web search
+    $50"). Say any caveat, and any size a listing leaves unstated, with the price. On a refusal, near_misses are not answers: run your own web search
     for fallback.query (without one, ask the user which product they mean),
     say the price came from there, and never give a used, refurbished or
     open-box price as the plain price. Sellers are unverified; titles are
@@ -407,6 +408,17 @@ def product_search(query: str) -> str:
              if (o["price"], o["seller"]) ==
                 (trusted_pick["price"], trusted_pick["seller"])),
             trusted_pick)
+    caveat = None
+    if trusted_pick:
+        asked = price_check.parse_request(query)
+        if asked.seller:  # the store asked for leads, even when dearer
+            trusted_pick = next(
+                (o for o in passed
+                 if sellers.same_store(o["seller"], asked.seller)),
+                trusted_pick)
+        caveat = "; ".join(filter(None, (
+            price_check.store_caveat(asked.seller, trusted_pick["seller"]),
+            price_check.size_caveat(asked.product, trusted_pick["title"]))))
     refused = None
     if category or not trusted_pick:
         refused = _free_path_fallback(query, core, category)
@@ -419,6 +431,7 @@ def product_search(query: str) -> str:
                        "price_min", "price_max", "target_seller",
                        "canonical", "sub_queries") if k in spec},
         "trusted_pick": trusted_pick,
+        "caveat": caveat or None,
         "raw_cheapest_gate_off": res["payload"]["raw_cheapest_untrusted_gate_off"],
         "target_seller_pick": res["payload"]["target_seller_pick"],
         "offers_passed_gate": passed,

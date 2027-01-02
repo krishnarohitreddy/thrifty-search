@@ -11,6 +11,10 @@ Nothing has been released yet.
   report, then open it as a prefilled public GitHub issue. Keys and file paths
   are removed, and a search's question and answer are included only if you
   choose that. There is no MCP tool for it.
+- `product_search` leads with the store you name, and says when that store had no
+  usable listing. It says when a listing does not state the size asked for, and
+  prefers one that does. With a key, it searches once more in other words before
+  refusing (2 credits; `THRIFTY_SEARCH_PRODUCT_RETRY=0` turns it off).
 - A `product_search` refusal carries `fallback`: the reason, what was tried and
   a query for the caller's own web search. `docs/product-search.md` says how to
   use it without passing a used or refurbished price off as the plain one.

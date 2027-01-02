@@ -89,6 +89,59 @@ class TestEvaluate(unittest.TestCase):
         self.assertEqual(out["target_seller_pick"]["price"], 300.0)
         self.assertEqual(out["rejection_reasons"], {"over_price_cap": 1})
 
+    def test_the_store_asked_for_leads_even_when_dearer(self):
+        query = "YETI Rambler 30 oz tumbler at {}"
+        title = "YETI Rambler 30 oz Tumbler"
+        cheap = item("$30.00", "Cabela's", title)
+        for store, source in (("Target", "Target"),
+                              ("Home Depot", "The Home Depot")):
+            out = P.compact(P.evaluate(
+                query.format(store), shopping(cheap, item("$38.00", source, title))))
+            self.assertEqual(out["pick"]["seller"], source)
+            self.assertEqual(out["alternatives"],
+                             [{"price": 30, "seller": "Cabela's"}])
+            self.assertNotIn("caveat", out)
+
+    def test_a_price_from_another_store_says_so(self):
+        out = P.compact(P.evaluate(
+            "YETI Rambler 30 oz tumbler at Target",
+            shopping(item("$30.00", "Cabela's", "YETI Rambler 30 oz Tumbler"))))
+        self.assertEqual(out["pick"]["seller"], "Cabela's")
+        self.assertIn("no listing from Target passed", out["caveat"])
+
+    def test_unstated_size_is_said_and_a_title_that_states_it_wins(self):
+        query = "Kindle Scribe 64GB"
+        silent = item("$390.00", "Target", "Amazon Kindle Scribe")
+        stated = item("$400.00", "Walmart", "Amazon Kindle Scribe 64-GB")
+        out = P.compact(P.evaluate(query, shopping(silent)))
+        self.assertIn("title does not say 64gb", out["caveat"])
+        out = P.compact(P.evaluate(query, shopping(silent, stated)))
+        self.assertEqual(out["pick"]["seller"], "Walmart")
+        self.assertNotIn("caveat", out)
+        self.assertEqual(out["alternatives"], [
+            {"price": 390, "seller": "Target", "unstated": "64gb"}])
+
+    def test_over_the_cap_still_names_the_lowest_price(self):
+        out = P.evaluate(
+            "Kindle Scribe 64GB under $50",
+            shopping(item("$390.00", "Target", "Amazon Kindle Scribe"),
+                     item("$400.00", "Walmart", "Amazon Kindle Scribe 64GB")))
+        self.assertIn("matching price seen is $390", out["refusal"])
+
+    def test_a_ranked_pick_marks_a_size_its_title_leaves_out(self):
+        def rated(title, seller):
+            return {**item("$90.00", seller, title), "rating": 4.7,
+                    "ratingCount": 900}
+
+        out = P.compact(P.evaluate(
+            "Lodge 6 quart enameled Dutch oven",
+            shopping(rated("Lodge Enameled Dutch Oven", "Target"))))
+        self.assertEqual(out["picks"][0]["unstated"], "6 quart")
+        out = P.compact(P.evaluate(
+            "Lodge 6 quart enameled Dutch oven",
+            shopping(rated("Lodge 6-Qt Enameled Dutch Oven", "Target"))))
+        self.assertNotIn("unstated", out["picks"][0])
+
     def test_only_plain_dollar_prices_are_used(self):
         bad = ["$20/mo", "$10 - $20", "€299.00", "299.00", "$0", "", None, 299]
         out = P.evaluate(QUERY, shopping(
@@ -134,7 +187,7 @@ class TestCheckAndFetch(OfflineTest):
 
     def test_sends_the_documented_request(self):
         post = self.fake_post(reply(item()))
-        P.check("Sony WH-1000XM5 under $400 at Target")
+        P.check("Sony WH-1000XM5 under $400 at Best Buy")
         post.assert_called_once_with(
             P.SHOPPING_URL, json={"q": QUERY, "gl": "us", "num": 40},
             headers={"X-API-KEY": self.KEY}, timeout=P.TIMEOUT)
@@ -155,6 +208,58 @@ class TestCheckAndFetch(OfflineTest):
             os.utime(path, (old, old))
         self.assertEqual(P.check(QUERY)["trusted_pick"]["price"], 280.0)
         self.assertEqual(post.call_count, 2)
+
+    def asked(self, post):
+        return [call.kwargs["json"]["q"] for call in post.call_args_list]
+
+    def test_a_refusal_gets_one_reworded_search(self):
+        used = item("$150.00", "eBay")
+        cases = {
+            "Sony WH-1000XM5 wireless headphones": "sony wh1000xm5",
+            "Sonos Move 2": "Sonos Move 2 new",
+        }
+        for query, second in cases.items():
+            with self.subTest(query):
+                good = item(title="Sony WH-1000XM5" if "Sony" in query else query)
+                post = self.fake_post(reply(used), reply(used, good))
+                out = P.check(query)
+                self.assertEqual(out["trusted_pick"]["seller"], "Best Buy")
+                self.assertEqual(self.asked(post), [query, second])
+                self.assertEqual(out["meta"]["searches"], [query, second])
+                self.assertEqual(len(out["untrusted_offers"]),
+                                 1 if "Sony" in query else 0)
+
+    def test_a_missing_store_gets_one_search_that_names_it(self):
+        post = self.fake_post(reply(item("$280.00")),
+                              reply(item("$300.00", "Target")))
+        out = P.check(QUERY + " at Target")
+        self.assertEqual(out["trusted_pick"]["seller"], "Target")
+        self.assertEqual(self.asked(post), [QUERY, QUERY + " Target"])
+
+    def test_no_second_search_when_it_cannot_help(self):
+        cases = {
+            QUERY: item(),
+            QUERY + " under $100": item(),
+            QUERY + " on eBay": item(),
+            "best headphones under $50": item(),
+        }
+        for query, found in cases.items():
+            with self.subTest(query):
+                for path in self.tmp.glob("shop_*"):
+                    path.unlink()
+                post = self.fake_post(reply(found), reply(found))
+                P.check(query)
+                self.assertEqual(post.call_count, 1)
+        os.environ[P.RETRY_ENV] = "0"
+        post = self.fake_post(reply())
+        self.assertTrue(P.check("Bose QuietComfort 45")["refusal"])
+        self.assertEqual(post.call_count, 1)
+
+    def test_a_failed_second_search_keeps_the_first_answer(self):
+        self.fake_post(reply(item()), httpx.ReadTimeout("slow"))
+        out = P.check(QUERY + " at Target")
+        self.assertEqual(out["trusted_pick"]["seller"], "Best Buy")
+        self.assertIn("no listing from Target", out["caveat"])
 
     def test_useless_queries_refuse_without_spending_credits(self):
         post = self.fake_post()

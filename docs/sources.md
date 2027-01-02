@@ -6,7 +6,7 @@ Which source answers which question: [web-search.md](web-search.md).
 
 | Source | Key | Calls |
 |---|---|---|
-| Serper | `SERPER_API_KEY` | 1 credit per web sub-query; 2 credits per shopping query |
+| Serper | `SERPER_API_KEY` | 1 credit per web sub-query; 2 credits per shopping search, and a product question may take two |
 | Brave | `BRAVE_API_KEY` | per sub-query, at Brave's price |
 | Tavily | `TAVILY_API_KEY` | per sub-query, at Tavily's price |
 | Exa | `EXA_API_KEY` | per sub-query, at Exa's price |

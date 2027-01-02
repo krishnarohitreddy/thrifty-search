@@ -1,7 +1,8 @@
 """US price check that refuses to guess, over Google Shopping via Serper.
 
-Used by product_search when SERPER_API_KEY is set. A call costs 2 Serper
-credits; the raw response is cached so that repeats cost nothing.
+Used by product_search when SERPER_API_KEY is set. A search costs 2 Serper
+credits, and a query that finds nothing usable gets one reworded search more.
+Raw responses are cached so that repeats cost nothing.
 
 API shape:
   POST https://google.serper.dev/shopping   header: X-API-KEY
@@ -13,6 +14,7 @@ API shape:
 from __future__ import annotations
 
 import logging
+import os
 import re
 import statistics
 import time
@@ -32,6 +34,8 @@ from .spec import CAP2_RE, CAP_RE, FILLER, SELLER_RE, cap_value
 
 SHOPPING_URL = "https://google.serper.dev/shopping"
 TIMEOUT = 15.0
+RETRY_TIMEOUT = 8.0
+RETRY_ENV = "THRIFTY_SEARCH_PRODUCT_RETRY"
 CACHE_KIND = "shop"
 OUTLIER_RATIO = 0.6
 CLUSTER_BAND = (0.8, 1.25)
@@ -127,6 +131,33 @@ def search_text(query: str) -> str:
     return parse_request(query).product
 
 
+def retry_text(query: str, result: dict[str, Any]) -> str | None:
+    """A second Google Shopping search for an exact query that came up short.
+
+    None when another search would not help: there is a pick (from the store
+    asked for, if one was named), or only the price limit stood in the way.
+    """
+    if result["mode"] != "exact" or os.environ.get(RETRY_ENV) == "0":
+        return None
+    request = parse_request(query)
+    if (result.get("fallback") or {}).get("reason") == handoff.OVER_CAP:
+        return None
+    store = request.seller
+    # a store that is never trusted cannot give a pick, however it is asked
+    if store and sellers.seller_tier(store) == sellers.TRUSTED:
+        if not result["target_seller_pick"]:
+            return f"{request.product} {store}"
+    if result["trusted_pick"]:
+        return None
+    wanted = rules.parse_query(request.product)
+    if codes := [m for m in wanted.models if rules._is_model_code(m)]:
+        # stores word the rest of the name in their own way
+        text = " ".join([wanted.brand or "", *codes]).strip()
+    else:
+        text = request.product if wanted.wants_condition else f"{request.product} new"
+    return text if text.lower() != request.product.lower() else None
+
+
 def fallback_query(query: str) -> str:
     """What a caller's own web search should ask after a refusal, or ""."""
     if found := parse_category(query):
@@ -154,7 +185,9 @@ def _fallback(
     )
 
 
-def fetch_shopping(query: str) -> tuple[dict[str, Any], bool]:
+def fetch_shopping(
+    query: str, timeout: float = TIMEOUT
+) -> tuple[dict[str, Any], bool]:
     """Raw Serper Shopping response for `query`, and whether it was cached."""
     path = mw._cache_path(CACHE_KIND, query)
     try:
@@ -168,7 +201,7 @@ def fetch_shopping(query: str) -> tuple[dict[str, Any], bool]:
             SHOPPING_URL,
             json={"q": query, "gl": "us", "num": 40},
             headers={"X-API-KEY": config.serper_api_key()},
-            timeout=TIMEOUT,
+            timeout=timeout,
         )
         reply.raise_for_status()
         data = reply.json()
@@ -275,11 +308,30 @@ def _states_storage(offer: Offer) -> bool:
     return "storage" in rules._split_measures(rules._clean(offer.title))[1]
 
 
+def store_caveat(store: str | None, pick_seller: str) -> str | None:
+    """Said when the store asked for is not where the price is from."""
+    if not store or sellers.same_store(pick_seller, store):
+        return None
+    return (f"no listing from {store} passed the checks; this price is "
+            f"from {pick_seller}")
+
+
+def size_caveat(product: str, title: str) -> str | None:
+    """Said when a listing's title leaves out the size asked for."""
+    missing = rules.unstated_sizes(rules.parse_query(product), title)
+    return f"title does not say {', '.join(missing)}" if missing else None
+
+
 def _caveats(
-    wanted: rules.Query, pick: Offer, priced: list[tuple[Offer, str | None]]
+    wanted: rules.Query,
+    pick: Offer,
+    priced: list[tuple[Offer, str | None]],
+    store: str | None = None,
 ) -> list[str]:
     """What a caller should check before trusting the pick."""
     out = []
+    if elsewhere := store_caveat(store, pick.seller):
+        out.append(elsewhere)
     if missing := rules.unconfirmed(wanted, pick.title):
         out.append(f"title does not say {', '.join(missing)}")
     if rules.is_gendered(wanted, pick.title):
@@ -373,13 +425,21 @@ def evaluate(
             doubtful = [o for o in trusted if o.price < floor and not _states_storage(o)]
             outliers += doubtful
             trusted = [o for o in trusted if o not in doubtful]
-    # the plain product before a men's or women's one
-    trusted.sort(key=lambda o: (rules.is_gendered(wanted, o.title), o.price, o.seller))
+    # the plain product before a men's or women's one, and a title that states
+    # the size asked for before one that leaves it out
+    trusted.sort(
+        key=lambda o: (
+            rules.is_gendered(wanted, o.title),
+            bool(rules.unstated_sizes(wanted, o.title)),
+            o.price,
+            o.seller,
+        )
+    )
     typical = _seller_median(trusted)
     matched_elsewhere = bool(untrusted)
     cap = request.price_cap
     over = {o for o, _ in priced if cap and o.price > cap}
-    lowest_matching = trusted[0].price if trusted else None
+    lowest_matching = min((o.price for o in trusted), default=None)
     trusted = [o for o in trusted if o not in over]
     untrusted = [(o, t) for o, t in untrusted if o not in over]
     priced = [
@@ -390,19 +450,19 @@ def evaluate(
     if outliers:
         rejected["price_outlier"] = len(outliers)
 
-    caveats = _caveats(wanted, trusted[0], priced) if trusted else []
+    at_store = [
+        o for o in trusted
+        if request.seller and sellers.same_store(o.seller, request.seller)
+    ]
+    # the store asked for leads, even when another is cheaper
+    trusted = at_store + [o for o in trusted if o not in at_store]
+    caveats = _caveats(wanted, trusted[0], priced, request.seller) if trusted else []
     cheapest_raw = None
     if priced:
         offer, reason = min(priced, key=lambda pair: (pair[0].price, pair[0].seller))
         if offer in outliers:
             reason = "price_outlier"
         cheapest_raw = offer.to_dict(rejected_because=reason)
-
-    target_pick = None
-    if request.seller:
-        target = sellers.seller_key(request.seller)
-        at_target = [o for o in trusted if sellers.seller_key(o.seller) == target]
-        target_pick = at_target[0].to_dict() if at_target else None
 
     refusal = None
     if not items:
@@ -445,10 +505,13 @@ def evaluate(
         "typical_price": typical,
         "caveat": "; ".join(caveats) or None,
         "trusted_pick": trusted[0].to_dict() if trusted else None,
-        "offers_passed_gate": [o.to_dict() for o in trusted[:MAX_LISTED]],
+        "offers_passed_gate": [
+            o.to_dict(unstated=", ".join(rules.unstated_sizes(wanted, o.title)) or None)
+            for o in trusted[:MAX_LISTED]
+        ],
         "n_trusted": len(trusted),
         "raw_cheapest_gate_off": cheapest_raw,
-        "target_seller_pick": target_pick,
+        "target_seller_pick": at_store[0].to_dict() if at_store else None,
         "untrusted_offers": [o.to_dict(reason=t) for o, t in untrusted[:MAX_LISTED]],
         "flagged_outliers": [o.to_dict() for o in outliers[:MAX_LISTED]],
         "near_misses": _near_misses(misses) if refusal else [],
@@ -507,6 +570,9 @@ def _evaluate_category(
             )
         )
     picks = recommend.rank(category, listings, cap)
+    for pick in picks:
+        if missing := rules.unstated_sizes(wanted, pick["title"]):
+            pick["unstated"] = ", ".join(missing)
     refusal = fallback = None
     if not picks:
         lowest = min((x.price for x in listings), default=None)
@@ -588,7 +654,8 @@ def compact(result: dict[str, Any]) -> dict[str, Any]:
     if result.get("mode") == "recommend":
         out["max_price"] = result.get("price_cap")
         out["picks"] = [
-            _short(p, "title", "price", "seller", "rating", "url", "why")
+            _short(p, "title", "price", "seller", "rating", "url", "why",
+                   "unstated")
             for p in result["picks"]
         ]
     elif pick:
@@ -599,7 +666,9 @@ def compact(result: dict[str, Any]) -> dict[str, Any]:
             if (offer["seller"], offer["price"]) not in seen:
                 seen.add((offer["seller"], offer["price"]))
                 others.append(offer)
-        out["alternatives"] = [_short(o, "price", "seller") for o in others[:2]]
+        out["alternatives"] = [
+            _short(o, "price", "seller", "unstated") for o in others[:2]
+        ]
         out["typical_price"] = result.get("typical_price")
         out["caveat"] = result.get("caveat")
         target = result.get("target_seller_pick")
@@ -637,5 +706,30 @@ def check(query: str) -> dict[str, Any]:
         if not (wanted.brand or wanted.models):
             # decided before fetching so that a useless query costs no credits
             return _refusal(query, "name a product, brand or model.")
-    response, cached = fetch_shopping(search_text(query))
-    return evaluate(query, response, cached=cached)
+    first = search_text(query)
+    response, cached = fetch_shopping(first)
+    result = evaluate(query, response, cached=cached)
+    result["meta"]["searches"] = [first]
+    again = retry_text(query, result)
+    if not again:
+        return result
+    try:
+        more, more_cached = fetch_shopping(again, RETRY_TIMEOUT)
+    except SerperError as exc:
+        logger.warning("second shopping search failed: %s", exc)
+        return result
+    result = evaluate(query, _merged(response, more), cached=cached and more_cached)
+    result["meta"]["searches"] = [first, again]
+    return result
+
+
+def _merged(first: dict[str, Any], second: dict[str, Any]) -> dict[str, Any]:
+    """Both replies' listings, judged together and each counted once."""
+    seen, items = set(), []
+    for item in [*first["shopping"], *second["shopping"]]:
+        key = str([item.get(k) for k in ("title", "source", "price")]
+                  if isinstance(item, dict) else item)
+        if key not in seen:
+            seen.add(key)
+            items.append(item)
+    return {"shopping": items}
