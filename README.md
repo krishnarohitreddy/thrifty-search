@@ -1,3 +1,5 @@
+<img src="https://raw.githubusercontent.com/krishnarohitreddy/thrifty-search/main/docs/images/logo.svg" alt="thrifty-search logo" width="96">
+
 # thrifty-search
 
 <!-- mcp-name: io.github.krishnarohitreddy/thrifty-search -->
@@ -13,9 +15,10 @@ your own keys for better coverage.
 
 Status: alpha, not yet published to PyPI. Developed for macOS and Linux.
 
-![Animation: a regular search prints a 6,557-token receipt, thrifty-search a 545-token one](https://raw.githubusercontent.com/krishnarohitreddy/thrifty-search/main/docs/images/token-receipt.gif)
+![Animation: a regular search prints a 6,557-token receipt, thrifty-search a 545-token one; then the product search results](https://raw.githubusercontent.com/krishnarohitreddy/thrifty-search/main/docs/images/token-receipt.gif)
 
-*An animation of the measured medians below, not a screen recording.*
+*An animation of the measured web and
+[product search](https://github.com/krishnarohitreddy/thrifty-search/blob/main/docs/benchmarks.md) results, not a screen recording.*
 
 ## Compared with regular search
 

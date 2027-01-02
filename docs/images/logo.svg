@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" role="img" aria-label="thrifty-search logo: a magnifying glass whose lens is a coin marked t">
+  <path d="M156 156l56 56" stroke="#ffd23f" stroke-width="34" stroke-linecap="round"/>
+  <circle cx="102" cy="102" r="86" fill="#ffd23f"/>
+  <circle cx="102" cy="102" r="66" fill="none" stroke="#0b4a3a" stroke-width="8"/>
+  <path d="M98 62v60q0 20 24 18M76 86h48" fill="none" stroke="#0b4a3a" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
