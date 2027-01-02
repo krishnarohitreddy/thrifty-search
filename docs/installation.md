@@ -3,8 +3,8 @@
 The [README](../README.md#install) covers the basic install:
 `pip install thrifty-search`, the Claude Code one-liner, and the clone and
 `./setup.sh` route. This page covers the rest: installing the command
-yourself, other clients, updating and removing a manual install, and trying
-the server without a client.
+yourself, other clients, adding a Serper key, updating and removing a manual
+install, and trying the server without a client.
 
 ## Install the command yourself
 
@@ -58,8 +58,7 @@ claude mcp add --scope user thrifty-search -- thrifty-search
 ```
 
 `--scope user` makes it available in every project, not only the current
-folder. To pass a key, add `--env SERPER_API_KEY="$SERPER_API_KEY"` before the
-`--`.
+folder. To add a key, see [below](#add-a-serper-key).
 
 **Claude Desktop** (`claude_desktop_config.json`, opened from Settings,
 Developer) and **Cursor** (`~/.cursor/mcp.json`, or `.cursor/mcp.json` in a
@@ -78,6 +77,46 @@ project):
 
 Put keys in `env`, for example `{"SERPER_API_KEY": "..."}`. A client may
 store them in plain text, so never commit that file.
+
+## Add a Serper key
+
+[Serper](https://serper.dev) sells Google search results by API. The key is
+optional: it turns on Google results for `web_search`, and Google Shopping prices
+and ranked picks for `product_search`.
+
+1. [Create an account](https://serper.dev/signup). New accounts get 2,500 free
+   queries without a credit card (as of January 2027).
+2. Copy the API key from your Serper dashboard.
+3. Give it to your client, with the key in place of `YOUR_KEY`:
+
+| You use | Do this |
+|---|---|
+| Claude Code, installed with pip, pipx or uv | the two commands below |
+| Claude Code, installed with `./setup.sh` | `SERPER_API_KEY=YOUR_KEY ./setup.sh --with-key`, in the clone |
+| Claude Desktop or Cursor | `"env": {"SERPER_API_KEY": "YOUR_KEY"}` in the config file above |
+
+```sh
+claude mcp remove --scope user thrifty-search
+claude mcp add --scope user thrifty-search --env SERPER_API_KEY=YOUR_KEY -- thrifty-search
+```
+
+The first command is needed because Claude Code does not change a server that is
+already added. If it says there is no such server, carry on.
+
+4. Restart the client. `claude mcp get thrifty-search` shows whether Claude Code
+   has the key; it may print it.
+
+**Keep the key private.** All of these store it in plain text on your machine, and
+a typed command stays in your shell history. If it leaks, replace it in the Serper
+dashboard.
+
+**What it uses.** One credit for each search a question is split into, and two for
+each shopping search. Cached repeats and questions answered by a dedicated source,
+such as weather, use none. A question is usually split into 2 to 4 searches, so
+2,500 queries cover roughly 600 to 1,200 of them ([sources and costs](sources.md)).
+When the credits run out, the free sources still answer.
+
+To stop using it, run the same two commands without the `--env` part.
 
 ## Uninstall
 
