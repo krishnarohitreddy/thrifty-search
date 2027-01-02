@@ -19,9 +19,10 @@ extraction), like a distributed trace in an APM tool.
 The server never sees your message, only the search text, so the assistant
 passes a short label for your question (at most about 12 words, to keep it
 cheap) to each tool as `user_question`. Calls with the same label within 30
-minutes are one question. Calls logged without one (an assistant that leaves
-it out, or an older version) are grouped when each began within 90 seconds
-of the last one ending with no answer given in between. The top of the page
+minutes are one question, also when another question was searched in between.
+Calls logged without one (an assistant that leaves it out, or an older version)
+are grouped when each began within 90 seconds of the last one ending, for at
+most 10 minutes. The top of the page
 counts questions and searches separately.
 
 ## Final answers
@@ -30,13 +31,15 @@ In Claude Code, `./setup.sh` adds a `Stop` hook that runs
 `thrifty-search log-reply` after every reply. If the turn used a
 thrifty-search tool, it reads your message and the assistant's final answer
 (the text after its last tool call) from the session's transcript and adds
-them to the request log. The report heads the question with your exact words
+them to the request log, with the searches that turn made, so that two sessions
+searching at once keep their own answers. The report heads the question with your exact words
 and shows the answer, open, above the searches made for it. A message you send
 while the assistant is still working counts as a new question.
 
 Other clients have no such hook, so their questions are headed by the
 `user_question` label and have no final answer. `THRIFTY_SEARCH_REPLIES=0`
-turns the hook off; `thrifty-search uninstall` removes it.
+turns the hook off, and so does `THRIFTY_SEARCH_TRACE=counts`;
+`thrifty-search uninstall` removes it. Very long answers are shortened.
 
 The page is written to `~/.cache/thrifty-search/report.html` (replaced
 each time), loads nothing from the network and is readable only by your
@@ -93,7 +96,9 @@ length as a bar from zero instead, without overlaps.
 
 Traces hold counts, reasons and timings, never page text. They take room in the
 request log, so its size limit may be reached sooner.
-`THRIFTY_SEARCH_TRACE=counts` leaves out queries and addresses.
+`THRIFTY_SEARCH_TRACE=counts` leaves queries and addresses out of them, and
+keeps your question and the final answer out of the log. The search text itself
+is still logged.
 
 ## Cleanup
 

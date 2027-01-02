@@ -12,7 +12,8 @@ Every web_search and product_search call appends one JSON line:
 `user_question` is a short label for the user's question that the call
 was made to answer, as the caller passed it (at most
 MAX_USER_QUESTION_CHARS), so the report can list every search made for
-one question under it; null when the caller left it out. The user's exact
+one question under it; null when the caller left it out or
+THRIFTY_SEARCH_TRACE=counts is set. The user's exact
 words come from the reply line (see replies.py).
 
 `response` is the exact payload the server returned for the call
@@ -70,6 +71,11 @@ def log_path() -> Path:
     return config.state_dir() / "requests.jsonl"
 
 
+def page_query(url: str, question: str) -> str:
+    """What read_page logs as its query; `url` must be redacted already."""
+    return f"{url} {question}".strip()
+
+
 def saved_tokens_est(approx_tokens, browsing_tokens) -> int | None:
     """Tokens saved against the pages the call opened; never negative.
     None when nothing was measured to compare with."""
@@ -100,7 +106,8 @@ def make_entry(query, planner_mode=None, planner_ms=None,
                   if isinstance(query, str) else query),
         "user_question": (user_question[:MAX_USER_QUESTION_CHARS]
                           if isinstance(user_question, str)
-                          and user_question.strip() else None),
+                          and user_question.strip()
+                          and not log_retention.counts_only() else None),
         "planner_mode": planner_mode,
         "planner_ms": planner_ms,
         "records_returned": records_returned,

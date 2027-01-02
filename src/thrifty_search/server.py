@@ -217,7 +217,7 @@ def _trace_reply_size(found: list, records: list) -> None:
 
 @_tool
 def web_search(query: str, token_budget: int = _DEFAULT_TOKEN_BUDGET,
-               user_question: str = "") -> str:
+               user_question: str | None = None) -> str:
     """Search the web for a question and get back small structured
     records (title, url, snippet, key facts) under a hard token budget
     — instead of raw pages. Repeat questions are served from cache.
@@ -357,7 +357,7 @@ def _trace_offers(payload: dict) -> None:
 
 
 @_tool
-def product_search(query: str, user_question: str = "") -> str:
+def product_search(query: str, user_question: str | None = None) -> str:
     """US product prices and picks. Name a model for its price ("Sony
     WH-1000XM5"), or a kind for up to 3 ranked picks ("best earbuds under
     $50"). Say any caveat, and any size a listing leaves unstated, with the
@@ -506,7 +506,7 @@ def product_search(query: str, user_question: str = "") -> str:
 
 @mcp.tool()
 async def read_page(url: str, question: str = "",
-                    token_budget: int = 800, user_question: str = "") -> str:
+                    token_budget: int = 800, user_question: str | None = None) -> str:
     """Read one web page, including pages that fill in with JavaScript. Use it
     to confirm a price or detail on a store page before stating it. Returns
     the parts relevant to `question`; for product listings, name, price and
@@ -520,7 +520,7 @@ async def read_page(url: str, question: str = "",
 
 
 def _read_page(url: str, question: str, token_budget: int,
-               user_question: str = "") -> str:
+               user_question: str | None = None) -> str:
     trace.begin()
     started = time.perf_counter()
     out = readpage.read(url, question, token_budget)
@@ -537,7 +537,7 @@ def _read_page(url: str, question: str, token_budget: int,
     if not read:
         trace.decide("fetch", out["status"])
     request_log.log_request(
-        f"{safefetch.redact(url)} {question}".strip(),
+        request_log.page_query(safefetch.redact(url), question),
         tool="read_page",
         records_returned=len(out.get("products") or []) or int("text" in out),
         approx_tokens=mw.est_tokens(text),

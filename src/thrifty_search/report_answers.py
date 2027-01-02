@@ -10,7 +10,6 @@ from html import escape
 from urllib.parse import urlsplit
 
 
-
 def _text(value: object) -> str:
     if isinstance(value, list):
         return "; ".join(filter(None, map(_text, value)))

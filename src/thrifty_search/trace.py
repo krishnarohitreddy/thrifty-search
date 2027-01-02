@@ -21,7 +21,6 @@ from __future__ import annotations
 import functools
 import json
 import logging
-import os
 import re
 import threading
 import time
@@ -31,11 +30,11 @@ from typing import Any, TypeVar
 
 import httpx
 
-from . import safefetch
+from . import log_retention, safefetch
 
 logger = logging.getLogger(__name__)
 
-TRACE_ENV = "THRIFTY_SEARCH_TRACE"
+TRACE_ENV = log_retention.TRACE_ENV
 # one stored trace; a normal search needs well under half of this
 MAX_CHARS = 8_000
 MAX_STEPS = 500
@@ -95,8 +94,7 @@ class Trace:
     def close(self, refused: bool) -> dict[str, Any]:
         with self._lock:
             self._open = False
-        counts_only = os.environ.get(TRACE_ENV, "").strip().lower() in (
-            "counts", "0")
+        counts_only = log_retention.counts_only()
         steps = self._steps
         if counts_only:
             steps = [_without_detail(s) for s in steps]

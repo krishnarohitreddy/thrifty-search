@@ -89,11 +89,13 @@ def redact(text: str) -> str:
 
 
 def _recent_calls() -> list[report.Call] | None:
-    """Logged calls, newest first; None if the log cannot be read."""
+    """Logged searches, newest first; None if the log cannot be read."""
     try:
-        return report.read_logs([request_log.log_path()])[0]
+        calls = report.read_logs([request_log.log_path()])[0]
     except OSError:
         return None
+    # final answers hold the user's own message: never offered for an issue
+    return report.split_replies(calls)[0]
 
 
 def usage_summary(calls: Sequence[report.Call] | None,

@@ -15,7 +15,9 @@ Nothing has been released yet.
 - The report shows the final answer under each question, headed by the user's
   exact words. `./setup.sh` adds a Claude Code `Stop` hook running
   `thrifty-search log-reply`, which logs them from the session transcript
-  after each reply that searched (`THRIFTY_SEARCH_REPLIES=0` turns it off).
+  after each reply that searched, with the searches it was written from, so
+  sessions searching at once keep their own answers. `THRIFTY_SEARCH_REPLIES=0`
+  or `THRIFTY_SEARCH_TRACE=counts` turns it off.
 - Trace steps record when they started (`at`) and the trace its length (`ms`).
   The report draws each call's steps as a waterfall, so parallel searches and
   page reads show as overlapping bars, and a question's timeline nests each

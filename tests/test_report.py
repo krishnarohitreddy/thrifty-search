@@ -235,6 +235,42 @@ class ProductLoggingTest(OfflineTest):
 class GroupTest(unittest.TestCase):
     """Searches made for one question are listed under it."""
 
+    def test_questions_searched_in_turns_are_two(self):
+        calls = self.calls(*(
+            (q, f"2026-12-30T12:00:{at:02}+00:00", {"user_question": asked})
+            for q, at, asked in (("a1", 0, "one"), ("b1", 5, "two"),
+                                 ("a2", 10, "One "), ("b2", 15, "two"))))
+        self.assertEqual([[c.query for c in g]
+                          for g in report.group_calls(calls)],
+                         [["b1", "b2"], ["a1", "a2"]])
+
+    def test_overlapping_calls_are_placed_where_they_started(self):
+        # the later read ends, and is logged, first
+        asked = {"user_question": "q", "tool": "read_page"}
+        calls = self.calls(
+            ("fast", "2026-12-30T12:00:06+00:00",
+             {**asked, "latency_ms": 2000}),
+            ("slow", "2026-12-30T12:00:10+00:00",
+             {**asked, "latency_ms": 10000}))
+        page = report.render_html(calls)
+        self.assertLess(page.index("read_page: slow"),
+                        page.index("read_page: fast"))
+        self.assertIn('style="left:0.00%;width:100.00%"', page)
+        self.assertIn('style="left:40.00%;width:20.00%"', page)
+        self.assertIn(f'<tr class="g"><td>{calls[0].started:%H:%M:%S}', page)
+
+    def test_the_row_limit_does_not_change_a_questions_figures(self):
+        calls = self.calls(*(
+            (f"{n}-{i}", f"2026-12-30T12:{n}:0{i}+00:00",
+             {"user_question": f"q{n}", "approx_tokens": 100})
+            for n in (10, 20) for i in range(3)))
+        with mock.patch.object(report, "MAX_ROWS", 4):
+            page = report.render_html(calls)
+        self.assertEqual(page.count('<tr class="sub">'), 4)
+        self.assertEqual(page.count("<td>3 searches</td>"), 2)
+        self.assertEqual(page.count('<td class="n">300</td>'), 2)
+        self.assertIn("2 older searches not listed", page)
+
     def calls(self, *logged):
         return [report.parse_line(line(q, t, **f)) for q, t, f in logged][::-1]
 
@@ -284,6 +320,10 @@ class GroupTest(unittest.TestCase):
                          [["c"], ["a", "b"]])
         page = report.render_html(calls)
         self.assertIn("2 searches close together", page)
+        # a busy hour is not one question
+        busy = [report.parse_line(line(
+            str(n), f"2026-12-30T12:{n:02}:00+00:00")) for n in range(60)][::-1]
+        self.assertGreater(len(report.group_calls(busy)), 4)
         # a lone search keeps its plain row
         self.assertEqual(page.count('<tr class="g">'), 1)
         self.assertEqual(page.count('<tr class="sub">'), 2)
