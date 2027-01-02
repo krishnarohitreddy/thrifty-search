@@ -60,11 +60,15 @@ claude mcp add --scope user thrifty-search -- thrifty-search
 `--scope user` makes it available in every project, not only the current
 folder. To add a key, see [below](#add-a-serper-key).
 
-Claude Code's built-in web search stays on unless you
-[turn it off](../README.md#install) by adding `"WebSearch"` to `permissions.deny`
-in `~/.claude/settings.json` (or in `$CLAUDE_CONFIG_DIR`, if you set it).
-`./setup.sh` does this for you. WebFetch, which reads a page by its address,
-stays on either way.
+Claude Code's built-in web search stays on, so add the
+[note in the README](../README.md#install) that tells Claude to use thrifty-search
+first. It goes in `~/.claude/CLAUDE.md` (or in `$CLAUDE_CONFIG_DIR`, if you set it).
+The note is guidance, so Claude can still choose its own search.
+
+To enforce it, add `"WebSearch"` to `permissions.deny` in
+`~/.claude/settings.json`; `./setup.sh` does this for you. Claude then has no
+backup when thrifty-search finds nothing or refuses a price. WebFetch, which reads
+a page by its address, stays on either way.
 
 **Claude Desktop** (`claude_desktop_config.json`, opened from Settings,
 Developer) and **Cursor** (`~/.cursor/mcp.json`, or `.cursor/mcp.json` in a
@@ -126,8 +130,9 @@ To stop using it, run the same two commands without the `--env` part.
 
 ## Uninstall
 
-If you added `"WebSearch"` to `permissions.deny` yourself, remove it yourself too,
-or Claude Code is left without a web search. `thrifty-search uninstall` only
+Changes you made yourself are yours to undo: delete the note from
+`~/.claude/CLAUDE.md`, and remove `"WebSearch"` from `permissions.deny` if you added
+it, or Claude Code is left without a web search. `thrifty-search uninstall` only
 removes it when `./setup.sh` added it.
 
 `thrifty-search uninstall` lists what it will remove, **including your
