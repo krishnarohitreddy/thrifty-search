@@ -20,7 +20,7 @@ Status: alpha, not yet published to PyPI. Developed for macOS and Linux.
 *An animation of the measured web and
 [product search](https://github.com/krishnarohitreddy/thrifty-search/blob/main/docs/benchmarks.md) results, not a screen recording.*
 
-**Coming soon:** better, faster product search.
+Product search is basic for now. **Coming soon:** a better, faster version.
 
 ## Compared with regular search
 
