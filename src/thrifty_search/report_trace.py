@@ -26,13 +26,18 @@ STYLE = """
 .wf{display:grid;grid-template-columns:minmax(6rem,16rem) 1fr auto;
 gap:.2rem .5rem;align-items:center;margin:.5rem 0;font-size:.8rem}
 .wf-l{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.wf-l.child{padding-left:1.1rem}
+.wf-l.parent{font-weight:600}
 .wf-lane{position:relative;height:.75rem;border-left:1px solid var(--line);
 border-right:1px solid var(--line)}
 .wf-bar{position:absolute;top:0;bottom:0;min-width:2px;border-radius:2px;
 background:var(--k1)}
 .wf-key{display:inline-block;width:.6rem;height:.6rem;margin-right:.3rem;
 border-radius:2px;background:var(--k1)}
-.wf-axis{display:flex;justify-content:space-between;color:var(--soft)}
+.wf-axis{display:flex;justify-content:space-between;gap:.5rem;
+color:var(--soft);white-space:nowrap}
+@media (max-width:40rem){.wf{grid-template-columns:minmax(5rem,9rem) 1fr auto}
+.wf-axis span:nth-child(2){display:none}}
 .k-search{background:var(--k2)}.k-fetch{background:var(--k3)}
 .k-filter{background:var(--k4)}.k-extract{background:var(--k5)}
 .k-verify{background:var(--k6)}
@@ -90,22 +95,27 @@ def ms(value: object) -> float | None:
     return float(value) if 0 <= value < 10**9 else None
 
 
-def waterfall(spans: list[tuple[str, str, float, float | None, str]],
-              total: float | None = None) -> str:
+Span = tuple  # (kind, label, start ms, length ms or None, hover text[, depth])
+
+
+def waterfall(spans: list[Span], total: float | None = None) -> str:
     """Bars on one time axis. Each span is (kind, label, start ms, length
-    ms or None, hover text); the kind picks the color. Labels and hover
-    text are escaped here."""
+    ms or None, hover text), plus optionally its depth: 1 for a step under
+    the call above it. The kind picks the color. Labels and hover text are
+    escaped here."""
     if not spans:
         return ""
-    end = max([total or 0.0] + [at + (took or 0) for _, _, at, took, _ in spans])
+    end = max([total or 0.0] + [s[2] + (s[3] or 0) for s in spans])
     end = end or 1.0
+    nested = any(s[5:6] == (1,) for s in spans)
     rows = []
-    for kind, label, at, took, detail in spans:
+    for kind, label, at, took, detail, *depth in spans:
         kind = f" k-{kind}" if kind in KINDS else ""
         left = 100 * at / end
         width = 100 * (took or 0) / end
+        level = (" child" if depth == [1] else " parent") if nested else ""
         rows.append(
-            f'<span class="wf-l" title="{escape(label)}">'
+            f'<span class="wf-l{level}" title="{escape(label)}">'
             f'<span class="wf-key{kind}"></span>{escape(label)}</span>'
             f'<span class="wf-lane" title="{escape(detail)}">'
             f'<span class="wf-bar{kind}" style="left:{min(left, 99.5):.2f}%;'
@@ -117,9 +127,24 @@ def waterfall(spans: list[tuple[str, str, float, float | None, str]],
             "ms</span></span><span></span>" + "".join(rows) + "</div>")
 
 
-def _step_span(step: dict) -> tuple[str, str, float, float | None, str]:
+def _step_label(step: dict) -> str:
+    """What the step did, with the query or page it worked on."""
+    kind, source = _text(step.get("kind")), _text(step.get("source"))
+    asked = step.get("queries")
+    asked = [q for q in asked if isinstance(q, str)] \
+        if isinstance(asked, list) else []
+    query, url = _text(step.get("query")), _text(step.get("url"))
+    if kind == "plan" and (asked or query):
+        return "rewrite: " + " | ".join(asked or [query])
+    name = " ".join(filter(None, (kind, source)))
+    if query:
+        return f"{name}: {query}"
+    return f"{name}: {url}" if url else name
+
+
+def _step_span(step: dict) -> Span:
     kind = _text(step.get("kind"))
-    label = " ".join(filter(None, (kind, _text(step.get("source")))))
+    label = _step_label(step)
     seen, kept = _number(step.get("in")), _number(step.get("kept"))
     detail = ", ".join(filter(None, (
         label,
@@ -128,6 +153,16 @@ def _step_span(step: dict) -> tuple[str, str, float, float | None, str]:
         _text(step.get("error")) and f"problem: {_text(step.get('error'))}",
     )))
     return kind, label, ms(step.get("at")) or 0.0, ms(step.get("ms")), detail
+
+
+def step_spans(trace: object) -> tuple[list[Span], bool]:
+    """The call's steps as spans, and whether they have start times (else
+    each starts at 0)."""
+    steps = trace.get("steps") if isinstance(trace, dict) else None
+    steps = [s for s in steps if isinstance(s, dict)] \
+        if isinstance(steps, list) else []
+    timed = bool(steps) and all(ms(s.get("at")) is not None for s in steps)
+    return list(map(_step_span, steps)), timed
 
 
 def steps_block(trace: object) -> str:

@@ -140,6 +140,36 @@ class ReportTest(unittest.TestCase):
         self.assertIn("Yes. &lt;b&gt;Twice&lt;/b&gt;.", page)
         self.assertLess(page.index("Published."), page.index("Yes. &lt;b"))
 
+    def test_the_timeline_nests_each_calls_steps_under_it(self):
+        trace = {"ms": 900, "steps": [
+            {"kind": "plan", "source": "rules", "at": 0, "ms": 2,
+             "queries": ["gaza leader", "who runs <gaza>"]},
+            {"kind": "search", "source": "bing", "at": 3, "ms": 400,
+             "query": "gaza leader"},
+            {"kind": "fetch", "source": "page", "at": 410, "ms": 300,
+             "url": "https://en.wikipedia.org/wiki/Gaza"}]}
+        calls = [line("gaza leader", "2027-01-02T15:00:01+00:00",
+                      latency_ms=1000, user_question="gaza", trace=trace),
+                 line("gaza committee", "2027-01-02T15:00:03+00:00",
+                      latency_ms=1000, user_question="gaza",
+                      trace={"steps": [{"kind": "search", "ms": 500}]})][::-1]
+        page = report.render_html(calls)
+        timeline = page[page.index("<summary>Timeline"):]
+        timeline = timeline[:timeline.index("</details>")]
+        self.assertEqual(timeline.count('class="wf-l parent"'), 2)
+        self.assertEqual(timeline.count('class="wf-l child"'), 4)
+        self.assertIn("rewrite: gaza leader | who runs &lt;gaza&gt;", timeline)
+        self.assertIn("search bing: gaza leader", timeline)
+        self.assertIn("fetch page: https://en.wikipedia.org/wiki/Gaza",
+                      timeline)
+        # the first call took 900 ms by its trace, so it began at 0.1 s;
+        # the second began at 2.0 s: 1,900 of 2,900 ms is 65.52%
+        self.assertIn('style="left:65.52%;width:34.48%"', timeline)
+        # its step has no start time, so it is drawn from the call's start
+        self.assertIn('class="wf-bar k-search" style="left:65.52%;'
+                      'width:17.24%"', timeline)
+        self.assertIn("drawn from the start of the call", timeline)
+
     def test_an_answer_logged_twice_is_shown_once(self):
         reply = dict(tool="reply", response={"text": "only once"})
         calls = [line("a", "2027-01-02T15:00:00+00:00"),

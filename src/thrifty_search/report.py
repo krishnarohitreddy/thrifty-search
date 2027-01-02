@@ -255,13 +255,24 @@ def _saved_total(calls: Sequence[Call]) -> int | None:
 
 
 def _timeline(group: Sequence[Call]) -> str:
-    """The group's calls as spans on one time axis."""
+    """The group's calls on one time axis, each with its steps (query
+    rewrites, searches, page reads, filters) under it."""
     start = group[0].started
-    spans = [("", f"{c.tool}: {c.query}",
-              max(0.0, (c.started - start).total_seconds() * 1000), c.ms,
-              f"{c.tool}: {c.query}") for c in group]
+    spans, untimed = [], False
+    for c in group:
+        offset = max(0.0, (c.started - start).total_seconds() * 1000)
+        label = f"{c.tool}: {c.query}"
+        spans.append(("", label, offset, c.ms, label, 0))
+        steps, timed = report_trace.step_spans(c.trace)
+        untimed = untimed or (bool(steps) and not timed)
+        spans += [(kind, name, offset + (at if timed else 0.0), took,
+                   detail, 1)
+                  for kind, name, at, took, detail in steps]
     took = (group[-1].at - start).total_seconds() * 1000
-    return ('<details class="a"><summary>Timeline</summary>'
+    note = ('<p class="figures">Some calls were logged before steps had start '
+            "times; their steps are drawn from the start of the call.</p>"
+            if untimed else "")
+    return ('<details class="a"><summary>Timeline</summary>' + note
             + report_trace.waterfall(spans) + "</details>"
             if took > 0 else "")
 

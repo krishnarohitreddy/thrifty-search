@@ -18,7 +18,8 @@ Nothing has been released yet.
   after each reply that searched (`THRIFTY_SEARCH_REPLIES=0` turns it off).
 - Trace steps record when they started (`at`) and the trace its length (`ms`).
   The report draws each call's steps as a waterfall, so parallel searches and
-  page reads show as overlapping bars.
+  page reads show as overlapping bars, and a question's timeline nests each
+  call's steps (query rewrites, searches, page reads) under it.
 - Each request-log line has a `trace`: what every source returned, which pages
   were read, what each filter dropped and why, with tokens and timings, and the
   step that decided a refusal. The usage report shows it under the answer.

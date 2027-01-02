@@ -11,8 +11,10 @@ made for each, their answers and the estimated tokens saved.
 
 An assistant often searches more than once for one question, rewriting it
 as it goes. The page lists those searches under the question, with their
-tokens added up, the **Final answer** (see below) and a **Timeline** of the
-calls on one time axis.
+tokens added up, the **Final answer** (see below) and a **Timeline**: every
+call on one time axis, with its steps indented under it (the query rewrites,
+each source searched with the query it was sent, page reads, filters and
+extraction), like a distributed trace in an APM tool.
 
 The server never sees your message, only the search text, so the assistant
 passes a short label for your question (at most about 12 words, to keep it
