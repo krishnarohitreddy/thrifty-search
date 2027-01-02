@@ -5,6 +5,8 @@ Nothing has been released yet.
 
 ## [Unreleased]
 
+## [0.2.0] - 2027-01-02
+
 ### Added
 
 - The usage report lists the searches made for one question under it, with a

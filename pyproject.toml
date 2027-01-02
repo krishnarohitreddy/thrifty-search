@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "thrifty-search"
-version = "0.1.0"
+version = "0.2.0"
 description = "Local MCP server for token-budgeted web search and product price search that refuses when it cannot confirm an offer."
 readme = "README.md"
 requires-python = ">=3.11"
