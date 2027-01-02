@@ -67,12 +67,14 @@ class TestWebSearch(OfflineTest):
                            savings["approx_tokens"])
         check_consistent(savings, BROWSED)
 
-    def test_line_copies_the_saved_figure(self):
+    def test_line_copies_the_used_and_saved_figures(self):
         self.answer_with(found([record()]))
         out = json.loads(server.web_search(QUESTION))
-        saved = out["meta"]["savings"]["saved_tokens"]
+        savings = out["meta"]["savings"]
         self.assertEqual(out["savings_line"],
-                         f"Tokens saved (estimate): {saved:,}")
+                         f"Search tokens (estimate): "
+                         f"{savings['approx_tokens']:,} used, "
+                         f"{savings['saved_tokens']:,} saved")
 
     def test_no_claim_when_no_page_was_opened(self):
         for browsed in (0, None):
@@ -170,7 +172,8 @@ class TestProductSearch(OfflineTest):
                                  {"THRIFTY_SEARCH_PRODUCT_DETAIL": detail}):
                 out = json.loads(server.product_search("Sony WH-1000XM5"))
             self.assertRegex(out["savings_line"],
-                             r"^Tokens saved \(estimate\): [\d,]+$")
+                             r"^Search tokens \(estimate\): "
+                             r"[\d,]+ used, [\d,]+ saved$")
         self.assertNotIn("browsing_tokens", out["meta"])
         check_consistent(out["meta"]["savings"],
                          out["meta"]["savings"]["browsing_equiv_tokens"])

@@ -81,7 +81,7 @@ by the HTTP client.
 `./setup.sh` installs or updates the package with uv or pipx, registers the
 server with Claude Code for your user, adds `WebSearch` to `permissions.deny` in
 `~/.claude/settings.json` and a short note to `~/.claude/CLAUDE.md`
-(use these search tools, and end answers with the estimated tokens saved). WebFetch
+(use these search tools, and end answers with the estimated search tokens used and saved). WebFetch
 stays on. It also installs Playwright and downloads headless Chromium for
 [`read_page`](read-page.md). Edited files are backed up, `CLAUDE_CONFIG_DIR` is respected, and
 running it again is safe.

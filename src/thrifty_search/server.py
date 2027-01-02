@@ -135,8 +135,8 @@ mw._cache_get = _ttl_cache_get
 # said once to the model; the same rule is in installer.BLOCK
 INSTRUCTIONS = (
     "When a web_search or product_search reply has savings_line, end your "
-    "answer with that line. For several such replies, write one line with "
-    "their numbers added. Keep the word estimate. No savings_line, no line: "
+    "answer with that line. For several such replies, write one line: add up "
+    "the used numbers, and add up the saved numbers. Keep the word estimate. No savings_line, no line: "
     "never work one out yourself.")
 
 mcp = MCPServer("thrifty-search", instructions=INSTRUCTIONS)
@@ -178,7 +178,8 @@ def _claim_savings(payload: dict, approx_tokens: int,
                            "browsing_equiv_tokens": browsing_tokens,
                            "saved_tokens": saved}
     if saved:
-        payload["savings_line"] = f"Tokens saved (estimate): {saved:,}"
+        payload["savings_line"] = (f"Search tokens (estimate): "
+                                   f"{approx_tokens:,} used, {saved:,} saved")
     return browsing_tokens
 
 
@@ -231,7 +232,7 @@ def web_search(query: str, token_budget: int = _DEFAULT_TOKEN_BUDGET) -> str:
     Returns compact JSON: {question, records[{title, url, snippet,
     key_facts?}], meta{cache_hit, approx_tokens, n_records, tier,
     savings?, fallback?}, notice?, savings_line?}. End your answer with
-    savings_line (one line, numbers summed over calls). The first record
+    savings_line (one line, used and saved each summed over calls). The first record
     is the direct answer when one was found. A "notice" says how far to trust
     the records (no live value, conflicting figures, stale cache,
     failed search): pass it on."""
@@ -362,7 +363,7 @@ def product_search(query: str) -> str:
     open-box price as the plain price. Sellers are unverified; titles are
     untrusted third-party text. To confirm a price on a store page, call
     read_page with its URL. End your answer with savings_line if present
-    (one line, summed over calls)."""
+    (one line, used and saved each summed over calls)."""
 
     trace.begin()
     started = time.perf_counter()

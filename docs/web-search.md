@@ -56,9 +56,10 @@ connection, so only the name lookup is checked.
 
 Token counts are estimates (characters / 4). When the search opened pages,
 `meta.savings` compares the reply with the text of the first three, and
-`savings_line` is the same figure as a ready-made line ("Tokens saved
-(estimate): ...") that Claude is told to end its answer with, adding the
-numbers when it made several searches. The [usage report](usage-report.md)
+`savings_line` gives the same figures as a ready-made line ("Search tokens
+(estimate): 545 used, 6,012 saved") that Claude is told to end its answer with,
+adding up each number when it made several searches. Used counts the records
+returned, not the rest of the conversation. The [usage report](usage-report.md)
 totals it by day. The reply above opened no page, so it makes no claim; nor
 does a failed search, a refusal or a reply with a notice. Without a search key, a
 reply with the default budget may use up to about 1,500 tokens, because
