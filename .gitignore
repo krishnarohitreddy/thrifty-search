@@ -33,6 +33,7 @@ eval/search-*
 .DS_Store
 .idea/
 .vscode/
-.claude/
+.claude/*
+!.claude/settings.json
 .cursor/
 CLAUDE.local.md

@@ -84,6 +84,10 @@ Product search is measured separately, in Part 2.
   the key, 758 without).
 - **13.2× fewer tokens — on the search step only** (736 vs 9,742,
   50 paired questions, both sides captured and counted in full).
+- **Why the README says 6,557 against 545.** It is a different test. The
+  README's regular search is a script that runs one Google search and reads the
+  top 3 pages; the 9,742 here is an assistant's built-in browsing. The
+  questions differ too, so compare figures only within one test.
 - Benchmark: 275 questions, expected answers fixed in advance,
   mechanical scoring. Method written up in two papers under review
   at IEEE COMPSAC 2027 and IEEE BigDataService 2027.

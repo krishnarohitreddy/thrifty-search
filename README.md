@@ -13,6 +13,10 @@ your own keys for better coverage.
 
 Status: alpha, not yet published to PyPI. Developed for macOS and Linux.
 
+![Animation: a regular search prints a 6,557-token receipt, thrifty-search a 545-token one](https://raw.githubusercontent.com/krishnarohitreddy/thrifty-search/main/docs/images/token-receipt.gif)
+
+*An animation of the measured medians below, not a screen recording.*
+
 ## Compared with regular search
 
 | | With a Serper key | Without a key | Regular search |
