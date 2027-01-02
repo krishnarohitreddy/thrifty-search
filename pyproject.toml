@@ -9,7 +9,7 @@ description = "Local MCP server for token-budgeted web search and product price 
 readme = "README.md"
 requires-python = ">=3.11"
 license = "MIT"
-authors = [{name = "Rohit Reddy"}]
+authors = [{name = "Rohit Reddy Krishna"}]
 license-files = ["LICENSE"]
 keywords = ["mcp", "model-context-protocol", "llm", "search", "web-search", "product-search", "claude"]
 classifiers = [
