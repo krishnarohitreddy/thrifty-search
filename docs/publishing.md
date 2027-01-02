@@ -1,13 +1,21 @@
 # Publishing
 
-Steps for the maintainer. Nothing here has been published or submitted yet,
-and each step needs the maintainer's own logins.
+Steps for the maintainer. Each step needs the maintainer's own logins.
 
-Until the first release is on PyPI, no committed file should tell users to
-install `thrifty-search` from PyPI: the name is unclaimed, so anyone could
-register it.
+Status as of January 1, 2027: steps 1 to 3 are done. The PyPI account was
+created, the email verified and two-factor authentication turned on; the
+pending Trusted Publisher was added and the GitHub `pypi` environment
+created with the maintainer as required reviewer; and version 0.1.0 was
+released to PyPI on January 1, 2027. The registry listings in steps 4
+and 5 have not been submitted yet.
+
+Before the first release was on PyPI, no committed file could tell users
+to install `thrifty-search` from PyPI: the name was unclaimed, so anyone
+could have registered it.
 
 ## 1. Set up Trusted Publishing (once)
+
+Done on January 1, 2027.
 
 1. Check the name is still free: <https://pypi.org/project/thrifty-search/>
    should not exist.
@@ -22,6 +30,8 @@ register it.
 No API token is needed or should be stored.
 
 ## 2. Release
+
+Version 0.1.0 was released this way on January 1, 2027.
 
 1. Set the version in `pyproject.toml`, `src/thrifty_search/__init__.py` and
    `server.json`, and date the section in `CHANGELOG.md`.
@@ -44,6 +54,9 @@ release a higher version.
 
 ## 3. Add the PyPI install line (after step 2 succeeds)
 
+Done on January 1, 2027, in the docs update that followed the 0.1.0
+release; `docs/installation.md` leads with the PyPI route too.
+
 Put this first under `## Install` in `README.md`, keeping the clone and
 `./setup.sh` route below it:
 
@@ -59,6 +72,9 @@ Say next to it that `pipx install thrifty-search` or
 turn off Claude's built-in web search.
 
 ## 4. Official MCP registry
+
+Not yet submitted. The `packages` entry below is already in `server.json`
+(added January 1, 2027); only the `mcp-publisher` steps remain.
 
 The registry checks that the PyPI package exists and that its README holds the
 `mcp-name:` comment, which `README.md` already has.
@@ -127,6 +143,8 @@ The registry checks that the PyPI package exists and that its README holds the
    Then commit the updated `server.json`.
 
 ## 5. Glama
+
+Not yet submitted.
 
 Sign in at <https://glama.ai/mcp/servers>, use **Add Server** with the
 repository URL, and claim the listing; `glama.json` names the maintainer. This

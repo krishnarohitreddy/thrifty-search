@@ -1,32 +1,39 @@
 # Installation
 
-The [README](../README.md#install) covers the basic install: clone,
-`./setup.sh`, and the Claude Code one-liner. This page covers the rest:
-installing the command yourself, other clients, updating and removing a
-manual install, and trying the server without a client.
+The [README](../README.md#install) covers the basic install:
+`pip install thrifty-search`, the Claude Code one-liner, and the clone and
+`./setup.sh` route. This page covers the rest: installing the command
+yourself, other clients, updating and removing a manual install, and trying
+the server without a client.
 
 ## Install the command yourself
 
+From PyPI:
+
 ```sh
-uv tool install .      # or: pipx install .
+uv tool install thrifty-search      # or: pipx install thrifty-search
 ```
 
 pipx uses the Python it runs on. If that is older than 3.11, name a newer
-one: `pipx install --python python3.12 .`
+one: `pipx install --python python3.12 thrifty-search`
 
 That installs no browser, so `read_page` reads plain pages only. For pages
 that need JavaScript:
 
 ```sh
-uv tool install '.[browser]'      # or: pipx install '.[browser]'
+uv tool install 'thrifty-search[browser]'      # or: pipx install 'thrifty-search[browser]'
 thrifty-search install-browser
 ```
 
-To update, `git pull` and run `uv tool install --reinstall '.[browser]'` (or
-`pipx install --force '.[browser]'`). Keep `[browser]` if you installed with
-it: reinstalling from `.` alone removes Playwright. Then run
+To update, run `uv tool install --reinstall 'thrifty-search[browser]'` (or
+`pipx install --force 'thrifty-search[browser]'`). Keep `[browser]` if you
+installed with it: reinstalling without it removes Playwright. Then run
 `thrifty-search install-browser` again, since a newer Playwright may need a
 newer Chromium.
+
+From a clone instead, replace the package name with the path:
+`uv tool install .` and `uv tool install '.[browser]'`, and `git pull`
+before reinstalling to update.
 
 To remove it, run `uv tool uninstall thrifty-search` (or
 `pipx uninstall thrifty-search`); this keeps the files in

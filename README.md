@@ -13,7 +13,7 @@ your own keys for better coverage.
 [![CI](https://github.com/krishnarohitreddy/thrifty-search/actions/workflows/ci.yml/badge.svg)](https://github.com/krishnarohitreddy/thrifty-search/actions)
 [![Licence: MIT](https://img.shields.io/badge/licence-MIT-blue.svg)](https://github.com/krishnarohitreddy/thrifty-search/blob/main/LICENSE)
 
-Status: alpha, not yet published to PyPI. Developed for macOS and Linux.
+Status: alpha. Developed for macOS and Linux.
 
 ![Animation: a regular search prints a 6,557-token receipt, thrifty-search a 545-token one; then the product search results](https://raw.githubusercontent.com/krishnarohitreddy/thrifty-search/main/docs/images/token-receipt.gif)
 
@@ -61,9 +61,25 @@ and what the server cannot do: [docs/limitations.md](https://github.com/krishnar
 
 ## Install
 
-You need Python 3.11 or newer, [uv](https://docs.astral.sh/uv/) or
-[pipx](https://pipx.pypa.io/), and Claude Code
+You need Python 3.11 or newer and Claude Code
 ([other clients](https://github.com/krishnarohitreddy/thrifty-search/blob/main/docs/installation.md)).
+
+```sh
+pip install thrifty-search
+claude mcp add --scope user thrifty-search -- thrifty-search
+```
+
+Where the system Python refuses `pip install`, use `pipx install
+thrifty-search` or `uv tool install thrifty-search` instead. This route
+leaves out the browser: for pages that need JavaScript, install
+`thrifty-search[browser]` and run `thrifty-search install-browser`. It
+does not turn off Claude's built-in web search. Restart Claude Code
+afterwards.
+
+Or install from source, which adds the browser and **turns off Claude's
+built-in web search**, so searches go through thrifty-search. This route
+needs [uv](https://docs.astral.sh/uv/) or
+[pipx](https://pipx.pypa.io/):
 
 ```sh
 git clone https://github.com/krishnarohitreddy/thrifty-search.git
@@ -73,19 +89,14 @@ cd thrifty-search
 
 It lists what it will change and asks once. It also installs Playwright and
 a headless Chromium for `read_page`: about 160 MB to download (190 MB on
-Linux) and 370 MB on disk. It registers the server with Claude Code and
-**turns off Claude's built-in web search**, so searches go through
-thrifty-search. Restart Claude Code afterwards.
+Linux) and 370 MB on disk. It registers the server with Claude Code.
+Restart Claude Code afterwards.
 
-Manual Claude Code registration, if you did not let setup do it:
-
-```sh
-claude mcp add --scope user thrifty-search -- thrifty-search
-```
-
-Update with `git pull && ./setup.sh`; remove everything, including your
-local search history, with `thrifty-search uninstall`. Other clients,
-manual installs and uninstall detail:
+Update a PyPI install with `pip install --upgrade thrifty-search` (or the
+pipx or uv equivalent), a source install with `git pull && ./setup.sh`;
+remove everything, including your local search history, with
+`thrifty-search uninstall`. Other clients, manual installs and uninstall
+detail:
 [docs/installation.md](https://github.com/krishnarohitreddy/thrifty-search/blob/main/docs/installation.md). Setup options are in
 [Configuration](https://github.com/krishnarohitreddy/thrifty-search/blob/main/docs/configuration.md#setup).
 
