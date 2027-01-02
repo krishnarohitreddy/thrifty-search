@@ -1,4 +1,4 @@
-"""Release files: versions, links that work on PyPI, no premature PyPI install."""
+"""Release files: versions, links that work on PyPI, PyPI install lines."""
 import json
 import re
 import sys
@@ -33,15 +33,20 @@ class PackagingTest(unittest.TestCase):
                 path = link.removeprefix(f"{REPO}/blob/main/").split("#")[0]
                 self.assertTrue((ROOT / path).is_file(), link)
 
-    # remove once the package is on PyPI; see docs/publishing.md
-    def test_nothing_installs_from_pypi_yet(self):
-        self.assertNotIn("packages", json.loads(read("server.json")))
-        pattern = re.compile(r"(uvx|(pip|pipx|uv tool) install)\s+"
+    # the package is on PyPI since 0.1.0; see docs/publishing.md
+    def test_installs_from_pypi_point_at_the_real_package(self):
+        packages = json.loads(read("server.json"))["packages"]
+        self.assertEqual(len(packages), 1)
+        package = packages[0]
+        self.assertEqual(package["registryType"], "pypi")
+        self.assertEqual(package["registryBaseUrl"], "https://pypi.org")
+        self.assertEqual(package["identifier"], "thrifty-search")
+        self.assertEqual(package["version"], __version__)
+        pattern = re.compile(r"(pip|pipx|uv tool) install\s+"
                              r"['\"]?thrifty-search")
-        pages = [ROOT / "README.md", *(ROOT / "docs").glob("*.md")]
-        for page in pages:
-            if page.name != "publishing.md":
-                self.assertIsNone(pattern.search(page.read_text("utf-8")), page)
+        for page in (ROOT / "README.md", ROOT / "docs" / "installation.md"):
+            self.assertIsNotNone(pattern.search(page.read_text("utf-8")),
+                                 page)
 
     def test_release_runs_only_on_a_published_release(self):
         workflow = read(".github/workflows/release.yml")
