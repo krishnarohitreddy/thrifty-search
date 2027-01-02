@@ -7,6 +7,13 @@ Nothing has been released yet.
 
 ### Added
 
+- The usage report lists the searches made for one question under it, with a
+  timeline of the calls. Tools take an optional `user_question` (the user's
+  message, word for word), logged with each call; calls without it are grouped
+  when they ran close together. The report counts questions and searches.
+- Trace steps record when they started (`at`) and the trace its length (`ms`).
+  The report draws each call's steps as a waterfall, so parallel searches and
+  page reads show as overlapping bars.
 - Each request-log line has a `trace`: what every source returned, which pages
   were read, what each filter dropped and why, with tokens and timings, and the
   step that decided a refusal. The usage report shows it under the answer.

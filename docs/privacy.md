@@ -29,6 +29,8 @@ In `~/.cache/thrifty-search` (or `THRIFTY_SEARCH_HOME`):
   each source, the addresses read (without passwords, secret-looking values or
   fragments), counts, reasons and timings, but no page text.
   `THRIFTY_SEARCH_TRACE=counts` leaves the rewrites and addresses out.
+  When the assistant passes it, the line also has `user_question`: your
+  message that the search was made for, word for word.
 - `report.html`: written only when you run `thrifty-search report`. It contains
   your queries and their answers.
 - Cache files: responses for web and product searches, in plain text. Expired

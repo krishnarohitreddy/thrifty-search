@@ -4,8 +4,21 @@
 thrifty-search report
 ```
 
-It opens a local page showing, for each day, your queries, their answers
-and the estimated tokens saved.
+It opens a local page showing, for each day, your questions, the searches
+made for each, their answers and the estimated tokens saved.
+
+## One question, several searches
+
+An assistant often searches more than once for one question, rewriting it
+as it goes. The page lists those searches under the question, with their
+tokens added up and a **Timeline** of the calls on one time axis.
+
+The server never sees your message, only the search text, so the assistant
+passes your question to each tool as `user_question`. Calls with the same
+`user_question` within 30 minutes are one question. Calls logged without one
+(an assistant that leaves it out, or an older version) are grouped when each
+began within 90 seconds of the last one ending, and headed "N searches close
+together". The top of the page counts questions and searches separately.
 
 The page is written to `~/.cache/thrifty-search/report.html` (replaced
 each time), loads nothing from the network and is readable only by your
@@ -29,9 +42,14 @@ and answer, as a public GitHub issue. Nothing is sent until you click one. See
 
 ## How a search went
 
-Open **Answer** next to a query to see what the caller got and, below it, the
-steps behind it. This comes from the `trace` field of the request log; calls
-logged by an older version have none.
+Open **Answer** under a search to see what the caller got and, below it,
+**How the search went**: the steps behind it. This comes from the `trace` field of
+the request log; calls logged by an older version have none.
+
+The steps are drawn as a waterfall, as in an APM trace view: one bar per step,
+placed where it started on the call's time axis and as long as it took, so
+searches and page reads that ran side by side overlap. Hover a bar for its
+counts. The numbered list under it is the same steps as text.
 
 | Step | Shows |
 |---|---|
@@ -52,7 +70,8 @@ Where an answer was lost shows up as:
 
 A call that ended without an answer names the step that decided it, and the top
 of the page counts those calls by step. Steps of parallel searches are listed in
-the order they finished.
+the order they finished. Calls logged before steps had start times show each step's
+length as a bar from zero instead, without overlaps.
 
 Traces hold counts, reasons and timings, never page text. They take room in the
 request log, so its size limit may be reached sooner.

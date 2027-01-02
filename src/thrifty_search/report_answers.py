@@ -9,7 +9,6 @@ from __future__ import annotations
 from html import escape
 from urllib.parse import urlsplit
 
-from . import report_trace
 
 
 def _text(value: object) -> str:
@@ -125,8 +124,9 @@ def _page(response: dict) -> str:
     ))
 
 
-def answer_block(tool: str, response: object, trace: object = None) -> str:
-    """A collapsed block showing what the caller got back, and how."""
+def answer_block(tool: str, response: object, how: str = "") -> str:
+    """A collapsed block showing what the caller got back and, after it,
+    `how`: how the search went."""
     if not isinstance(response, dict):
         body = "<p>No answer was stored for this call.</p>"
     elif tool == "product_search":
@@ -138,5 +138,5 @@ def answer_block(tool: str, response: object, trace: object = None) -> str:
         body = (_paragraph("Notice", response.get("notice"))
                 + (f"<ol>{records}</ol>" if records
                    else "<p>No records were returned.</p>"))
-    return (f'<details class="a"><summary>Answer</summary>{body}'
-            f"{report_trace.steps_block(trace)}</details>")
+    return (f'<details class="a"><summary>Answer</summary>{body}{how}'
+            "</details>")

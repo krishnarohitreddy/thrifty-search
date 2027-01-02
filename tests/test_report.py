@@ -232,5 +232,62 @@ class ProductLoggingTest(OfflineTest):
         self.assertIn("REFUSAL", server.product_search(""))
 
 
+class GroupTest(unittest.TestCase):
+    """Searches made for one question are listed under it."""
+
+    def calls(self, *logged):
+        return [report.parse_line(line(q, t, **f)) for q, t, f in logged][::-1]
+
+    def test_one_question_two_rewrites(self):
+        asked = "who is the <president> of gaza"
+        calls = self.calls(
+            ("who governs Gaza", "2026-12-30T12:00:10+00:00",
+             {"user_question": asked, "latency_ms": 4000,
+              "approx_tokens": 700, "saved_tokens_est": 9000,
+              "browsing_tokens": 9700}),
+            ("Gaza committee head", "2026-12-30T12:00:30+00:00",
+             {"user_question": asked, "latency_ms": 5000,
+              "approx_tokens": 600}))
+        self.assertEqual([len(g) for g in report.group_calls(calls)], [2])
+        page = report.render_html(calls)
+        self.assertEqual(page.count('<tr class="g">'), 1)
+        self.assertEqual(page.count('<tr class="sub">'), 2)
+        self.assertIn("&lt;president&gt;", page)
+        self.assertNotIn("<president>", page)
+        self.assertIn("<td>2 searches</td>", page)
+        self.assertIn('<td class="n">1,300</td><td class="n">9,000</td>', page)
+        self.assertIn("<dt>Questions</dt><dd>1</dd>", page)
+        self.assertIn("<dt>Searches</dt><dd>2</dd>", page)
+        # the first call started 4 s before it was logged
+        first = calls[-1].started
+        self.assertEqual(f"{first:%M:%S}", "00:06")
+        self.assertIn(f'<tr class="g"><td>{first:%H:%M:%S}</td>', page)
+        self.assertIn("<summary>Timeline</summary>", page)
+
+    def test_questions_are_kept_apart(self):
+        calls = self.calls(
+            ("a", "2026-12-30T12:00:00+00:00", {"user_question": "first"}),
+            ("b", "2026-12-30T12:00:05+00:00", {"user_question": "second"}),
+            ("c", "2026-12-30T12:00:10+00:00", {}),
+            ("d", "2026-12-30T12:50:00+00:00", {"user_question": "second"}))
+        self.assertEqual([[c.query for c in g]
+                          for g in report.group_calls(calls)],
+                         [["d"], ["c"], ["b"], ["a"]])
+
+    def test_without_a_question_calls_close_together_are_one(self):
+        calls = self.calls(
+            ("a", "2026-12-30T12:00:00+00:00", {}),
+            ("b", "2026-12-30T12:00:40+00:00", {}),
+            ("c", "2026-12-30T12:10:00+00:00", {}))
+        self.assertEqual([[c.query for c in g]
+                          for g in report.group_calls(calls)],
+                         [["c"], ["a", "b"]])
+        page = report.render_html(calls)
+        self.assertIn("2 searches close together", page)
+        # a lone search keeps its plain row
+        self.assertEqual(page.count('<tr class="g">'), 1)
+        self.assertEqual(page.count('<tr class="sub">'), 2)
+
+
 if __name__ == "__main__":
     unittest.main()

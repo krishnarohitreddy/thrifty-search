@@ -4,6 +4,10 @@ Run `thrifty-search report`. The page holds your queries, so
 it is written owner-only and never inside a git work tree on request. It has
 no scripts or external assets, and its Content-Security-Policy blocks both.
 Its feedback links send nothing until one is clicked; see feedback.py.
+
+Searches made for one question are listed under it, with a timeline of the
+calls. The question is the user_question the caller passed; calls logged
+without one are grouped when they ran close together.
 """
 
 from __future__ import annotations
@@ -16,7 +20,7 @@ import tempfile
 import webbrowser
 from collections.abc import Iterable, Sequence
 from dataclasses import dataclass
-from datetime import date, datetime, timezone
+from datetime import date, datetime, timedelta, timezone
 from html import escape
 from itertools import groupby
 from pathlib import Path
@@ -30,6 +34,10 @@ CSP = ("default-src 'none'; style-src 'unsafe-inline'; "
 _MAX_TOKENS = 10**12
 # the newest queries listed one by one; day and total figures cover all
 MAX_ROWS = 200
+# calls with no question named, this close together, were made for one
+GROUP_GAP_S = 90
+# the same question asked again after this long is asked anew
+QUESTION_GAP_S = 30 * 60
 _SECURITY_URL = ("https://github.com/krishnarohitreddy/thrifty-search/"
                  "security/advisories/new")
 
@@ -63,6 +71,9 @@ td.q{overflow-wrap:anywhere}
 details.a{margin:.25rem 0;padding:0;border:0;background:none}
 details.a ol,details.a ul{padding-left:1.25rem}
 a{color:var(--bar)}
+tr.g td{border-top:2px solid var(--line)}
+tr.t td{border-top:0;padding-top:0}
+tr.sub td:first-child{padding-left:1.25rem}
 .send{display:inline-block;padding:.4rem .9rem;border-radius:.5rem;
 background:var(--card);border:1px solid var(--bar);font-weight:700}
 """
@@ -80,6 +91,14 @@ class Call:
     cache_hit: bool
     response: object = None
     trace: object = None
+    user_question: str | None = None
+    # how long the call took, when the line says
+    ms: float | None = None
+
+    @property
+    def started(self) -> datetime:
+        """When the call began: lines are logged as it ends."""
+        return self.at - timedelta(milliseconds=self.ms or 0)
 
 
 def _count(value: object) -> int | None:
@@ -107,11 +126,19 @@ def parse_line(line: str) -> Call | None:
     saved = (_count(entry.get("saved_tokens_est"))
              if _count(entry.get("browsing_tokens")) else None)
     tool = entry.get("tool")
+    asked = entry.get("user_question")
+    trace = entry.get("trace")
+    took = trace.get("ms") if isinstance(trace, dict) else None
+    if report_trace.ms(took) is None:
+        took = entry.get("latency_ms")
     return Call(at=at, query=query,
                 tool=tool if isinstance(tool, str) else "web_search",
                 tokens=tokens, saved=saved,
                 cache_hit=entry.get("cache_hit") is True,
-                response=entry.get("response"), trace=entry.get("trace"))
+                response=entry.get("response"), trace=trace,
+                user_question=(asked.strip() or None
+                               if isinstance(asked, str) else None),
+                ms=report_trace.ms(took))
 
 
 def read_logs(paths: Iterable[Path]) -> tuple[list[Call], int]:
@@ -155,18 +182,83 @@ def _feedback_link(label: str, call: Call | None = None,
             f'referrerpolicy="no-referrer">{label}</a>')
 
 
+def _wide(block: str) -> str:
+    """`block` in a row of its own under the time, as wide as the table."""
+    return (f'<tr class="t"><td></td><td colspan="4">{block}</td></tr>'
+            if block else "")
+
+
 def _row(call: Call) -> str:
+    """The call's row, and under it, as wide as the table, its answer and
+    how the search went."""
     cached = " (cache)" if call.cache_hit else ""
     return (f"<tr><td>{call.at:%H:%M:%S}</td>"
-            f'<td class="q">{escape(call.query)}'
-            f"{report_answers.answer_block(call.tool, call.response, call.trace)}"
+            f'<td class="q">{escape(call.query)}<br>'
             f'<span class="figures">{_feedback_link("Report this search", call)}'
             " &middot; "
             f'{_feedback_link("Report with question and answer", call, True)}'
             " (both public)</span></td>"
             f"<td>{escape(call.tool)}{cached}</td>"
             f'<td class="n">{_number(call.tokens)}</td>'
-            f'<td class="n">{_number(call.saved)}</td></tr>')
+            f'<td class="n">{_number(call.saved)}</td></tr>'
+            + _wide(report_answers.answer_block(
+                call.tool, call.response,
+                report_trace.steps_block(call.trace))))
+
+
+def _same_question(before: Call, after: Call) -> bool:
+    gap = (after.started - before.at).total_seconds()
+    if before.user_question or after.user_question:
+        return (before.user_question == after.user_question
+                and gap <= QUESTION_GAP_S)
+    return gap <= GROUP_GAP_S
+
+
+def group_calls(calls: Sequence[Call]) -> list[list[Call]]:
+    """The calls made for each question: newest question first, its calls
+    oldest first. `calls` must be newest first."""
+    groups: list[list[Call]] = []
+    for call in reversed(calls):
+        if groups and _same_question(groups[-1][-1], call):
+            groups[-1].append(call)
+        else:
+            groups.append([call])
+    return groups[::-1]
+
+
+def _saved_total(calls: Sequence[Call]) -> int | None:
+    """Saved over the calls; None when none of them made a claim."""
+    claimed = [c.saved for c in calls if c.saved is not None]
+    return sum(claimed) if claimed else None
+
+
+def _timeline(group: Sequence[Call]) -> str:
+    """The group's calls as spans on one time axis."""
+    start = group[0].started
+    spans = [("", f"{c.tool}: {c.query}",
+              max(0.0, (c.started - start).total_seconds() * 1000), c.ms,
+              f"{c.tool}: {c.query}") for c in group]
+    took = (group[-1].at - start).total_seconds() * 1000
+    return ('<details class="a"><summary>Timeline</summary>'
+            + report_trace.waterfall(spans) + "</details>"
+            if took > 0 else "")
+
+
+def _group(group: Sequence[Call]) -> str:
+    """One question: a heading row, then a row per call."""
+    if len(group) == 1 and not group[0].user_question:
+        return _row(group[0])
+    first = group[0]
+    title = first.user_question or f"{len(group)} searches close together"
+    noun = "search" if len(group) == 1 else "searches"
+    return (f'<tr class="g"><td>{first.started:%H:%M:%S}</td>'
+            f'<td class="q"><strong>{escape(title)}</strong></td>'
+            f"<td>{len(group):,} {noun}</td>"
+            f'<td class="n">{_number(sum(c.tokens or 0 for c in group))}</td>'
+            f'<td class="n">{_number(_saved_total(group))}</td></tr>'
+            + _wide(_timeline(group))
+            + "".join(_row(c).replace("<tr>", '<tr class="sub">', 1)
+                      for c in group))
 
 
 def _day(day: date, calls: Sequence[Call], most_saved: int,
@@ -179,18 +271,20 @@ def _day(day: date, calls: Sequence[Call], most_saved: int,
     width = 100 * saved / most_saved if most_saved else 0
     return (
         f"<details><summary><strong>{day:%a %d %b %Y}</strong>"
-        f'<span class="figures">Queries: {len(calls):,} '
+        f'<span class="figures">Questions: {len(group_calls(calls)):,} '
+        f"&middot; searches: {len(calls):,} "
         f"(web {web:,}, product {product:,}, pages {pages:,}) &middot; "
         f"tokens returned: {tokens:,} &middot; "
         f"estimated tokens saved: {saved:,}</span>"
         f'<span class="track"><span class="bar" style="width:{width:.1f}%">'
         "</span></span></summary>"
-        + (f'<p class="note">{len(calls) - len(shown):,} older queries not '
+        + (f'<p class="note">{len(calls) - len(shown):,} older searches not '
            "listed.</p>" if len(shown) < len(calls) else "")
-        + '<div class="scroll"><table><thead><tr><th>Time</th><th>Query</th>'
-        '<th>Tool</th><th class="n">Tokens returned</th>'
+        + '<div class="scroll"><table><thead><tr><th>Time</th>'
+        '<th>Question / search</th><th>Tool</th>'
+        '<th class="n">Tokens returned</th>'
         '<th class="n">Est. saved</th></tr></thead><tbody>'
-        + "".join(map(_row, shown))
+        + "".join(map(_group, group_calls(shown)))
         + "</tbody></table></div></details>"
     )
 
@@ -201,7 +295,8 @@ def render_html(calls: Sequence[Call], skipped: int = 0) -> str:
             for day, group in groupby(calls, key=lambda c: c.at.date())]
     most_saved = max((_sum_saved(group) for _, group in days), default=0)
     totals = (
-        ("Queries", len(calls)),
+        ("Questions", sum(len(group_calls(group)) for _, group in days)),
+        ("Searches", len(calls)),
         ("Estimated tokens saved", _sum_saved(calls)),
         ("Tokens returned", sum(c.tokens or 0 for c in calls)),
         ("Cache hits", sum(c.cache_hit for c in calls)),
@@ -222,7 +317,8 @@ def render_html(calls: Sequence[Call], skipped: int = 0) -> str:
         f'<meta http-equiv="Content-Security-Policy" content="{CSP}">'
         '<meta name="viewport" content="width=device-width,initial-scale=1">'
         '<meta name="referrer" content="no-referrer">'
-        f"{localdata.REPORT_MARK}<style>{_STYLE}</style></head>"
+        f"{localdata.REPORT_MARK}<style>{_STYLE}{report_trace.STYLE}</style>"
+        "</head>"
         "<body><h1>thrifty-search: tokens saved by day</h1><dl>"
         + "".join(f"<div><dt>{label}</dt><dd>{value:,}</dd></div>"
                   for label, value in totals)
@@ -316,7 +412,11 @@ def main(argv: Sequence[str] | None = None) -> int:
     except OSError as exc:
         print(f"error: {exc}", file=sys.stderr)
         return 1
-    print(f"{len(calls)} queries, {skipped} lines skipped: {out.resolve()}")
+    questions = sum(len(group_calls(list(group)))
+                    for _, group in groupby(calls, key=lambda c: c.at.date()))
+    print(f"{questions} question{'' if questions == 1 else 's'}, "
+          f"{len(calls)} search{'' if len(calls) == 1 else 'es'}, "
+          f"{skipped} lines skipped: {out.resolve()}")
     if not args.no_open:
         webbrowser.open(out.resolve().as_uri())
     return 0

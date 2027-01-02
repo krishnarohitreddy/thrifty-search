@@ -4,7 +4,9 @@ A tool call opens a trace with begin(); whatever runs during the call adds
 steps to it, and finish() returns the dict that is logged. Each step has a
 kind (plan, search, fetch, filter, extract or verify) and only the fields that
 apply: source, query, queries, url, in, kept, drops, tokens_in, tokens, ms,
-cached and error. Page and result text is never recorded.
+cached and error, and `at`: when it started, in ms from the start of the
+call, so the report can draw it on a timeline. The trace's own `ms` is how
+long the whole call took. Page and result text is never recorded.
 
 A filter step is added only when something was removed or shortened. `drops`
 and `error` are short fixed labels. THRIFTY_SEARCH_TRACE=counts leaves out
@@ -78,6 +80,7 @@ class Trace:
         self._decided: dict[str, str] | None = None
         self._open = True
         self._lock = threading.Lock()
+        self.started = time.perf_counter()
 
     def add(self, step: Step) -> None:
         with self._lock:
@@ -97,7 +100,9 @@ class Trace:
         steps = self._steps
         if counts_only:
             steps = [_without_detail(s) for s in steps]
-        out: dict[str, Any] = {"detail": "counts" if counts_only else "full"}
+        out: dict[str, Any] = {
+            "detail": "counts" if counts_only else "full",
+            "ms": round((time.perf_counter() - self.started) * 1000, 1)}
         if refused and self._decided:
             out["decided_by"] = self._decided
         return {**out, **_fitted(steps)}
@@ -179,8 +184,11 @@ def step(kind: str, source: str = "", *, query: str = "",
     if current is None:
         return
     try:
+        now = time.perf_counter()
         if started is not None:
-            ms = (time.perf_counter() - started) * 1000
+            ms = (now - started) * 1000
+        # a step reported when it ended began `ms` earlier
+        at = max(0.0, (now - current.started) * 1000 - (ms or 0))
         drops = {_label(k): n for k, n in (drops or {}).items() if n}
         fields = {
             "source": source,
@@ -189,6 +197,7 @@ def step(kind: str, source: str = "", *, query: str = "",
             "url": safefetch.redact(url)[:MAX_TEXT_CHARS] if url else "",
             "in": seen, "kept": kept, "drops": drops,
             "tokens_in": tokens_in, "tokens": tokens,
+            "at": round(at, 1),
             "ms": None if ms is None else round(ms, 1),
             "cached": cached or None,
             "error": _label(error) if error else "",

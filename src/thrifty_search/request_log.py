@@ -3,11 +3,15 @@ request_log — append-only per-call observability log for searches.
 
 Every web_search and product_search call appends one JSON line:
 
-    {timestamp, tool, query, planner_mode, planner_ms, records_returned,
+    {timestamp, tool, query, user_question, planner_mode, planner_ms, records_returned,
      approx_tokens, cache_hit, latency_ms, browsing_tokens, saved_tokens_est,
      fallback, response, trace}
 
 `tool` names the MCP tool; lines written before it existed are web_search.
+
+`user_question` is the user's message the call was made to answer, as the
+caller passed it, so the report can list every search made for one
+question under it; null when the caller left it out.
 
 `response` is the exact payload the server returned for the call
 ({question, records, meta}) so the observability board can show, per
@@ -47,8 +51,8 @@ from pathlib import Path
 from . import config, log_retention
 from .cleantext import clean
 
-ENTRY_KEYS = ("timestamp", "tool", "query", "planner_mode", "planner_ms",
-              "records_returned", "approx_tokens", "cache_hit",
+ENTRY_KEYS = ("timestamp", "tool", "query", "user_question", "planner_mode",
+              "planner_ms", "records_returned", "approx_tokens", "cache_hit",
               "latency_ms", "browsing_tokens", "saved_tokens_est",
               "fallback", "response", "trace")
 
@@ -75,7 +79,8 @@ def make_entry(query, planner_mode=None, planner_ms=None,
                records_returned=0, approx_tokens=0, cache_hit=False,
                latency_ms=None, timestamp=None, response=None,
                fallback=None, tool="web_search",
-               browsing_tokens=None, trace=None) -> dict:
+               browsing_tokens=None, trace=None,
+               user_question=None) -> dict:
     """Build one log line's dict, in ENTRY_KEYS order.
 
     `response` is the exact payload returned to the caller for this
@@ -88,6 +93,9 @@ def make_entry(query, planner_mode=None, planner_ms=None,
         "tool": tool,
         "query": (query[:log_retention.MAX_QUERY_CHARS]
                   if isinstance(query, str) else query),
+        "user_question": (user_question[:log_retention.MAX_QUERY_CHARS]
+                          if isinstance(user_question, str)
+                          and user_question.strip() else None),
         "planner_mode": planner_mode,
         "planner_ms": planner_ms,
         "records_returned": records_returned,
@@ -123,7 +131,8 @@ def log_request(query, planner_mode=None, planner_ms=None,
                 records_returned=0, approx_tokens=0, cache_hit=False,
                 latency_ms=None, path=None, response=None,
                 fallback=None, tool="web_search",
-                browsing_tokens=None, trace=None) -> bool:
+                browsing_tokens=None, trace=None,
+                user_question=None) -> bool:
     """Build + append one entry. Never raises."""
     try:
         entry = make_entry(query, planner_mode=planner_mode,
@@ -133,7 +142,7 @@ def log_request(query, planner_mode=None, planner_ms=None,
                            cache_hit=cache_hit, latency_ms=latency_ms,
                            response=response, fallback=fallback,
                            tool=tool, browsing_tokens=browsing_tokens,
-                           trace=trace)
+                           trace=trace, user_question=user_question)
         return append_entry(entry, path=path)
     except Exception:
         return False

@@ -73,7 +73,22 @@ class TestCollector(TraceTest):
             thread = threading.Thread(target=target)
             thread.start()
             thread.join()
-        self.assertEqual(trace.finish()["steps"], [{"kind": "plan"}])
+        self.assertEqual([s["kind"] for s in trace.finish()["steps"]],
+                         ["plan"])
+
+    def test_steps_know_when_they_started_and_the_call_its_length(self):
+        trace.begin()
+        started = time.perf_counter()
+        time.sleep(0.02)
+        trace.step("plan")
+        trace.step("search", "bing", started=started)
+        got = trace.finish()
+        plan, search = got["steps"]
+        self.assertGreaterEqual(plan["at"], 15)
+        # a step given its start began then, not when it was reported
+        self.assertLess(search["at"], 5)
+        self.assertGreaterEqual(search["ms"], 15)
+        self.assertGreaterEqual(got["ms"], plan["at"])
 
     def test_a_search_that_outlives_its_call_does_not_reach_the_next(self):
         trace.begin()
@@ -257,6 +272,33 @@ class TestReport(TraceTest):
         self.assertIn("&lt;b&gt;x", page)
         self.assertNotIn("<b>x", page)
         self.assertNotIn("<i>", page)
+
+    def test_timed_steps_are_drawn_as_a_waterfall(self):
+        page = self.page({"ms": 400, "steps": [
+            {"kind": "plan", "source": "rules", "at": 0, "ms": 2},
+            {"kind": "search", "source": "<b>bing", "at": 2, "ms": 198},
+            {"kind": "search", "source": "brave", "at": 2, "ms": 300},
+            {"kind": "filter", "source": "token budget", "at": 390}]})
+        self.assertIn("How the search went</strong> &middot; 400 ms", page)
+        self.assertEqual(page.count('class="wf-bar'), 4)
+        self.assertIn('class="wf-bar k-search" style="left:0.50%;'
+                      'width:49.50%"', page)
+        # a step with no length is a mark where it happened
+        self.assertIn('style="left:97.50%;width:0.00%"', page)
+        self.assertIn("&lt;b&gt;bing", page)
+        self.assertNotIn("<b>bing", page)
+
+    def test_steps_without_start_times_are_drawn_from_zero(self):
+        page = self.page({"steps": [{"kind": "search", "ms": 12},
+                                    {"kind": "fetch", "ms": 48}]})
+        self.assertIn("Start times were not recorded", page)
+        self.assertIn('class="wf-bar k-search" style="left:0.00%;'
+                      'width:25.00%"', page)
+
+    def test_steps_without_any_timing_are_only_listed(self):
+        page = self.page({"steps": [{"kind": "search", "kept": 2}]})
+        self.assertIn("How the search went", page)
+        self.assertNotIn('class="wf-bar', page)
 
     def test_old_lines_and_damaged_traces_show_nothing(self):
         for logged in (None, "x", {}, {"steps": "x"}, {"steps": [1]},
