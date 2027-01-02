@@ -20,6 +20,9 @@ commands:
   install-browser
               download Chromium for read_page (needs the 'browser' extra)
   uninstall   undo ./setup.sh and delete the local search history
+
+options:
+  --version   show the version
 """
 
 
@@ -60,6 +63,10 @@ def main(argv: Sequence[str] | None = None) -> int:
     command = args[0] if args else ""
     if command in ("-h", "--help"):
         print(HELP, end="")
+        return 0
+    if command == "--version":
+        from . import __version__
+        print(f"thrifty-search {__version__}")
         return 0
     if command == "report":
         from . import report

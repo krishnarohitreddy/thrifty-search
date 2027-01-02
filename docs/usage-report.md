@@ -10,11 +10,20 @@ and the estimated tokens saved.
 The page is written to `~/.cache/thrifty-search/report.html` (replaced
 each time), loads nothing from the network and is readable only by your
 account. It contains your queries and answers, so think before sharing
-it. The estimate compares each call with a fixed assumed baseline, not
-with a measurement of your query. Each `web_search` and full
-`product_search` reply carries the same per-call estimate in
-`meta.savings`, and a `savings_line` that Claude repeats at the end of its
-answer. Failed, refused and noticed replies carry neither.
+it. The estimate is the text of the first three pages the call opened (up to
+20,000 characters each), minus the tokens it returned. It is still an
+estimate: your assistant might have opened other pages, or fewer. Each
+`web_search` and full `product_search` reply carries it in `meta.savings`,
+with a `savings_line` that Claude repeats at the end of its answer.
+
+Some calls carry neither and show a dash in the report: those that opened no
+page (direct answers such as package versions, and Serper shopping prices),
+and failed, refused and noticed replies. Calls logged by an older version,
+which used a fixed figure, also show a dash and are left out of the totals.
+
+Links on the page let you report a problem, with or without a search's question
+and answer, as a public GitHub issue. Nothing is sent until you click one. See
+[feedback.md](feedback.md).
 
 **Cleanup is automatic.** The server tidies up on a background thread at
 startup and then hourly, and the log is also trimmed as it is written. No

@@ -13,8 +13,12 @@ docs/                 reference documentation
 A request to `web_search` goes `server.py` to `fallback.py` (time budget) to
 `router.py` (tax-limit table and live routes) to `middleware.py` (web search). `product_search` uses
 `price_check.py`, `price_rules.py` and `recommend.py` with Serper, else
-`hybrid.py` and `shopping.py`. `read_page` is `readpage.py`, with
-`pagebrowser.py`, `egress.py` and `pagecontent.py`.
+`hybrid.py` and `shopping.py`; `handoff.py` words what a refusal passes on.
+`read_page` is `readpage.py`, with `pagebrowser.py`, `egress.py` and
+`pagecontent.py`.
+
+Releasing and directory listings: [publishing.md](publishing.md). Recording
+the demo: [demo.md](demo.md).
 
 ## Tests
 
@@ -31,6 +35,9 @@ Run unit tests from `tests/`. They need no keys and no network:
 modules load. New tests must fake every request.
 
 ## Live runs and evals
+
+The web-search and product-search benchmarks are described in
+[benchmarks.md](benchmarks.md).
 
 These make real requests, and keys in your environment are used and cost money.
 

@@ -1,13 +1,15 @@
-"""`thrifty-search feedback`: a report the user reviews and sends themselves.
+"""Reports to the maintainer that the user reviews and sends themselves.
 
-The only way out is a browser opened on a prefilled GitHub issue, after the
-user has seen the text and typed "send" at a terminal. It is deliberately not
-an MCP tool, so a model cannot send anything.
+There are two ways out, both a browser opened on a prefilled GitHub issue:
+`thrifty-search feedback`, after the user has seen the text and typed "send" at
+a terminal, and a link the user clicks on the usage report page. It is
+deliberately not an MCP tool, so a model cannot send anything.
 """
 
 from __future__ import annotations
 
 import argparse
+import json
 import os
 import platform
 import re
@@ -30,6 +32,9 @@ ISSUE_URL = "https://github.com/krishnarohitreddy/thrifty-search/issues/new"
 MAX_URL_CHARS = 7500
 SUMMARY_DAYS = 7
 RECENT_CHOICES = 5
+_MAX_QUERY_CHARS = 1000
+_MAX_ANSWER_CHARS = 4000
+PROMPT = "(Write here what went wrong, or what you wish it did.)"
 _TOOLS = ("web_search", "product_search", "read_page")
 
 _SECRET_NAME = re.compile(r"KEY|TOKEN|SECRET|PASSWORD|PASSWD", re.IGNORECASE)
@@ -66,7 +71,8 @@ class Draft:
     body: str
 
     def url(self) -> str:
-        return f"{ISSUE_URL}?{urlencode({'title': self.title, 'body': self.body})}"
+        fields = {"title": self.title, "body": self.body}
+        return f"{ISSUE_URL}?{urlencode(fields, errors='replace')}"
 
 
 def redact(text: str) -> str:
@@ -140,28 +146,90 @@ def call_metadata(call: report.Call) -> str:
                      if value is not None)
 
 
+def _cut(text: str, limit: int) -> str:
+    return text if len(text) <= limit else text[:limit].rstrip() + " [shortened]"
+
+
+def _block(text: str) -> str:
+    """`text` as a code block it cannot end: in one, GitHub shows markup and
+    @names as plain text."""
+    longest = max(map(len, re.findall(r"`+", text)), default=0)
+    fence = "`" * max(3, longest + 1)
+    return f"{fence}text\n{text}\n{fence}"
+
+
+def _answer(call: report.Call) -> str:
+    """The stored reply, without the bookkeeping that call_metadata covers."""
+    response = call.response
+    if response is None:
+        return "(no answer was stored)"
+    if isinstance(response, dict):
+        response = {k: v for k, v in response.items()
+                    if k not in ("meta", "question", "savings_line")}
+    return json.dumps(response, ensure_ascii=False, indent=1, default=str)
+
+
+def _call_sections(call: report.Call, include_text: bool) -> list[str]:
+    """With `include_text`, the last section is left for _fit to fill in."""
+    sections = [f"## One call\n\n{call_metadata(call)}"]
+    if include_text:
+        # redacted before it is cut, so that no half of a key is left behind
+        query = _cut(redact(" ".join(call.query.split())), _MAX_QUERY_CHARS)
+        sections += [f"## Question\n\n{_block(query)}", ""]
+    return sections
+
+
+def _environment() -> str:
+    return ("## Environment\n\n"
+            f"- thrifty-search: {__version__}\n"
+            f"- OS: {platform.system()} {platform.release()} "
+            f"({platform.machine()})\n"
+            f"- Python: {platform.python_version()}\n"
+            f"- tier: {tiers.current_tier()}")
+
+
+def _fit(title: str, sections: list[str], call: report.Call | None,
+         include_text: bool) -> Draft:
+    """The draft, its answer shortened until the address is short enough."""
+    def draft(last: list[str]) -> Draft:
+        return Draft(redact(title), "\n\n".join(sections + last))
+
+    if call is None:
+        return draft([])
+    extra = _call_sections(call, include_text)
+    if not include_text:
+        return draft(extra)
+    answer = redact(_answer(call))
+    limit = _MAX_ANSWER_CHARS
+    while limit > 100:
+        extra[-1] = f"## Answer\n\n{_block(_cut(answer, limit))}"
+        if len(draft(extra).url()) <= MAX_URL_CHARS:
+            return draft(extra)
+        limit = limit * 3 // 4
+    extra[-1] = "## Answer\n\n(too long to include)"
+    return draft(extra)
+
+
 def build_draft(message: str, calls: Sequence[report.Call] | None,
                 call: report.Call | None = None,
-                include_query: bool = False) -> Draft:
+                include_text: bool = False) -> Draft:
+    """The terminal report. `include_text` adds the call's question and answer."""
     message = redact(message).strip()
-    sections = [
-        f"## Message\n\n{message}",
-        "## Environment\n\n"
-        f"- thrifty-search: {__version__}\n"
-        f"- OS: {platform.system()} {platform.release()} "
-        f"({platform.machine()})\n"
-        f"- Python: {platform.python_version()}\n"
-        f"- tier: {tiers.current_tier()}",
-        f"## Usage, last {SUMMARY_DAYS} days\n\n{usage_summary(calls)}",
-    ]
-    if call is not None:
-        details = call_metadata(call)
-        if include_query:
-            details += f"\n- query: {' '.join(call.query.split())}"
-        sections.append(f"## One call\n\n{details}")
     first = (message.splitlines() or [""])[0]
-    return Draft(redact(f"Feedback: {first[:60]}"),
-                 redact("\n\n".join(sections)))
+    return _fit(f"Feedback: {first[:60]}", [
+        f"## Message\n\n{message}", _environment(),
+        f"## Usage, last {SUMMARY_DAYS} days\n\n{usage_summary(calls)}",
+    ], call, include_text)
+
+
+def page_link(call: report.Call | None = None,
+              include_text: bool = False) -> str:
+    """The address behind a link on the usage report page. Nothing is sent
+    until the user clicks it, and they write the message on GitHub."""
+    tool = _code(call.tool) if call else None
+    return _fit(f"Feedback: {tool or 'thrifty-search'}",
+                [f"## Message\n\n{PROMPT}", _environment()],
+                call, include_text).url()
 
 
 def _interactive() -> bool:
@@ -186,7 +254,7 @@ def _read_message() -> str:
 
 
 def _choose_call(calls: Sequence[report.Call]) -> tuple[report.Call | None, bool]:
-    """The call the user wants to attach, and whether to add its query."""
+    """The call to attach, and whether to add its question and answer."""
     if not calls or not _yes("Add details of one recent call?"):
         return None, False
     recent = calls[:RECENT_CHOICES]
@@ -197,7 +265,7 @@ def _choose_call(calls: Sequence[report.Call]) -> tuple[report.Call | None, bool
     if answer not in [str(n) for n in range(1, len(recent) + 1)]:
         return None, False
     return (recent[int(answer) - 1],
-            _yes("Also include its query text? It will be public."))
+            _yes("Also include its question and answer? They will be public."))
 
 
 def edit(draft: Draft) -> Draft:
@@ -268,8 +336,8 @@ def main(argv: Sequence[str] | None = None) -> int:
             print("No message. Nothing was sent.")
             return 0
         calls = _recent_calls()
-        call, include_query = _choose_call(calls or [])
-        return review(build_draft(message, calls, call, include_query))
+        call, include_text = _choose_call(calls or [])
+        return review(build_draft(message, calls, call, include_text))
     except (EOFError, KeyboardInterrupt):
         print("\nCancelled. Nothing was sent.")
         return 0

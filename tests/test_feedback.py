@@ -10,7 +10,7 @@ from unittest import mock
 
 from offline_support import OfflineTest
 
-from thrifty_search import cli, feedback, server
+from thrifty_search import cli, feedback, report, server
 
 
 class FeedbackTest(OfflineTest):
@@ -72,7 +72,7 @@ class FeedbackTest(OfflineTest):
         for private in ("my secret question", "private.example", "## One call"):
             self.assertNotIn(private, body)
 
-    def test_call_metadata_and_query_are_separate_opt_ins(self):
+    def test_call_metadata_and_its_text_are_separate_opt_ins(self):
         self.run_feedback("y", "1", "n", "send")
         body = self.sent()[1]
         self.assertIn("fallback reason: timeout", body)
@@ -81,7 +81,10 @@ class FeedbackTest(OfflineTest):
             self.assertNotIn(private, body)
         self.browser.reset_mock()
         self.run_feedback("y", "1", "y", "send")
-        self.assertIn("query: my secret question", self.sent()[1])
+        body = self.sent()[1]
+        for shown in ("my secret question", "private.example", "free text"):
+            self.assertIn(shown, body)
+            self.assertIn(shown, self.out.getvalue())
 
     def test_edited_text_is_redacted_and_shown_before_sending(self):
         def editor(command, check):
@@ -145,6 +148,63 @@ class FeedbackTest(OfflineTest):
         run.assert_called_once_with(["-m", "x"])
         tools = server.mcp._tool_manager.list_tools()
         self.assertFalse([t.name for t in tools if "feedback" in t.name])
+
+
+class PageLinkTest(OfflineTest):
+    def link(self, include_text, query="my question", tool="web_search",
+             **response):
+        call = report.parse_line(json.dumps({
+            "query": query, "tool": tool, "approx_tokens": 50,
+            "timestamp": "2027-01-01T12:00:00+00:00", "response": response}))
+        url = feedback.page_link(call, include_text)
+        self.assertTrue(url.startswith(feedback.ISSUE_URL + "?"))
+        self.assertLessEqual(len(url), feedback.MAX_URL_CHARS)
+        fields = parse_qs(urlsplit(url).query)
+        return fields["title"][0], fields["body"][0]
+
+    def test_question_and_answer_only_in_the_link_that_says_so(self):
+        response = {"records": [{"title": "the answer"}], "notice": "a notice"}
+        title, body = self.link(False, **response)
+        self.assertEqual(title, "Feedback: web_search")
+        self.assertIn("records returned: 1", body)
+        for private in ("my question", "the answer", "a notice"):
+            self.assertNotIn(private, body)
+        body = self.link(True, **response)[1]
+        for shown in ("my question", "the answer", "a notice"):
+            self.assertIn(shown, body)
+
+    def test_general_link_describes_no_search(self):
+        body = parse_qs(urlsplit(feedback.page_link()).query)["body"][0]
+        self.assertIn(feedback.PROMPT, body)
+        self.assertNotIn("## One call", body)
+        self.assertNotIn("calls:", body)
+
+    def test_long_text_is_shortened_to_fit(self):
+        body = self.link(True, query="\u00e9 why " * 2000, records=[
+            {"title": "\u6771\u4eac " * 3000}])[1]
+        self.assertEqual(body.count("[shortened]"), 2)
+        self.assertEqual(body.count("```"), 4)
+
+    def test_text_cannot_leave_its_block(self):
+        body = self.link(True, records=[{"title": "```` @someone <b>x</b>"}])[1]
+        answer = body.split("## Answer")[1].strip()
+        fence = answer.split("text")[0]
+        self.assertEqual(fence, "`" * 5)
+        self.assertTrue(answer.endswith("\n" + fence))
+
+    def test_keys_and_paths_are_removed_even_where_the_cut_falls(self):
+        key = "tvly-abcdefgh1234567890"
+        for pad in range(3960, 4000, 7):
+            body = self.link(True, query="see /Users/jane/x.txt",
+                             notice="a" + " b" * (pad // 2) + " " + key)[1]
+            self.assertNotIn("tvly", body)
+            self.assertNotIn("jane", body)
+
+    def test_odd_log_values_still_make_a_link(self):
+        title, body = self.link(True, query="\ud800", tool="<odd tool>",
+                                records="not a list")
+        self.assertEqual(title, "Feedback: thrifty-search")
+        self.assertNotIn("odd tool", body)
 
 
 if __name__ == "__main__":

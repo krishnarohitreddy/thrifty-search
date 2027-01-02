@@ -13,6 +13,7 @@ Follow [docs/development.md](docs/development.md).
 - `python -m unittest` (from `tests/`) and `ruff check .` must pass.
 - Type-annotate new code.
 - Update the docs and the `Unreleased` section of [CHANGELOG.md](CHANGELOG.md).
+- Do not credit Claude Code or another AI tool as a commit co-author.
 - Do not commit API keys, request logs, saved third-party responses or personal
   data.
 - Back any accuracy or performance claim with a committed script that

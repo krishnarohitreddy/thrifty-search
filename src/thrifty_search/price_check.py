@@ -23,7 +23,7 @@ from urllib.parse import urlsplit
 
 import httpx
 
-from . import config
+from . import config, handoff
 from . import middleware as mw
 from . import price_rules as rules
 from . import price_sellers as sellers
@@ -125,6 +125,33 @@ def search_text(query: str) -> str:
         category, cap = found
         return f"{category.product} under ${cap:g}" if cap else category.product
     return parse_request(query).product
+
+
+def fallback_query(query: str) -> str:
+    """What a caller's own web search should ask after a refusal, or ""."""
+    if found := parse_category(query):
+        named = handoff.names_product(found[0].product)
+        return " ".join(query.strip().rstrip("?").split()) if named else ""
+    request = parse_request(query)
+    if not handoff.names_product(request.product):
+        return ""
+    return handoff.price_query(
+        request.product,
+        any_condition=rules.parse_query(request.product).wants_condition,
+        seller=request.seller,
+        cap=request.price_cap,
+    )
+
+
+def _fallback(
+    query: str, reason: str, listings: int, rejected: Counter[str]
+) -> dict[str, Any]:
+    text = fallback_query(query)
+    return handoff.build(
+        reason if text else handoff.UNCLEAR,
+        looked_at=handoff.tried("Google Shopping", listings, rejected),
+        query=text,
+    )
 
 
 def fetch_shopping(query: str) -> tuple[dict[str, Any], bool]:
@@ -280,6 +307,18 @@ def _near_misses(misses: list[tuple[Offer, str, dict]]) -> list[dict[str, Any]]:
     return list(shown.values())[:2]
 
 
+def _wrong_condition_only(
+    wanted: rules.Query, priced: list[tuple[Offer, str | None]]
+) -> bool:
+    """Whether a listing fits in everything but being new, or being used."""
+    other = replace(wanted, wants_condition=not wanted.wants_condition)
+    return any(
+        reason in ("used_or_refurbished", "condition_not_as_asked")
+        and rules.rejection_reason(other, offer.title, offer.seller) is None
+        for offer, reason in priced
+    )
+
+
 def _count(item: dict) -> int:
     value = item.get("ratingCount")
     return value if isinstance(value, int) else 0
@@ -337,6 +376,7 @@ def evaluate(
     # the plain product before a men's or women's one
     trusted.sort(key=lambda o: (rules.is_gendered(wanted, o.title), o.price, o.seller))
     typical = _seller_median(trusted)
+    matched_elsewhere = bool(untrusted)
     cap = request.price_cap
     over = {o for o, _ in priced if cap and o.price > cap}
     lowest_matching = trusted[0].price if trusted else None
@@ -378,6 +418,24 @@ def evaluate(
             "best price is named."
         )
 
+    fallback = None
+    if refusal:
+        if not items:
+            why = handoff.NO_OFFERS
+        elif lowest_matching and cap:
+            why = handoff.OVER_CAP
+        elif outliers:  # only a title silent on capacity empties the trusted list
+            why = handoff.VARIANT
+        elif matched_elsewhere:
+            why = handoff.NO_TRUSTED_SELLER
+        elif _wrong_condition_only(wanted, priced):
+            why = handoff.CONDITION
+        elif any(reason in handoff.VARIANT_REASONS for _, reason, _ in misses):
+            why = handoff.VARIANT
+        else:
+            why = handoff.NO_MATCH
+        fallback = _fallback(query, why, len(items), rejected)
+
     untrusted.sort(key=lambda pair: (pair[0].price, pair[0].seller))
     return {
         "mode": "exact",
@@ -396,6 +454,7 @@ def evaluate(
         "near_misses": _near_misses(misses) if refusal else [],
         "rejection_reasons": dict(sorted(rejected.items())),
         "refusal": refusal,
+        "fallback": fallback,
         "note": NOTE,
         "meta": {"cache_hit": cached},
     }
@@ -448,13 +507,24 @@ def _evaluate_category(
             )
         )
     picks = recommend.rank(category, listings, cap)
-    refusal = None
+    refusal = fallback = None
     if not picks:
         lowest = min((x.price for x in listings), default=None)
         refusal = "REFUSAL: no rated listing matched" + (
             f" under ${cap:g}; the lowest seen is ${lowest:g}."
             if cap and lowest and lowest > cap
             else ", so nothing is recommended."
+        )
+        if not response.get("shopping"):
+            why = handoff.NO_OFFERS
+        elif not listings:
+            why = handoff.NO_MATCH
+        elif cap and lowest and lowest > cap:
+            why = handoff.OVER_CAP
+        else:
+            why = handoff.FEW_RATINGS
+        fallback = _fallback(
+            query, why, len(response.get("shopping") or []), rejected
         )
     return {
         "mode": "recommend",
@@ -466,6 +536,7 @@ def _evaluate_category(
         "near_misses": [] if picks else _unranked(listings, cap) or close[:2],
         "rejection_reasons": dict(sorted(rejected.items())),
         "refusal": refusal,
+        "fallback": fallback,
         "note": RECOMMEND_NOTE,
         "meta": {"cache_hit": cached},
     }
@@ -506,6 +577,8 @@ def compact(result: dict[str, Any]) -> dict[str, Any]:
                 miss["title"] = title[:51].rsplit(" ", 1)[0]
         if misses:
             refused["near_misses"] = misses
+        if result.get("fallback"):
+            refused["fallback"] = result["fallback"]
         return refused
     out: dict[str, Any] = {
         "mode": result.get("mode"),
@@ -540,7 +613,11 @@ def compact(result: dict[str, Any]) -> dict[str, Any]:
 
 def _refusal(query: str, why: str) -> dict[str, Any]:
     result = evaluate("", {"shopping": []})
-    result.update(query=query, refusal=f"REFUSAL: {why}")
+    result.update(
+        query=query,
+        refusal=f"REFUSAL: {why}",
+        fallback=handoff.build(handoff.UNCLEAR),
+    )
     return result
 
 

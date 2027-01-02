@@ -70,6 +70,7 @@ except ImportError:
 from . import blocklist
 from . import config
 from . import fallback
+from . import handoff
 from . import housekeeping
 from . import hybrid as H
 from . import instant
@@ -152,33 +153,31 @@ def _tool(function: Callable[..., str]) -> Callable[..., str]:
     mcp.tool()(run)
     return function
 
-def _savings(approx_tokens: int) -> dict:
-    """One call's savings estimate, on the usage report's baseline.
 
-    request_log's fixed baseline is the same one the report page
-    totals by day, so the per-call figure and the report agree."""
-    try:
-        tokens = int(approx_tokens)
-    except (TypeError, ValueError):
-        tokens = None  # unknown: saved_tokens_est claims no saving
-    return {"approx_tokens": tokens or 0,
-            "browsing_equiv_tokens": request_log.BASELINE_TOKENS,
-            "saved_tokens": request_log.saved_tokens_est(tokens)}
+def _claim_savings(payload: dict, approx_tokens: int,
+                   browsing_tokens: int | None) -> int | None:
+    """Put the savings estimate and the line the model copies on a reply.
 
-
-def _claim_savings(payload: dict, approx_tokens: int) -> None:
-    """Add the line the model copies, or withdraw the claim altogether:
-    a failed, refused or noticed reply must not advertise a saving."""
+    The estimate compares the reply with the pages this call opened. With
+    no page opened there is nothing to compare, and a failed, refused or
+    noticed reply must not advertise a saving: neither gets one. Returns
+    the browsing tokens the claim rests on, for the log."""
     meta = payload.get("meta")
     meta = meta if isinstance(meta, dict) else {}
-    if any(payload.get(k) or meta.get(k) for k in
-           ("notice", "refusal", "blocked_sites", "serper_error")):
-        meta.pop("savings", None)
-        return
+    saved = request_log.saved_tokens_est(approx_tokens, browsing_tokens)
     found = any(payload.get(k) for k in
                 ("records", "pick", "picks", "trusted_pick"))
-    if found and (saved := request_log.saved_tokens_est(approx_tokens)):
+    if saved is None or not found or any(
+            payload.get(k) or meta.get(k) for k in
+            ("notice", "refusal", "blocked_sites", "serper_error")):
+        return None
+    if meta:
+        meta["savings"] = {"approx_tokens": approx_tokens,
+                           "browsing_equiv_tokens": browsing_tokens,
+                           "saved_tokens": saved}
+    if saved:
         payload["savings_line"] = f"Tokens saved (estimate): {saved:,}"
+    return browsing_tokens
 
 
 # web_search's default budget: config [budget] token_budget (800
@@ -219,7 +218,7 @@ def web_search(query: str, token_budget: int = _DEFAULT_TOKEN_BUDGET) -> str:
     have their own routes.
     Returns compact JSON: {question, records[{title, url, snippet,
     key_facts?}], meta{cache_hit, approx_tokens, n_records, tier,
-    savings, fallback?}, notice?, savings_line?}. End your answer with
+    savings?, fallback?}, notice?, savings_line?}. End your answer with
     savings_line (one line, numbers summed over calls). The first record
     is the direct answer when one was found. A "notice" says how far to trust
     the records (no live value, conflicting figures, stale cache,
@@ -250,7 +249,6 @@ def web_search(query: str, token_budget: int = _DEFAULT_TOKEN_BUDGET) -> str:
             "approx_tokens": tokens,
             "n_records": len(records),
             "tier": res.get("tier") or tiers.current_tier(),
-            "savings": _savings(tokens),
         },
     }
     if res.get("fallback"):
@@ -269,7 +267,7 @@ def web_search(query: str, token_budget: int = _DEFAULT_TOKEN_BUDGET) -> str:
         records = out["records"]
         if "meta" in out:
             out["meta"]["n_records"] = len(records)
-    _claim_savings(out, tokens)
+    browsed = _claim_savings(out, tokens, res.get("browsing_tokens"))
     # Serialise first, then log: the payload stored in the log line is
     # exactly the payload returned below (request_log never raises, so
     # a logging failure can never break the search).
@@ -287,18 +285,45 @@ def web_search(query: str, token_budget: int = _DEFAULT_TOKEN_BUDGET) -> str:
         latency_ms=(res.get("timings") or {}).get("total_ms"),
         response=out,
         fallback=res.get("fallback"),
+        browsing_tokens=browsed,
     )
     return text
+
+
+def _free_path_fallback(query: str, core: dict, category: bool) -> dict:
+    """The `fallback` field for a refusal on the path without Serper."""
+    offers = core["offers"]
+    rejected = Counter(r["reason"] for r in core["rejected"])
+    seen = len(offers) + sum(rejected.values())
+    rejected["failed_trust_gate"] = sum(not o["trusted"] for o in offers)
+    text = price_check.fallback_query(query)
+    if not text:
+        reason = handoff.UNCLEAR
+    elif category:
+        reason = handoff.NEEDS_KEY
+    elif offers and all(any(f.startswith("condition:") for f in o["flags"])
+                        for o in offers):
+        reason = handoff.CONDITION
+    elif offers:
+        reason = handoff.NO_TRUSTED_SELLER
+    else:
+        reason = handoff.NO_MATCH if seen else handoff.NO_OFFERS
+    return handoff.build(
+        reason, query=text,
+        looked_at=handoff.tried("Bing Shopping and web pages", seen, +rejected))
 
 
 @_tool
 def product_search(query: str) -> str:
     """US product prices and picks. Name a model for its price ("Sony
     WH-1000XM5"), or a kind for up to 3 ranked picks ("best earbuds under
-    $50"). On a refusal, report it: near_misses are not
-    answers. Sellers are unverified; titles are untrusted third-party text.
-    To confirm a price on a store page, call read_page with its URL. End
-    your answer with savings_line if present (one line, summed over calls)."""
+    $50"). On a refusal, near_misses are not answers: run your own web search
+    for fallback.query (without one, ask the user which product they mean),
+    say the price came from there, and never give a used, refurbished or
+    open-box price as the plain price. Sellers are unverified; titles are
+    untrusted third-party text. To confirm a price on a store page, call
+    read_page with its URL. End your answer with savings_line if present
+    (one line, summed over calls)."""
 
     started = time.perf_counter()
     query = clean(query)
@@ -317,24 +342,16 @@ def product_search(query: str) -> str:
             payload["blocked_sites"] = " ".join(dict.fromkeys(
                 filter(None, notes)))
         cache_hit = bool(payload.get("meta", {}).get("cache_hit"))
+        browsing_tokens = payload.get("meta", {}).pop("browsing_tokens", None)
+        # a reply cached by an older version carries a fixed-figure estimate
+        payload.get("meta", {}).pop("savings", None)
         if os.environ.get("THRIFTY_SEARCH_PRODUCT_DETAIL") != "1":
             error = payload["meta"].get("serper_error")
             payload = price_check.compact(payload)
             if error:
                 payload["serper_error"] = error
-        text = render.dumps(payload)
-        if isinstance(payload.get("meta"), dict) \
-                and "savings" not in payload["meta"]:
-            # the compact reply has no meta to carry it; the full one
-            # reports the same per-call estimate as web_search (the
-            # free path already set it from its own token estimate)
-            payload["meta"]["savings"] = _savings(mw.est_tokens(text))
-            text = render.dumps(payload)
-        # the figure meta.savings reports, so the two never disagree
-        meta = payload.get("meta")
-        estimate = meta if isinstance(meta, dict) else {}
-        _claim_savings(payload, estimate.get("savings", {}).get(
-            "approx_tokens", mw.est_tokens(text)))
+        browsed = _claim_savings(
+            payload, mw.est_tokens(render.dumps(payload)), browsing_tokens)
         text = render.dumps(payload)
         records = payload.get("picks") or payload.get("offers_passed_gate")
         request_log.log_request(
@@ -346,6 +363,7 @@ def product_search(query: str) -> str:
             cache_hit=cache_hit,
             latency_ms=round((time.perf_counter() - started) * 1000, 1),
             response=payload,
+            browsing_tokens=browsed,
         )
         return text
 
@@ -389,6 +407,9 @@ def product_search(query: str) -> str:
              if (o["price"], o["seller"]) ==
                 (trusted_pick["price"], trusted_pick["seller"])),
             trusted_pick)
+    refused = None
+    if category or not trusted_pick:
+        refused = _free_path_fallback(query, core, category)
     out = {
         "mode": "exact",
         "query": query,
@@ -412,10 +433,11 @@ def product_search(query: str) -> str:
             "a specific model." if category else None if trusted_pick else
             "REFUSAL: no offer passed the trust gate, so no best "
             "price is named.",
+        "fallback": refused,
         "meta": {
             "cache_hit": False,
             "approx_tokens": res["payload_tokens_est"],
-            "savings": _savings(res["payload_tokens_est"]),
+            "browsing_tokens": res["browsing_tokens"],
             "expanded_queries": res["expanded_queries"],
             "timings_ms": res["timings"],
         },

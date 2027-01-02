@@ -7,9 +7,17 @@ Nothing has been released yet.
 
 ### Added
 
-- `thrifty-search feedback`: review, edit or cancel a report, then open it as a
-  prefilled public GitHub issue. Keys and file paths are removed, and a query
-  is included only if you choose it. There is no MCP tool for it.
+- `thrifty-search feedback`, and links on the usage report page: review a
+  report, then open it as a prefilled public GitHub issue. Keys and file paths
+  are removed, and a search's question and answer are included only if you
+  choose that. There is no MCP tool for it.
+- A `product_search` refusal carries `fallback`: the reason, what was tried and
+  a query for the caller's own web search. `docs/product-search.md` says how to
+  use it without passing a used or refurbished price off as the plain one.
+- `./benchmark.sh`: run the web-search benchmark (found rate and median
+  tokens against search-and-read) from a fresh clone, with or without a key.
+- A 50-question product-search benchmark and its results, misses included
+  (`docs/benchmarks.md`).
 - Better answers without a search key: keyword Wikipedia queries, off-topic web
   hits dropped, and longer replies (up to about 1,500 tokens by default).
 
@@ -41,12 +49,24 @@ Nothing has been released yet.
   `savings_line` in search replies. Failed, refused and noticed replies claim no
   saving. Run `./setup.sh` again to update the `CLAUDE.md` note.
 - `meta.savings` on `web_search` and full `product_search` replies: the
-  per-call token estimate against the usage report's browsing baseline.
-- MCP directory manifests (`server.json`, `smithery.yaml`, `glama.json`),
-  ready for submission.
+  text of the first three pages the call opened, minus what it returned. A
+  reply that opened no page carries no estimate. The usage report uses the same
+  figure; calls logged with the earlier fixed baseline show a dash.
+- MCP directory manifests (`server.json`, `glama.json`). `server.json` names
+  no package until there is one on PyPI.
+- `thrifty-search --version`.
+- A release workflow for PyPI Trusted Publishing, run only by publishing a
+  GitHub release; steps in `docs/publishing.md`.
+- `scripts/record_demo.sh` and `docs/demo.md`, to record the README demo.
 
 ### Fixed
 
+- `./setup.sh` with pipx passes a Python 3.11 or newer interpreter, so it works
+  when pipx itself runs on an older one.
+- The documented `claude mcp add` uses `--scope user`, and the documented
+  manual update keeps the browser extra.
+- `thrifty-search uninstall` says that a manually installed package stays.
+- README links are absolute, so they also work on PyPI.
 - News questions with a month and year, extra words, or worded as "did X
   respond to Y" or "what did X say about Y" now get headlines; when none
   matches a news request, the answer carries a notice.

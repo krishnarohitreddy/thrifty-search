@@ -81,6 +81,17 @@ def est_tokens(text: str) -> int:
     return max(1, len(text) // 4)
 
 
+# What regular browsing would have read, for the savings estimate: the text
+# of the top pages this call opened, as eval/run_accuracy_eval.py measures it
+BROWSED_PAGES = 3
+BROWSED_PAGE_CHARS = 20_000   # the eval's cap per page
+
+
+def browsing_tokens(page_chars: list[int]) -> int:
+    """Estimated tokens in the first pages read; 0 when none was."""
+    return sum([n for n in page_chars if n][:BROWSED_PAGES]) // 4
+
+
 # ---------------------------------------------------------------- planner ---
 
 STOP = set("what is the a an of in on at to for and or who whom whose when "
@@ -1182,6 +1193,7 @@ def _run_once(question: str, t0: float, primary: str = None) -> dict:
     keyed_order = _keyed_order(question, subs, per_sub)
 
     fetch_targets, records, seen_urls = [], [], set()
+    page_chars: dict[str, int] = {}     # page length before it is cut
     full_snippets = {}
     sources = {}
     for sub, results in zip(subs, per_sub):
@@ -1217,10 +1229,12 @@ def _run_once(question: str, t0: float, primary: str = None) -> dict:
         are capped to the first 5 fetch targets per question — they
         were the largest single source of Wikimedia calls."""
         rec, with_extract = args
-        page = fetch_extract(rec["url"],
-                             max_chars=_keyless.PAGE_CHARS if lean
-                             else _config.fetch_max_chars())
+        limit = _keyless.PAGE_CHARS if lean else _config.fetch_max_chars()
+        full = fetch_extract(rec["url"],
+                             max_chars=max(limit, BROWSED_PAGE_CHARS))
+        page = full[:limit]
         page = page if page and not _looks_blocked(page) else ""
+        page_chars[rec["url"]] = min(len(full), BROWSED_PAGE_CHARS)
         title = _wiki_title(rec["url"])
         lead = _extract_cached(title) if title and with_extract else ""
         return lead, page
@@ -1484,6 +1498,9 @@ def _run_once(question: str, t0: float, primary: str = None) -> dict:
                      "fallback", "error")},
         "payload": payload,
         "payload_tokens_est": est_tokens(json.dumps(payload)),
+        "browsing_tokens": browsing_tokens(
+            [page_chars.get(f["url"], 0) for f in fetched_texts
+             if f["page"]]),
         "n_records": len(records),
         "primary_engine": primary,
         "tier": _tiers.current_tier(),

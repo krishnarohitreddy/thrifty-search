@@ -3,6 +3,7 @@
 Run `thrifty-search report`. The page holds your queries, so
 it is written owner-only and never inside a git work tree on request. It has
 no scripts or external assets, and its Content-Security-Policy blocks both.
+Its feedback links send nothing until one is clicked; see feedback.py.
 """
 
 from __future__ import annotations
@@ -29,6 +30,8 @@ CSP = ("default-src 'none'; style-src 'unsafe-inline'; "
 _MAX_TOKENS = 10**12
 # the newest queries listed one by one; day and total figures cover all
 MAX_ROWS = 200
+_SECURITY_URL = ("https://github.com/krishnarohitreddy/thrifty-search/"
+                 "security/advisories/new")
 
 _STYLE = """
 :root{color-scheme:light dark;--bg:#f1f5f9;--card:#fff;--ink:#0f172a;
@@ -60,6 +63,8 @@ td.q{overflow-wrap:anywhere}
 details.a{margin:.25rem 0;padding:0;border:0;background:none}
 details.a ol,details.a ul{padding-left:1.25rem}
 a{color:var(--bar)}
+.send{display:inline-block;padding:.4rem .9rem;border-radius:.5rem;
+background:var(--card);border:1px solid var(--bar);font-weight:700}
 """
 
 
@@ -97,9 +102,9 @@ def parse_line(line: str) -> Call | None:
     if not isinstance(query, str):
         return None
     tokens = _count(entry.get("approx_tokens"))
-    saved = _count(entry.get("saved_tokens_est"))
-    if saved is None and tokens is not None:
-        saved = request_log.saved_tokens_est(tokens)
+    # older lines compared every call with one fixed figure: not counted
+    saved = (_count(entry.get("saved_tokens_est"))
+             if _count(entry.get("browsing_tokens")) else None)
     tool = entry.get("tool")
     return Call(at=at, query=query,
                 tool=tool if isinstance(tool, str) else "web_search",
@@ -140,11 +145,24 @@ def _sum_saved(calls: Sequence[Call]) -> int:
     return sum(c.saved or 0 for c in calls)
 
 
+def _feedback_link(label: str, call: Call | None = None,
+                   include_text: bool = False, style: str = "") -> str:
+    from . import feedback  # it imports this module
+
+    return (f'<a{style} href="{escape(feedback.page_link(call, include_text))}" '
+            'target="_blank" rel="noopener noreferrer" '
+            f'referrerpolicy="no-referrer">{label}</a>')
+
+
 def _row(call: Call) -> str:
     cached = " (cache)" if call.cache_hit else ""
     return (f"<tr><td>{call.at:%H:%M:%S}</td>"
             f'<td class="q">{escape(call.query)}'
-            f"{report_answers.answer_block(call.tool, call.response)}</td>"
+            f"{report_answers.answer_block(call.tool, call.response)}"
+            f'<span class="figures">{_feedback_link("Report this search", call)}'
+            " &middot; "
+            f'{_feedback_link("Report with question and answer", call, True)}'
+            " (both public)</span></td>"
             f"<td>{escape(call.tool)}{cached}</td>"
             f'<td class="n">{_number(call.tokens)}</td>'
             f'<td class="n">{_number(call.saved)}</td></tr>')
@@ -207,11 +225,22 @@ def render_html(calls: Sequence[Call], skipped: int = 0) -> str:
         "<body><h1>thrifty-search: tokens saved by day</h1><dl>"
         + "".join(f"<div><dt>{label}</dt><dd>{value:,}</dd></div>"
                   for label, value in totals)
-        + '</dl><p class="note">"Saved" is an estimate, not a measurement of '
-        "your queries. Each call counts as a fixed assumed baseline of "
-        f"{request_log.BASELINE_TOKENS:,} tokens, taken from one early "
-        "measurement of sequential browsing, minus the tokens returned (never "
-        "below zero). Cache hits, refusals and failed searches count too. "
+        + "</dl><p>"
+        + _feedback_link("Send feedback", style=' class="send"')
+        + '</p><p class="note">Feedback links open a GitHub issue for you to '
+        "edit and submit. Issues are public. Opening a link already passes its "
+        "text to github.com: your version, system and, next to a search, how "
+        "it went. Only the link that says so adds your question and the "
+        "answer. Keys and file paths are removed where they are recognised, "
+        "so check the text. For a security problem use "
+        f'<a href="{_SECURITY_URL}" target="_blank" rel="noopener noreferrer" '
+        'referrerpolicy="no-referrer">a private report</a> instead.</p>'
+        '<p class="note">"Saved" is an estimate, not a measurement of '
+        "what your assistant would have read. Each call counts the text of "
+        "the first three pages it opened, minus the tokens "
+        "returned (never below zero). A dash means no claim: no page was "
+        "opened, the search failed or refused, or the line was logged by an "
+        "older version that used a fixed figure. Cache hits count again. "
         "Days use this computer's local time. This file contains your "
         "queries and their answers. Answers are untrusted third-party "
         "text; opening a link visits that site.</p>"
