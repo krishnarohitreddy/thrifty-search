@@ -722,6 +722,8 @@ def check(query: str) -> dict[str, Any]:
         more, more_cached = fetch_shopping(again, RETRY_TIMEOUT)
     except SerperError as exc:
         logger.warning("second shopping search failed: %s", exc)
+        trace.step("search", "google shopping", query=again, kept=0,
+                   error=str(exc))
         return result
     result = evaluate(query, _merged(response, more), cached=cached and more_cached)
     result["meta"]["searches"] = [first, again]

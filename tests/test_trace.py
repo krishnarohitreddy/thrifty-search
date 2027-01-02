@@ -194,7 +194,8 @@ class TestProductSearch(TraceTest):
         for items, step in (((), "search"), ((item(source="eBay"),), "verify")):
             with self.subTest(step):
                 self.patch(mw, "CACHE_DIR", self.tmp / step)
-                self.fake_post(response(P.SHOPPING_URL, data=shopping(*items)))
+                answer = response(P.SHOPPING_URL, data=shopping(*items))
+                self.fake_post(answer, answer)
                 out = json.loads(server.product_search(QUERY))
                 got = self.last()["trace"]
                 self.assertEqual(got["decided_by"], {
@@ -204,6 +205,23 @@ class TestProductSearch(TraceTest):
                     len(items))
         self.assertEqual(self.steps("verify")[0]["drops"], {"marketplace": 1})
         self.assertNotIn("serper-test-key", self.state_text())
+
+    def test_a_second_search_is_a_step_of_its_own_even_when_it_fails(self):
+        os.environ["SERPER_API_KEY"] = "serper-test-key"
+        nothing = response(P.SHOPPING_URL, data=shopping())
+        found = response(P.SHOPPING_URL, data=shopping(item()))
+        limited = response(P.SHOPPING_URL, 429, data={})
+        for second, kept, error in ((found, 1, None),
+                                    (limited, 0, "Serper returned HTTP 429")):
+            with self.subTest(error):
+                self.patch(mw, "CACHE_DIR", self.tmp / str(kept))
+                self.fake_post(nothing, second)
+                server.product_search(QUERY)
+                steps = self.steps("search", "google shopping")
+                self.assertEqual(len(steps), 2)
+                self.assertNotEqual(steps[0]["query"], steps[1]["query"])
+                self.assertEqual(steps[1].get("kept"), kept)
+                self.assertEqual(steps[1].get("error"), error)
 
     def test_a_named_price_was_not_refused(self):
         os.environ["SERPER_API_KEY"] = "serper-test-key"
