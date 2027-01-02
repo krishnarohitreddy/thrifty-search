@@ -23,11 +23,21 @@ STYLE = """
 --k6:#008300}
 @media (prefers-color-scheme:dark){:root{--k1:#3987e5;--k2:#d95926;
 --k3:#199e70;--k4:#c98500;--k5:#d55181;--k6:#008300}}
-.wf{display:grid;grid-template-columns:minmax(6rem,16rem) 1fr auto;
+.wf{display:grid;grid-template-columns:min(16rem,38%) minmax(0,1fr) 4.5rem;
 gap:.2rem .5rem;align-items:center;margin:.5rem 0;font-size:.8rem}
 .wf-l{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.wf-l.child{padding-left:1.1rem}
+.wf-l.child{padding-left:2.2rem}
 .wf-l.parent{font-weight:600}
+.wf-t .wf{margin:0}
+.wf-t{margin:.5rem 0}
+details.wf-g{margin:0;padding:0;border:0;border-radius:0;background:none}
+details.wf-g>summary{cursor:pointer;list-style:none;padding:.1rem 0}
+details.wf-g>summary::-webkit-details-marker{display:none}
+details.wf-g>summary .wf-l::before{content:"▸";display:inline-block;
+width:.9rem;color:var(--soft)}
+details.wf-g[open]>summary .wf-l::before{content:"▾"}
+details.wf-g>summary:focus-visible{outline:2px solid var(--bar)}
+div.wf-one .wf-l.parent{padding-left:.9rem}
 .wf-lane{position:relative;height:.75rem;border-left:1px solid var(--line);
 border-right:1px solid var(--line)}
 .wf-bar{position:absolute;top:0;bottom:0;min-width:2px;border-radius:2px;
@@ -36,7 +46,8 @@ background:var(--k1)}
 border-radius:2px;background:var(--k1)}
 .wf-axis{display:flex;justify-content:space-between;gap:.5rem;
 color:var(--soft);white-space:nowrap}
-@media (max-width:40rem){.wf{grid-template-columns:minmax(5rem,9rem) 1fr auto}
+@media (max-width:40rem){.wf{grid-template-columns:min(9rem,38%) minmax(0,1fr) 3.5rem}
+.wf-l.child{padding-left:1.4rem}
 .wf-axis span:nth-child(2){display:none}}
 .k-search{background:var(--k2)}.k-fetch{background:var(--k3)}
 .k-filter{background:var(--k4)}.k-extract{background:var(--k5)}
@@ -108,23 +119,39 @@ def waterfall(spans: list[Span], total: float | None = None) -> str:
     end = max([total or 0.0] + [s[2] + (s[3] or 0) for s in spans])
     end = end or 1.0
     nested = any(s[5:6] == (1,) for s in spans)
-    rows = []
+    rows: list[tuple[int, str]] = []
     for kind, label, at, took, detail, *depth in spans:
         kind = f" k-{kind}" if kind in KINDS else ""
         left = 100 * at / end
         width = 100 * (took or 0) / end
         level = (" child" if depth == [1] else " parent") if nested else ""
-        rows.append(
+        rows.append((depth[0] if depth else 0,
             f'<span class="wf-l{level}" title="{escape(label)}">'
             f'<span class="wf-key{kind}"></span>{escape(label)}</span>'
             f'<span class="wf-lane" title="{escape(detail)}">'
             f'<span class="wf-bar{kind}" style="left:{min(left, 99.5):.2f}%;'
             f'width:{min(width, 100 - left):.2f}%"></span></span>'
             f'<span class="n">{_number(took) + " ms" if took is not None else "-"}'
-            "</span>")
-    return ('<div class="wf"><span></span><span class="wf-axis"><span>0 ms'
+            "</span>"))
+    axis = ('<span></span><span class="wf-axis"><span>0 ms'
             f"</span><span>{_number(end / 2)} ms</span><span>{_number(end)} "
-            "ms</span></span><span></span>" + "".join(rows) + "</div>")
+            "ms</span></span><span></span>")
+    if not nested:
+        return f'<div class="wf">{axis}{"".join(r for _, r in rows)}</div>'
+    # each call opens and closes with its steps; all share one axis
+    blocks, i = [], 0
+    while i < len(rows):
+        head, i = rows[i][1], i + 1
+        steps = []
+        while i < len(rows) and rows[i][0] == 1:
+            steps.append(rows[i][1])
+            i += 1
+        blocks.append(
+            f'<details class="wf-g"><summary class="wf">{head}</summary>'
+            f'<div class="wf">{"".join(steps)}</div></details>' if steps
+            else f'<div class="wf wf-one">{head}</div>')
+    return (f'<div class="wf-t"><div class="wf">{axis}</div>'
+            + "".join(blocks) + "</div>")
 
 
 def _step_label(step: dict) -> str:

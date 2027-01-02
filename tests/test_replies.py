@@ -216,7 +216,10 @@ class ReportTest(unittest.TestCase):
         self.assertIn("<strong>did iran retaliate after us strikes?</strong>",
                       page)
         self.assertIn("<strong>build me a news page</strong>", page)
-        self.assertIn("<summary>Final answer</summary>", page)
+        # collapsed until opened, like the other blocks
+        self.assertIn('<details class="a"><summary>Final answer</summary>',
+                      page)
+        self.assertNotIn("open><summary>Final answer", page)
         self.assertIn("Yes. &lt;b&gt;Twice&lt;/b&gt;.", page)
         self.assertLess(page.index("Published."), page.index("Yes. &lt;b"))
 
@@ -235,7 +238,10 @@ class ReportTest(unittest.TestCase):
                       trace={"steps": [{"kind": "search", "ms": 500}]})][::-1]
         page = report.render_html(calls)
         timeline = page[page.index("<summary>Timeline"):]
-        timeline = timeline[:timeline.index("</details>")]
+        timeline = timeline[:timeline.index("</td>")]
+        # each call is a closed panel holding its steps
+        self.assertEqual(timeline.count('<details class="wf-g">'), 2)
+        self.assertNotIn("wf-g\" open", timeline)
         self.assertEqual(timeline.count('class="wf-l parent"'), 2)
         self.assertEqual(timeline.count('class="wf-l child"'), 4)
         self.assertIn("rewrite: gaza leader | who runs &lt;gaza&gt;", timeline)

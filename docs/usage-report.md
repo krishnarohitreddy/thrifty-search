@@ -12,7 +12,7 @@ made for each, their answers and the estimated tokens saved.
 An assistant often searches more than once for one question, rewriting it
 as it goes. The page lists those searches under the question, with their
 tokens added up, the **Final answer** (see below) and a **Timeline**: every
-call on one time axis, with its steps indented under it (the query rewrites,
+call on one time axis, each a collapsed row that opens to show its steps (the query rewrites,
 each source searched with the query it was sent, page reads, filters and
 extraction), like a distributed trace in an APM tool.
 
@@ -33,7 +33,7 @@ thrifty-search tool, it reads your message and the assistant's final answer
 (the text after its last tool call) from the session's transcript and adds
 them to the request log, with the searches that turn made, so that two sessions
 searching at once keep their own answers. The report heads the question with your exact words
-and shows the answer, open, above the searches made for it. A message you send
+and shows the answer, collapsed, above the searches made for it. A message you send
 while the assistant is still working counts as a new question.
 
 Other clients have no such hook, so their questions are headed by the

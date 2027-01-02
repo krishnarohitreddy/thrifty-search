@@ -398,7 +398,7 @@ def _final_answer(answer: Call | None) -> str:
     text = response.get("text") if isinstance(response, dict) else None
     if not isinstance(text, str) or not text:
         return ""
-    return ('<details class="a" open><summary>Final answer</summary>'
+    return ('<details class="a"><summary>Final answer</summary>'
             f'<div class="reply">{escape(text)}</div></details>')
 
 
