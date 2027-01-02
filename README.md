@@ -46,14 +46,25 @@ pip install thrifty-search      # or: pipx install, uv tool install
 claude mcp add --scope user thrifty-search -- thrifty-search
 ```
 
-Restart Claude Code and try "Use thrifty-search: who designed the Sydney Opera
-House?" Claude's built-in web search stays on, so name thrifty-search when you
-want it. Pages that need JavaScript are not read.
+**Then turn off Claude's built-in web search**, or Claude may keep using it
+instead. Add this to `~/.claude/settings.json`, merging it with what is there:
 
-**To have every search go through thrifty-search**, install from source instead.
-This needs [uv](https://docs.astral.sh/uv/) or [pipx](https://pipx.pypa.io/). It
-**turns off Claude's built-in web search** and downloads a browser (about 160 MB,
-370 MB on disk). It lists its changes and asks first.
+```json
+{
+  "permissions": {
+    "deny": ["WebSearch"]
+  }
+}
+```
+
+Restart Claude Code and ask "Who designed the Sydney Opera House?" To get the
+built-in search back, for example after uninstalling, remove `"WebSearch"` again.
+To keep both, skip this step and say "use thrifty-search" when you want it.
+
+**Or let a script do it all.** It also turns off the built-in search, and
+downloads a browser for pages that need JavaScript, which the pip install does not
+read (about 160 MB, 370 MB on disk). It needs [uv](https://docs.astral.sh/uv/) or
+[pipx](https://pipx.pypa.io/), lists its changes and asks first.
 
 ```sh
 git clone https://github.com/krishnarohitreddy/thrifty-search.git
