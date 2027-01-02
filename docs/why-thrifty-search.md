@@ -80,8 +80,8 @@ Product search is measured separately, in Part 2.
   answer came back.
 - **Found rate is a different measure.** With a Serper key, Thrifty
   Search finds the expected answer **98%** of the time, against 100%
-  for regular search (the README comparison; 545 median tokens with
-  the key, 758 without).
+  for regular search on easy factual questions (the README's token
+  comparison; 545 median tokens with the key, 758 without).
 - **13.2× fewer tokens — on the search step only** (736 vs 9,742,
   50 paired questions, both sides captured and counted in full).
 - **Why the README says 6,557 against 545.** It is a different test. The
@@ -98,7 +98,8 @@ Product search is measured separately, in Part 2.
 
 Browsing still wins — but how much depends on the measure. On **found
 rate**, Thrifty Search with a Serper key is at **98%**, against 100%
-for regular search: a gap of about 2 points. On **strict accuracy**,
+for regular search, a gap of about 2 points on easy factual questions; expect more
+on hard ones. On **strict accuracy**,
 browsing's 99.3% answer presence still beats Pro's 92.0%. Thrifty
 Search does not claim to find more. It claims the search step
 should have a **known cost, a shaped result with provenance, and

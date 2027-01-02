@@ -24,10 +24,10 @@ Status: alpha, for macOS and Linux. Any
 | | With a Serper key | Without a key | Regular search |
 |---|---|---|---|
 | Median tokens per question | 545 | 758 | 6,557 |
-| Expected answer found | 98% | 77% | 100% |
 
 Start without a key; add a [Serper key](https://github.com/krishnarohitreddy/thrifty-search#add-a-serper-key-recommended)
-(free to start) to find far more answers. What these medians assume:
+(free to start) to find far more answers. Short replies can miss something a full
+page has, more often on hard or multi-part questions: see the
 [limitations](https://github.com/krishnarohitreddy/thrifty-search/blob/main/docs/limitations.md).
 
 - **Says when it does not know.** It refuses a price it cannot confirm, and a
@@ -79,8 +79,8 @@ Other clients, updating and uninstalling:
 
 ### Add a Serper key (recommended)
 
-A key turns on Google results: 98% of answers found instead of 77%, and ranked
-product picks.
+A key turns on Google results, which find far more answers, and ranked product
+picks.
 
 1. **[Create a Serper account](https://serper.dev/signup).** It comes with 2,500
    free queries, enough for roughly 600 to 1,200 questions, and needs no credit
