@@ -9,8 +9,13 @@ Nothing has been released yet.
 
 - The usage report lists the searches made for one question under it, with a
   timeline of the calls. Tools take an optional `user_question` (the user's
-  message, word for word), logged with each call; calls without it are grouped
-  when they ran close together. The report counts questions and searches.
+  question in a few words), logged with each call; calls without it are
+  grouped when they ran close together. The report counts questions and
+  searches.
+- The report shows the final answer under each question, headed by the user's
+  exact words. `./setup.sh` adds a Claude Code `Stop` hook running
+  `thrifty-search log-reply`, which logs them from the session transcript
+  after each reply that searched (`THRIFTY_SEARCH_REPLIES=0` turns it off).
 - Trace steps record when they started (`at`) and the trace its length (`ms`).
   The report draws each call's steps as a waterfall, so parallel searches and
   page reads show as overlapping bars.

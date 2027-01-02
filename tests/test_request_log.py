@@ -125,7 +125,7 @@ class TestAppendEntry(unittest.TestCase):
         self.assertIsNone(RL.make_entry("q", user_question="  ")["user_question"])
         self.assertIsNone(RL.make_entry("q")["user_question"])
         long = RL.make_entry("q", user_question="x" * 5000)["user_question"]
-        self.assertEqual(len(long), RL.log_retention.MAX_QUERY_CHARS)
+        self.assertEqual(len(long), RL.MAX_USER_QUESTION_CHARS)
 
     def test_response_round_trips_through_jsonl_verbatim(self):
         payload = {"question": "q?",

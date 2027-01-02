@@ -6,8 +6,10 @@ no scripts or external assets, and its Content-Security-Policy blocks both.
 Its feedback links send nothing until one is clicked; see feedback.py.
 
 Searches made for one question are listed under it, with a timeline of the
-calls. The question is the user_question the caller passed; calls logged
-without one are grouped when they ran close together.
+calls and, when the Claude Code hook logged it, the final answer (see
+replies.py). The heading is the user's exact message from that reply line,
+else the short user_question the caller passed. Calls logged without one
+are grouped when they ran close together with no reply in between.
 """
 
 from __future__ import annotations
@@ -25,8 +27,8 @@ from html import escape
 from itertools import groupby
 from pathlib import Path
 
-from . import (localdata, log_retention, private_files, report_answers,
-               report_trace, request_log)
+from . import (localdata, log_retention, private_files, replies,
+               report_answers, report_trace, request_log)
 
 CSP = ("default-src 'none'; style-src 'unsafe-inline'; "
        "base-uri 'none'; form-action 'none'")
@@ -73,6 +75,7 @@ details.a ol,details.a ul{padding-left:1.25rem}
 a{color:var(--bar)}
 tr.g td{border-top:2px solid var(--line)}
 tr.t td{border-top:0;padding-top:0}
+.reply{white-space:pre-wrap;overflow-wrap:anywhere;max-width:70ch;margin:.25rem 0 .5rem}
 tr.sub td:first-child{padding-left:1.25rem}
 .send{display:inline-block;padding:.4rem .9rem;border-radius:.5rem;
 background:var(--card);border:1px solid var(--bar);font-weight:700}
@@ -206,7 +209,12 @@ def _row(call: Call) -> str:
                 report_trace.steps_block(call.trace))))
 
 
-def _same_question(before: Call, after: Call) -> bool:
+def _same_question(before: Call, after: Call,
+                   answered: Sequence[datetime] = ()) -> bool:
+    """Whether `after` was made for the question `before` was. An answer
+    given between them ends the question."""
+    if any(before.at <= at <= after.started for at in answered):
+        return False
     gap = (after.started - before.at).total_seconds()
     if before.user_question or after.user_question:
         return (before.user_question == after.user_question
@@ -214,12 +222,26 @@ def _same_question(before: Call, after: Call) -> bool:
     return gap <= GROUP_GAP_S
 
 
-def group_calls(calls: Sequence[Call]) -> list[list[Call]]:
+def split_replies(calls: Sequence[Call]) -> tuple[list[Call], list[Call]]:
+    """(searches, final answers), each in the order given; an answer logged
+    twice is kept once."""
+    searches = [c for c in calls if c.tool != replies.TOOL]
+    seen, answers = set(), []
+    for c in calls:
+        if c.tool == replies.TOOL and (c.at, c.query) not in seen:
+            seen.add((c.at, c.query))
+            answers.append(c)
+    return searches, answers
+
+
+def group_calls(calls: Sequence[Call],
+                answers: Sequence[Call] = ()) -> list[list[Call]]:
     """The calls made for each question: newest question first, its calls
     oldest first. `calls` must be newest first."""
+    answered = [a.at for a in answers]
     groups: list[list[Call]] = []
     for call in reversed(calls):
-        if groups and _same_question(groups[-1][-1], call):
+        if groups and _same_question(groups[-1][-1], call, answered):
             groups[-1].append(call)
         else:
             groups.append([call])
@@ -244,25 +266,49 @@ def _timeline(group: Sequence[Call]) -> str:
             if took > 0 else "")
 
 
-def _group(group: Sequence[Call]) -> str:
+def match_answers(groups: Sequence[Sequence[Call]],
+                  answers: Sequence[Call]) -> dict[int, Call]:
+    """The final answer of each group that has one, by group index: the
+    first answer logged after the group's last call, within
+    QUESTION_GAP_S."""
+    found: dict[int, Call] = {}
+    for a in sorted(answers, key=lambda c: c.at):
+        waiting = [i for i, g in enumerate(groups) if i not in found
+                   and 0 <= (a.at - g[-1].at).total_seconds()
+                   <= QUESTION_GAP_S]
+        if waiting:
+            found[min(waiting, key=lambda i: a.at - groups[i][-1].at)] = a
+    return found
+
+
+def _final_answer(answer: Call | None) -> str:
+    text = (answer.response or {}).get("text") if answer else None
+    if not isinstance(text, str) or not text:
+        return ""
+    return ('<details class="a" open><summary>Final answer</summary>'
+            f'<div class="reply">{escape(text)}</div></details>')
+
+
+def _group(group: Sequence[Call], answer: Call | None = None) -> str:
     """One question: a heading row, then a row per call."""
-    if len(group) == 1 and not group[0].user_question:
+    if len(group) == 1 and not group[0].user_question and not answer:
         return _row(group[0])
     first = group[0]
-    title = first.user_question or f"{len(group)} searches close together"
+    title = ((answer.query if answer else "") or first.user_question
+             or f"{len(group)} searches close together")
     noun = "search" if len(group) == 1 else "searches"
     return (f'<tr class="g"><td>{first.started:%H:%M:%S}</td>'
             f'<td class="q"><strong>{escape(title)}</strong></td>'
             f"<td>{len(group):,} {noun}</td>"
             f'<td class="n">{_number(sum(c.tokens or 0 for c in group))}</td>'
             f'<td class="n">{_number(_saved_total(group))}</td></tr>'
-            + _wide(_timeline(group))
+            + _wide(_final_answer(answer) + _timeline(group))
             + "".join(_row(c).replace("<tr>", '<tr class="sub">', 1)
                       for c in group))
 
 
 def _day(day: date, calls: Sequence[Call], most_saved: int,
-         shown: Sequence[Call]) -> str:
+         shown: Sequence[Call], answers: Sequence[Call] = ()) -> str:
     saved = _sum_saved(calls)
     web = sum(c.tool == "web_search" for c in calls)
     product = sum(c.tool == "product_search" for c in calls)
@@ -271,7 +317,8 @@ def _day(day: date, calls: Sequence[Call], most_saved: int,
     width = 100 * saved / most_saved if most_saved else 0
     return (
         f"<details><summary><strong>{day:%a %d %b %Y}</strong>"
-        f'<span class="figures">Questions: {len(group_calls(calls)):,} '
+        f'<span class="figures">Questions: '
+        f"{len(group_calls(calls, answers)):,} "
         f"&middot; searches: {len(calls):,} "
         f"(web {web:,}, product {product:,}, pages {pages:,}) &middot; "
         f"tokens returned: {tokens:,} &middot; "
@@ -284,18 +331,30 @@ def _day(day: date, calls: Sequence[Call], most_saved: int,
         '<th>Question / search</th><th>Tool</th>'
         '<th class="n">Tokens returned</th>'
         '<th class="n">Est. saved</th></tr></thead><tbody>'
-        + "".join(map(_group, group_calls(shown)))
+        + _groups(group_calls(shown, answers), answers)
         + "</tbody></table></div></details>"
     )
 
 
+def _groups(groups: Sequence[Sequence[Call]], answers: Sequence[Call]) -> str:
+    matched = match_answers(groups, answers)
+    return "".join(_group(g, matched.get(i)) for i, g in enumerate(groups))
+
+
+def count_questions(calls: Sequence[Call], answers: Sequence[Call]) -> int:
+    """Questions over days; `calls` newest first."""
+    return sum(len(group_calls(list(day), answers))
+               for _, day in groupby(calls, key=lambda c: c.at.date()))
+
+
 def render_html(calls: Sequence[Call], skipped: int = 0) -> str:
     """The whole page. `calls` must be newest first."""
+    calls, answers = split_replies(calls)
     days = [(day, list(group))
             for day, group in groupby(calls, key=lambda c: c.at.date())]
     most_saved = max((_sum_saved(group) for _, group in days), default=0)
     totals = (
-        ("Questions", sum(len(group_calls(group)) for _, group in days)),
+        ("Questions", count_questions(calls, answers)),
         ("Searches", len(calls)),
         ("Estimated tokens saved", _sum_saved(calls)),
         ("Tokens returned", sum(c.tokens or 0 for c in calls)),
@@ -304,7 +363,7 @@ def render_html(calls: Sequence[Call], skipped: int = 0) -> str:
     sections = []
     room = MAX_ROWS
     for day, group in days:
-        sections.append(_day(day, group, most_saved, group[:room]))
+        sections.append(_day(day, group, most_saved, group[:room], answers))
         room = max(0, room - len(group))
     body = "".join(sections) or (
         "<p>No searches logged yet. Use web_search or product_search, then "
@@ -412,8 +471,8 @@ def main(argv: Sequence[str] | None = None) -> int:
     except OSError as exc:
         print(f"error: {exc}", file=sys.stderr)
         return 1
-    questions = sum(len(group_calls(list(group)))
-                    for _, group in groupby(calls, key=lambda c: c.at.date()))
+    calls, answers = split_replies(calls)
+    questions = count_questions(calls, answers)
     print(f"{questions} question{'' if questions == 1 else 's'}, "
           f"{len(calls)} search{'' if len(calls) == 1 else 'es'}, "
           f"{skipped} lines skipped: {out.resolve()}")

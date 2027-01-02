@@ -19,6 +19,8 @@ commands:
   feedback    review a report and file it as a public GitHub issue
   install-browser
               download Chromium for read_page (needs the 'browser' extra)
+  log-reply   log the final answer of a Claude Code turn (run by its Stop
+              hook, which ./setup.sh adds)
   uninstall   undo ./setup.sh and delete the local search history
 
 options:
@@ -76,6 +78,9 @@ def main(argv: Sequence[str] | None = None) -> int:
         return feedback.main(args[1:])
     if command == "uninstall":
         return _uninstall(args[1:])
+    if command == "log-reply":
+        from . import replies
+        return replies.main(args[1:])
     if command == "install-browser":
         return _install_browser()
     if command and not command.startswith("-"):

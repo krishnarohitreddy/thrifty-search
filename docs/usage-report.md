@@ -11,14 +11,30 @@ made for each, their answers and the estimated tokens saved.
 
 An assistant often searches more than once for one question, rewriting it
 as it goes. The page lists those searches under the question, with their
-tokens added up and a **Timeline** of the calls on one time axis.
+tokens added up, the **Final answer** (see below) and a **Timeline** of the
+calls on one time axis.
 
 The server never sees your message, only the search text, so the assistant
-passes your question to each tool as `user_question`. Calls with the same
-`user_question` within 30 minutes are one question. Calls logged without one
-(an assistant that leaves it out, or an older version) are grouped when each
-began within 90 seconds of the last one ending, and headed "N searches close
-together". The top of the page counts questions and searches separately.
+passes a short label for your question (at most about 12 words, to keep it
+cheap) to each tool as `user_question`. Calls with the same label within 30
+minutes are one question. Calls logged without one (an assistant that leaves
+it out, or an older version) are grouped when each began within 90 seconds
+of the last one ending with no answer given in between. The top of the page
+counts questions and searches separately.
+
+## Final answers
+
+In Claude Code, `./setup.sh` adds a `Stop` hook that runs
+`thrifty-search log-reply` after every reply. If the turn used a
+thrifty-search tool, it reads your message and the assistant's final answer
+(the text after its last tool call) from the session's transcript and adds
+them to the request log. The report heads the question with your exact words
+and shows the answer, open, above the searches made for it. A message you send
+while the assistant is still working counts as a new question.
+
+Other clients have no such hook, so their questions are headed by the
+`user_question` label and have no final answer. `THRIFTY_SEARCH_REPLIES=0`
+turns the hook off; `thrifty-search uninstall` removes it.
 
 The page is written to `~/.cache/thrifty-search/report.html` (replaced
 each time), loads nothing from the network and is readable only by your

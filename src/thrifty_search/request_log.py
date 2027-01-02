@@ -9,9 +9,11 @@ Every web_search and product_search call appends one JSON line:
 
 `tool` names the MCP tool; lines written before it existed are web_search.
 
-`user_question` is the user's message the call was made to answer, as the
-caller passed it, so the report can list every search made for one
-question under it; null when the caller left it out.
+`user_question` is a short label for the user's question that the call
+was made to answer, as the caller passed it (at most
+MAX_USER_QUESTION_CHARS), so the report can list every search made for
+one question under it; null when the caller left it out. The user's exact
+words come from the reply line (see replies.py).
 
 `response` is the exact payload the server returned for the call
 ({question, records, meta}) so the observability board can show, per
@@ -50,6 +52,9 @@ from pathlib import Path
 
 from . import config, log_retention
 from .cleantext import clean
+
+# a label, not the message: the caller repeats it on every call
+MAX_USER_QUESTION_CHARS = 200
 
 ENTRY_KEYS = ("timestamp", "tool", "query", "user_question", "planner_mode",
               "planner_ms", "records_returned", "approx_tokens", "cache_hit",
@@ -93,7 +98,7 @@ def make_entry(query, planner_mode=None, planner_ms=None,
         "tool": tool,
         "query": (query[:log_retention.MAX_QUERY_CHARS]
                   if isinstance(query, str) else query),
-        "user_question": (user_question[:log_retention.MAX_QUERY_CHARS]
+        "user_question": (user_question[:MAX_USER_QUESTION_CHARS]
                           if isinstance(user_question, str)
                           and user_question.strip() else None),
         "planner_mode": planner_mode,
