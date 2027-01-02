@@ -22,8 +22,21 @@ typical price that no other seller comes near are rejected. Trusted sellers are
 a fixed list of US retailers and brand stores in
 [`price_sellers.py`](../src/thrifty_search/price_sellers.py).
 
-A pick may carry a `caveat`: a format word missing from the title, a men's or
-women's version, or a price far below the other listings.
+A store named in the question ("at Target") leads, even when another is cheaper.
+If none of its listings passes, the pick is from another store and the `caveat`
+says so.
+
+A pick may carry a `caveat`: the store asked for was not found, the title does
+not state the size or capacity asked for, a format word is missing, a men's or
+women's version, or a price far below the other listings. A title that states
+the size is preferred to a cheaper one that does not. An alternative, or a pick in
+recommend mode, that leaves it out is marked `unstated`.
+
+With a key, a question that finds no usable price, or no listing from the store
+named, gets one more Google Shopping search in other words: brand and model code,
+the store's name, or "new" added. That costs 2 more credits and is not done when
+only the price limit was in the way. `THRIFTY_SEARCH_PRODUCT_RETRY=0` turns it
+off. What these rules do to the [benchmark](benchmarks.md) has not been measured.
 
 ## Recommend mode
 

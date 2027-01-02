@@ -47,6 +47,7 @@ rotation off unless `THRIFTY_SEARCH_ROTATION=1`.
 | `LLM_PLANNER_PLANS_FILE` | `tests/offline_plans.json` in the source tree | Plans for `file` mode |
 | `THRIFTY_SEARCH_DEADLINE_S` | `15` | Time budget for `web_search` |
 | `THRIFTY_SEARCH_PRODUCT_DETAIL` | unset | `1` returns every product field |
+| `THRIFTY_SEARCH_PRODUCT_RETRY` | on | `0` stops the second Google Shopping search (2 credits) after one that found no usable price |
 | `THRIFTY_SEARCH_BLOCKLISTS` | config (on) | `0` turns off the downloaded blocklists |
 | `THRIFTY_SEARCH_QUAD9` | config (on) | `0` turns off the Quad9 check |
 | `THRIFTY_SEARCH_ROTATION` | off | `1` alternates the free engines |

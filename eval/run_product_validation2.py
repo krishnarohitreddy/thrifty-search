@@ -403,8 +403,13 @@ def run_question(spec: dict) -> dict:
             # cache: this re-read spends no credits
             from thrifty_search import price_check
             try:
-                feed, _ = price_check.fetch_shopping(
-                    price_check.search_text(spec["query"]))
+                # the second search, if it made one, is where the pick
+                # may have come from
+                first = price_check.search_text(spec["query"])
+                replies = [price_check.fetch_shopping(text)[0] for text in
+                           reply["meta"].get("searches", [first])]
+                feed = {"shopping": [item for one in replies
+                                     for item in one["shopping"]]}
             except Exception:
                 feed = None
         row.update(verify(pick, spec, feed))

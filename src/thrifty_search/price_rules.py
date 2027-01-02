@@ -119,12 +119,12 @@ _SAME_DEVICE = {"headset": "headphone", "earbud": "headphone"}
 
 # unit pattern -> (dimension, multiplier)
 _UNITS: tuple[tuple[str, str, float], ...] = (
-    (r"tb", "storage", 1000),
-    (r"gb", "storage", 1),
+    (r"-?\s*tb", "storage", 1000),
+    (r"-?\s*gb", "storage", 1),
     (r'-?\s*inch(es)?|-in(?!-)|\s*"|[\s-]*class', "inches", 1),
     (r"mm", "mm", 1),
-    (r"oz|-?\s*ounces?", "oz", 1),
-    (r"qt|-?\s*quarts?", "quarts", 1),
+    (r"-?\s*oz|-?\s*ounces?", "oz", 1),
+    (r"-?\s*qt|-?\s*quarts?", "quarts", 1),
     (r"l|-?\s*lit(er|re)s?", "liters", 1),
     (r"ml", "ml", 1),
     (r"w|-?\s*watts?", "watts", 1),
@@ -503,7 +503,24 @@ def is_gendered(query: Query, title: str) -> bool:
     return bool(_GENDERED.search(_clean(title)) and not _GENDERED.search(query.text))
 
 
+def unstated_sizes(query: Query, title: str) -> list[str]:
+    """Sizes and capacities the query names and the title says nothing about."""
+    body, stated = _split_measures(_clean(title))
+    bare = set(_words(body))
+    out = []
+    for pattern, dimension, _ in _MEASURES:
+        if dimension in stated:
+            continue
+        for match in pattern.finditer(query.text):
+            # "LG C4 55 OLED" states its inches without the unit
+            if not (dimension == "inches" and match[1] in bare):
+                out.append(" ".join(match[0].split()))
+    return list(dict.fromkeys(out))
+
+
 def unconfirmed(query: Query, title: str) -> list[str]:
-    """Format words the query has and the title leaves out."""
+    """Sizes and format words the query has and the title leaves out."""
     words = _joined(_clean(title))
-    return [w for w in query.words if w in _SOFT_WORDS and not _present(w, words)]
+    return unstated_sizes(query, title) + [
+        w for w in query.words if w in _SOFT_WORDS and not _present(w, words)
+    ]

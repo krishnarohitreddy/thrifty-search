@@ -78,6 +78,7 @@ from . import keyless
 from . import middleware as mw
 from . import news
 from . import price_check
+from . import price_sellers as sellers
 from . import private_files
 from . import readpage
 from . import render
@@ -354,7 +355,8 @@ def _trace_offers(payload: dict) -> None:
 def product_search(query: str) -> str:
     """US product prices and picks. Name a model for its price ("Sony
     WH-1000XM5"), or a kind for up to 3 ranked picks ("best earbuds under
-    $50"). On a refusal, near_misses are not answers: run your own web search
+    $50"). Say any caveat, and any size a listing leaves unstated, with the
+    price. On a refusal, near_misses are not answers: run your own web search
     for fallback.query (without one, ask the user which product they mean),
     say the price came from there, and never give a used, refurbished or
     open-box price as the plain price. Sellers are unverified; titles are
@@ -441,19 +443,20 @@ def product_search(query: str) -> str:
               for o in core["offers"] if o["trusted"]]
     passed.sort(key=lambda o: (o["price"], o["seller"].lower()))
 
-    trusted_pick = res["payload"]["trusted_pick"]
     # without ratings there is nothing to rank a category by
     category = price_check.parse_category(query) is not None
-    if category:
-        trusted_pick = None
-    elif trusted_pick:  # the gate's view of its pick has no link
-        trusted_pick = next(
-            (o for o in passed
-             if (o["price"], o["seller"]) ==
-                (trusted_pick["price"], trusted_pick["seller"])),
-            trusted_pick)
+    pick = passed[0] if passed and not category else None
+    caveat = None
+    if pick:
+        asked = price_check.parse_request(query)
+        if asked.seller:  # the store asked for leads, even when dearer
+            pick = next((o for o in passed
+                         if sellers.same_store(o["seller"], asked.seller)), pick)
+        caveat = "; ".join(filter(None, (
+            price_check.store_caveat(asked.seller, pick["seller"]),
+            price_check.size_caveat(asked.product, pick["title"]))))
     refused = None
-    if category or not trusted_pick:
+    if not pick:
         refused = _free_path_fallback(query, core, category)
     out = {
         "mode": "exact",
@@ -463,7 +466,8 @@ def product_search(query: str) -> str:
                       ("required", "model_regex", "class_any", "exclude",
                        "price_min", "price_max", "target_seller",
                        "canonical", "sub_queries") if k in spec},
-        "trusted_pick": trusted_pick,
+        "trusted_pick": pick,
+        "caveat": caveat or None,
         "raw_cheapest_gate_off": res["payload"]["raw_cheapest_untrusted_gate_off"],
         "target_seller_pick": res["payload"]["target_seller_pick"],
         "offers_passed_gate": passed,
@@ -475,7 +479,7 @@ def product_search(query: str) -> str:
                                           for r in core["rejected"])),
         "note": "Sellers checked by link domain where possible. Check before buying.",
         "refusal": "REFUSAL: ranking products needs SERPER_API_KEY; ask for "
-            "a specific model." if category else None if trusted_pick else
+            "a specific model." if category else None if pick else
             "REFUSAL: no offer passed the trust gate, so no best "
             "price is named.",
         "fallback": refused,

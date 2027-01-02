@@ -54,7 +54,7 @@ class TestWithSerperKey(Base):
             with self.subTest(name):
                 for path in self.tmp.glob("shop_*"):
                     path.unlink()
-                self.fake_post(answer)
+                self.fake_post(answer, answer)
                 out = self.search()
                 self.assertLessEqual(set(out), {"refusal", "near_misses", "fallback"})
                 self.assertLessEqual(len(out.get("near_misses", [])), 2)
@@ -99,6 +99,25 @@ class TestWithoutSerper(Base):
         out = self.search()
         self.assertEqual(out["pick"]["url"], "https://www.bestbuy.com/x")
         self.assertEqual(out["alternatives"], [{"price": 305, "seller": "Walmart"}])
+
+    def test_free_path_leads_with_the_store_asked_for(self):
+        def offer(price, seller, title="YETI Rambler 30 oz Tumbler"):
+            return {"title": title, "price": price, "seller": seller,
+                    "url": f"https://www.{seller.lower().replace(' ', '')}.com/x",
+                    "via": "bing_shop"}
+
+        self.intake.return_value = (
+            [offer(30.0, "Walmart"), offer(38.0, "Target")], {})
+        out = json.loads(server.product_search("YETI Rambler 30 oz at Target"))
+        self.assertEqual(out["pick"]["seller"], "Target")
+        self.assertNotIn("caveat", out)
+        self.intake.return_value = (
+            [offer(600.0, "Walmart", "Samsung Galaxy S24 Phone")], {})
+        out = json.loads(server.product_search(
+            "Samsung Galaxy S24 128GB at Target"))
+        self.assertEqual(out["pick"]["seller"], "Walmart")
+        self.assertIn("no listing from Target", out["caveat"])
+        self.assertIn("does not say 128gb", out["caveat"])
 
     def test_free_path_does_not_rank_a_category(self):
         out = json.loads(server.product_search("best headphones"))
