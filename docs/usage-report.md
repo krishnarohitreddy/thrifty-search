@@ -25,6 +25,39 @@ Links on the page let you report a problem, with or without a search's question
 and answer, as a public GitHub issue. Nothing is sent until you click one. See
 [feedback.md](feedback.md).
 
+## How a search went
+
+Open **Answer** next to a query to see what the caller got and, below it, the
+steps behind it. This comes from the `trace` field of the request log; calls
+logged by an older version have none.
+
+| Step | Shows |
+|---|---|
+| `plan` | the searches the question was turned into |
+| `search` | one source, the query put to it and how many results it gave |
+| `fetch` | one page, and why it could not be read |
+| `filter` | results removed or shortened, and why; absent when nothing was |
+| `extract` | how many records had key facts |
+| `verify` | how many listings passed the product checks, and why others did not |
+
+Where an answer was lost shows up as:
+
+- **Source not reached**: a `search` or `fetch` step with a problem, such as
+  `HTTP 429`, `paused` (the source is being rested) or `too_slow`.
+- **In the results but not kept**: a `filter` or `verify` step with drops such as
+  `off_topic`, `ranked_low`, `weak_match` or `failed_trust_gate`.
+- **Cut by budget**: a `filter` step named `token budget` or `reply size`.
+
+A call that ended without an answer names the step that decided it, and the top
+of the page counts those calls by step. Steps of parallel searches are listed in
+the order they finished.
+
+Traces hold counts, reasons and timings, never page text. They take room in the
+request log, so its size limit may be reached sooner.
+`THRIFTY_SEARCH_TRACE=counts` leaves out queries and addresses.
+
+## Cleanup
+
 **Cleanup is automatic.** The server tidies up on a background thread at
 startup and then hourly, and the log is also trimmed as it is written. No
 command or cron job is needed. A report page older than the log's day
@@ -37,6 +70,7 @@ limit is deleted too.
 | Age of cache entries | 7 days | `THRIFTY_SEARCH_CACHE_MAX_DAYS` |
 | Cache size | 100 MB | `THRIFTY_SEARCH_CACHE_MAX_MB` |
 | One stored answer | 16,000 characters, then shortened | none |
+| One stored trace | 8,000 characters, then shortened | none |
 | Queries listed on the page | newest 200 | none |
 
 The oldest entries go first. Trimmed log entries are gone, including from

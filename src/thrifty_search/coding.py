@@ -18,6 +18,7 @@ from bs4 import BeautifulSoup
 
 from . import live
 from . import relevance
+from . import trace
 
 logger = logging.getLogger(__name__)
 
@@ -148,6 +149,7 @@ def _search(words: list[str]) -> list[dict[str, Any]]:
     return list({i["question_id"]: i for i in items}.values())
 
 
+@trace.searches("stackoverflow")
 def stackoverflow_records(question: str) -> list[dict[str, str]]:
     """Up to two questions, the best one with its top answer. Never raises."""
     try:
@@ -212,6 +214,7 @@ def site_for(question: str) -> str:
     return next((s for s, x in _SITES if re.search(rf"\b(?:{x})\b", low)), "")
 
 
+@trace.searches("stackexchange")
 def site_records(question: str, words: list[str]) -> list[dict[str, str]]:
     """The top answer from the Stack Exchange site for a household, cooking
     or car question, or []. Never raises."""

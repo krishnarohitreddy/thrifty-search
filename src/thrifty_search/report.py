@@ -22,7 +22,7 @@ from itertools import groupby
 from pathlib import Path
 
 from . import (localdata, log_retention, private_files, report_answers,
-               request_log)
+               report_trace, request_log)
 
 CSP = ("default-src 'none'; style-src 'unsafe-inline'; "
        "base-uri 'none'; form-action 'none'")
@@ -79,6 +79,7 @@ class Call:
     saved: int | None
     cache_hit: bool
     response: object = None
+    trace: object = None
 
 
 def _count(value: object) -> int | None:
@@ -110,7 +111,7 @@ def parse_line(line: str) -> Call | None:
                 tool=tool if isinstance(tool, str) else "web_search",
                 tokens=tokens, saved=saved,
                 cache_hit=entry.get("cache_hit") is True,
-                response=entry.get("response"))
+                response=entry.get("response"), trace=entry.get("trace"))
 
 
 def read_logs(paths: Iterable[Path]) -> tuple[list[Call], int]:
@@ -158,7 +159,7 @@ def _row(call: Call) -> str:
     cached = " (cache)" if call.cache_hit else ""
     return (f"<tr><td>{call.at:%H:%M:%S}</td>"
             f'<td class="q">{escape(call.query)}'
-            f"{report_answers.answer_block(call.tool, call.response)}"
+            f"{report_answers.answer_block(call.tool, call.response, call.trace)}"
             f'<span class="figures">{_feedback_link("Report this search", call)}'
             " &middot; "
             f'{_feedback_link("Report with question and answer", call, True)}'
@@ -248,6 +249,7 @@ def render_html(calls: Sequence[Call], skipped: int = 0) -> str:
         f"days and {log_retention.max_bytes() / 1e6:g} MB; older entries are "
         "deleted and leave these totals. The newest "
         f"{MAX_ROWS} queries are listed.</p>"
+        f"{report_trace.failures([c.trace for c in calls])}"
         f"{corrupt}{body}</body></html>\n"
     )
 

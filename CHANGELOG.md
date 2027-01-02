@@ -7,6 +7,10 @@ Nothing has been released yet.
 
 ### Added
 
+- Each request-log line has a `trace`: what every source returned, which pages
+  were read, what each filter dropped and why, with tokens and timings, and the
+  step that decided a refusal. The usage report shows it under the answer.
+  `THRIFTY_SEARCH_TRACE=counts` leaves out queries and addresses.
 - `thrifty-search feedback`, and links on the usage report page: review a
   report, then open it as a prefilled public GitHub issue. Keys and file paths
   are removed, and a search's question and answer are included only if you

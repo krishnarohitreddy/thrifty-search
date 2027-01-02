@@ -25,6 +25,10 @@ In `~/.cache/thrifty-search` (or `THRIFTY_SEARCH_HOME`):
 
 - `requests.jsonl`: every `web_search`, `product_search` and `read_page` call
   (URL and question) with the full response, in plain text. `THRIFTY_SEARCH_LOG=/dev/null` turns it off.
+  Each line also has a trace of the call: the rewrites of your query sent to
+  each source, the addresses read (without passwords, secret-looking values or
+  fragments), counts, reasons and timings, but no page text.
+  `THRIFTY_SEARCH_TRACE=counts` leaves the rewrites and addresses out.
 - `report.html`: written only when you run `thrifty-search report`. It contains
   your queries and their answers.
 - Cache files: responses for web and product searches, in plain text. Expired

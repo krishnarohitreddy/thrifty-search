@@ -41,6 +41,7 @@ import httpx
 from bs4 import BeautifulSoup
 
 from . import middleware as mw
+from . import trace
 
 PRICE_RE = re.compile(r"\$\s?(\d{1,3}(?:,\d{3})*(?:\.\d{2})|\d+(?:\.\d{2})?)")
 
@@ -113,6 +114,7 @@ def _abs(url: str) -> str:
 
 def search_bing_shop(query: str, n: int = 30) -> list[dict]:
     """Structured offers from the Bing Shopping index."""
+    started = time.perf_counter()
     try:
         r = httpx.get("https://www.bing.com/shop",
                       # without an explicit market Bing can answer "No
@@ -120,7 +122,9 @@ def search_bing_shop(query: str, n: int = 30) -> list[dict]:
                       params={"q": query, "FORM": "SHOPTB", "cc": "US",
                               "setmkt": "en-US"},
                       headers=mw.UA, timeout=20.0)
-    except Exception:
+    except Exception as e:
+        trace.searched("bing shopping", query, started=started,
+                       error=trace.error_name(e))
         return []
     soup = BeautifulSoup(r.text, "html.parser")
     offers, seen = [], set()
@@ -170,6 +174,9 @@ def search_bing_shop(query: str, n: int = 30) -> list[dict]:
         seen.add(key)
         offers.append({"title": title, "price": found, "seller": seller,
                        "url": _abs(a.get("href", "")), "via": "bing_shop_ad"})
+    trace.searched("bing shopping", query, offers, started=started,
+                   error="" if r.status_code == 200
+                   else f"HTTP {r.status_code}")
     return offers
 
 

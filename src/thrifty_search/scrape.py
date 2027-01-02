@@ -20,6 +20,7 @@ from . import live
 from . import middleware as mw
 from . import relevance
 from . import safefetch
+from . import trace
 
 logger = logging.getLogger(__name__)
 
@@ -199,6 +200,20 @@ def _read(question: str, candidate: Record,
              "snippet": passage, "sub_query": question}, score, "")
 
 
+def _traced_read(question: str, candidate: Record,
+                 expires: float) -> tuple[Record | None, float, str]:
+    started = time.perf_counter()
+    record, score, why = _read(question, candidate, expires)
+    trace.step("fetch", "page passages", url=candidate["url"],
+               kept=int(record is not None),
+               tokens=len(record["snippet"]) // 4 if record else None,
+               started=started,
+               # "host (reason)": the host is already in the address
+               error=why.partition(" (")[2].removesuffix(")")
+               .replace("robots.txt", "robots rules"))
+    return record, score, why
+
+
 def read(question: str, candidates: list[Record],
          expires: float) -> tuple[list[Record], list[str]]:
     """(records holding relevant passages, pages skipped and why)."""
@@ -211,7 +226,8 @@ def read(question: str, candidates: list[Record],
         return [], []
     pool = ThreadPoolExecutor(max_workers=len(chosen))
     try:
-        futures = [pool.submit(_read, question, c, expires) for c in chosen]
+        futures = [pool.submit(trace.carry(_traced_read), question, c, expires)
+                   for c in chosen]
         done, late = wait(futures, timeout=expires - time.monotonic())
     finally:
         pool.shutdown(wait=False, cancel_futures=True)
@@ -220,4 +236,6 @@ def read(question: str, candidates: list[Record],
     skipped = [why for _, _, why in results if why]
     if late:
         skipped.append(f"{len(late)} page(s) too slow")
+        trace.step("fetch", "page passages", seen=len(late), kept=0,
+                   error="too_slow")
     return [r[0] for r in found], skipped
