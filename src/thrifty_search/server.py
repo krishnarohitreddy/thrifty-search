@@ -178,7 +178,7 @@ def _claim_savings(payload: dict, approx_tokens: int,
                            "browsing_equiv_tokens": browsing_tokens,
                            "saved_tokens": saved}
     if saved:
-        payload["savings_line"] = (f"Search tokens (estimate): "
+        payload["savings_line"] = (f"Thrifty Search tokens (estimate): "
                                    f"{approx_tokens:,} used, {saved:,} saved")
     return browsing_tokens
 

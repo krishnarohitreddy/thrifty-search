@@ -15,7 +15,7 @@ it. The estimate is the text of the first three pages the call opened (up to
 estimate: your assistant might have opened other pages, or fewer. Each
 `web_search` and full `product_search` reply carries it in `meta.savings`,
 with a `savings_line` that Claude repeats at the end of its answer, such as
-`Search tokens (estimate): 545 used, 6,012 saved`. Used counts the search results
+`Thrifty Search tokens (estimate): 545 used, 6,012 saved`. Used counts the search results
 given to Claude, not the rest of the conversation.
 
 Some calls carry neither and show a dash in the report: those that opened no

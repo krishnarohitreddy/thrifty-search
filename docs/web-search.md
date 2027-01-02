@@ -56,7 +56,7 @@ connection, so only the name lookup is checked.
 
 Token counts are estimates (characters / 4). When the search opened pages,
 `meta.savings` compares the reply with the text of the first three, and
-`savings_line` gives the same figures as a ready-made line ("Search tokens
+`savings_line` gives the same figures as a ready-made line ("Thrifty Search tokens
 (estimate): 545 used, 6,012 saved") that Claude is told to end its answer with,
 adding up each number when it made several searches. Used counts the records
 returned, not the rest of the conversation. The [usage report](usage-report.md)

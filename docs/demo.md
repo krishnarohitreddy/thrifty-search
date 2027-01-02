@@ -33,7 +33,7 @@ committed files, so your own settings, history and folder names are not used.
    ```
 
 5. Before committing, watch it all. It should be about 60 seconds, show both
-   searches, end the web search with a `Search tokens (estimate)` line, and show
+   searches, end the web search with a `Thrifty Search tokens (estimate)` line, and show
    no key, email address, account name or home path. The product search has
    that line only if it opened pages; Serper prices and refusals have none. Never edit the output; record again.
    Keep the GIF small, a few MB at most.

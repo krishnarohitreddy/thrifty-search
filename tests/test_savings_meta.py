@@ -72,7 +72,7 @@ class TestWebSearch(OfflineTest):
         out = json.loads(server.web_search(QUESTION))
         savings = out["meta"]["savings"]
         self.assertEqual(out["savings_line"],
-                         f"Search tokens (estimate): "
+                         f"Thrifty Search tokens (estimate): "
                          f"{savings['approx_tokens']:,} used, "
                          f"{savings['saved_tokens']:,} saved")
 
@@ -172,7 +172,7 @@ class TestProductSearch(OfflineTest):
                                  {"THRIFTY_SEARCH_PRODUCT_DETAIL": detail}):
                 out = json.loads(server.product_search("Sony WH-1000XM5"))
             self.assertRegex(out["savings_line"],
-                             r"^Search tokens \(estimate\): "
+                             r"^Thrifty Search tokens \(estimate\): "
                              r"[\d,]+ used, [\d,]+ saved$")
         self.assertNotIn("browsing_tokens", out["meta"])
         check_consistent(out["meta"]["savings"],

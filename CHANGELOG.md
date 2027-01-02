@@ -53,9 +53,9 @@ Nothing has been released yet.
 - Product price checks and rating-based picks with explicit refusals.
 - Optional Pro tier and LLM query planner.
 - Documentation, contribution guidelines, CI and `py.typed`.
-- Claude ends its answer with one line such as `Search tokens (estimate): 545 used,
-  6,012 saved`, copied from `savings_line` in search replies. Failed, refused and noticed replies claim no
-  saving. Run `./setup.sh` again to update the `CLAUDE.md` note.
+- Claude ends its answer with one line, copied from `savings_line` in search
+  replies, such as `Thrifty Search tokens (estimate): 545 used, 6,012 saved`.
+  Failed, refused and noticed replies claim no saving. Run `./setup.sh` again to update the `CLAUDE.md` note.
 - `meta.savings` on `web_search` and full `product_search` replies: the
   text of the first three pages the call opened, minus what it returned. A
   reply that opened no page carries no estimate. The usage report uses the same
