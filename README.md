@@ -20,6 +20,8 @@ Status: alpha, not yet published to PyPI. Developed for macOS and Linux.
 *An animation of the measured web and
 [product search](https://github.com/krishnarohitreddy/thrifty-search/blob/main/docs/benchmarks.md) results, not a screen recording.*
 
+**Coming soon:** better, faster product search.
+
 ## Compared with regular search
 
 | | With a Serper key | Without a key | Regular search |
