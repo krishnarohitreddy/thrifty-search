@@ -48,11 +48,21 @@ Nothing has been released yet.
   text of the first three pages the call opened, minus what it returned. A
   reply that opened no page carries no estimate. The usage report uses the same
   figure; calls logged with the earlier fixed baseline show a dash.
-- MCP directory manifests (`server.json`, `smithery.yaml`, `glama.json`),
-  ready for submission.
+- MCP directory manifests (`server.json`, `glama.json`). `server.json` names
+  no package until there is one on PyPI.
+- `thrifty-search --version`.
+- A release workflow for PyPI Trusted Publishing, run only by publishing a
+  GitHub release; steps in `docs/publishing.md`.
+- `scripts/record_demo.sh` and `docs/demo.md`, to record the README demo.
 
 ### Fixed
 
+- `./setup.sh` with pipx passes a Python 3.11 or newer interpreter, so it works
+  when pipx itself runs on an older one.
+- The documented `claude mcp add` uses `--scope user`, and the documented
+  manual update keeps the browser extra.
+- `thrifty-search uninstall` says that a manually installed package stays.
+- README links are absolute, so they also work on PyPI.
 - News questions with a month and year, extra words, or worded as "did X
   respond to Y" or "what did X say about Y" now get headlines; when none
   matches a news request, the answer carries a notice.

@@ -6,8 +6,12 @@ import sys
 import tempfile
 import unittest
 from pathlib import Path
+from unittest import mock
 
 ROOT = Path(__file__).parents[1]
+sys.path.insert(0, str(ROOT / "src"))
+
+from thrifty_search import __version__, installer
 
 FAKE_CLAUDE = '''
 import json, os, sys
@@ -58,6 +62,29 @@ elif args[:2] == ["tool", "install"]:
     command.chmod(0o755)
     (Path(os.environ["HOME"]) / "installed-from").write_text(args[-1])
 elif args[:2] == ["tool", "uninstall"]:
+    command.unlink()
+'''
+
+
+# refuses to install unless it is given a Python that the package allows
+FAKE_PIPX = '''
+import os, subprocess, sys
+from pathlib import Path
+bin_dir = Path(os.environ["HOME"]) / "bin"
+command = bin_dir / "thrifty-search"
+args = sys.argv[1:]
+if args[:1] == ["environment"]:
+    print(bin_dir)
+elif args[:1] == ["list"]:
+    print("thrifty-search 0.1.0" if command.exists() else "")
+elif args[:1] == ["install"]:
+    python = args[args.index("--python") + 1]
+    subprocess.run([python, "-c", "import sys; assert sys.version_info >= (3, 11)"],
+                   check=True)
+    bin_dir.mkdir(exist_ok=True)
+    command.write_text("#!" + sys.executable + chr(10))
+    command.chmod(0o755)
+elif args[:1] == ["uninstall"]:
     command.unlink()
 '''
 
@@ -310,6 +337,29 @@ class SetupTest(unittest.TestCase):
         self.assertIn("stays installed", self.command("uninstall", "--yes").stdout)
         self.assertTrue(command.exists())
 
+    def test_pipx_is_given_a_new_enough_python(self):
+        (self.fake / "uv").unlink()
+        self.add_fake("pipx", FAKE_PIPX)
+        self.ok("--yes")
+        self.assertIn("thrifty-search", self.servers())
+        self.ok("--uninstall", "--yes")
+        self.assertFalse((self.home / "bin" / "thrifty-search").exists())
+
+    def test_uninstall_after_a_manual_install_says_the_package_stays(self):
+        entry = {"command": "thrifty-search", "env": {}}
+        self.seed(servers={"thrifty-search": entry})
+        done = self.command("uninstall", "--yes")
+        self.assertEqual(done.returncode, 0, done.stdout + done.stderr)
+        self.assertIn("package is not removed", done.stdout)
+        self.assertIn("pipx uninstall thrifty-search", done.stdout)
+        self.assertEqual(self.servers(), {})
+
+    def test_version(self):
+        done = self.command("--version")
+        self.assertEqual((done.returncode, done.stdout),
+                         (0, f"thrifty-search {__version__}\n"))
+        self.assertFalse((self.home / ".cache").exists())
+
     def test_help_lists_only_the_commands(self):
         out = self.command("--help").stdout
         for word in ("report", "uninstall"):
@@ -337,6 +387,24 @@ class SetupTest(unittest.TestCase):
         (self.fake / "claude").unlink()
         self.assertIn("claude", self.setup_sh("--yes").stderr)
         self.assertFalse(self.settings.exists())
+
+
+class PipxPythonTest(unittest.TestCase):
+    def pick(self, works):
+        def run(command, **kwargs):
+            return subprocess.CompletedProcess(command, command[0] not in works)
+
+        with mock.patch.object(installer.sys, "executable", "/old/python3"), \
+                mock.patch.object(installer.shutil, "which", "/bin/{}".format), \
+                mock.patch.object(installer.subprocess, "run", run):
+            return installer.python_for_pipx()
+
+    def test_an_old_interpreter_is_skipped(self):
+        self.assertEqual(self.pick({"/bin/python3.12"}), "/bin/python3.12")
+
+    def test_none_new_enough_is_an_error(self):
+        with self.assertRaisesRegex(installer.SetupError, "3.11 or newer"):
+            self.pick(set())
 
 
 if __name__ == "__main__":
