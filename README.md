@@ -14,7 +14,7 @@ short, sourced records. It runs on your machine and, with a Serper key, uses abo
 Status: alpha, for macOS and Linux. Any
 [MCP](https://modelcontextprotocol.io) client can use it.
 
-![Animation: someone asks an assistant a question and it searches the web. A regular search prints a 6,557-token receipt, thrifty-search a 545-token one; then the product search results](https://raw.githubusercontent.com/krishnarohitreddy/thrifty-search/main/docs/images/token-receipt.gif)
+![Animation: someone asks an assistant a question and it searches the web. A regular search prints a 6,557-token receipt, thrifty-search a 545-token one; then how it works, the context it leaves free, the product search results and the site checks](https://raw.githubusercontent.com/krishnarohitreddy/thrifty-search/main/docs/images/token-receipt.gif)
 
 *An animation of the measured web and
 [product search](https://github.com/krishnarohitreddy/thrifty-search/blob/main/docs/benchmarks.md) results, not a screen recording.*
