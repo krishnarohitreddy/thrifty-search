@@ -2,6 +2,7 @@
 import json
 import os
 import stat
+import re
 import unittest
 from contextlib import redirect_stderr, redirect_stdout
 from io import StringIO
@@ -10,6 +11,7 @@ from unittest import mock
 
 from offline_support import OfflineTest
 
+from thrifty_search import feedback
 from thrifty_search import middleware as mw
 from thrifty_search import private_files, report, server
 from thrifty_search import request_log as RL
@@ -17,6 +19,14 @@ from thrifty_search import request_log as RL
 
 def mode(path):
     return stat.S_IMODE(path.stat().st_mode)
+
+
+GITHUB = "https://github.com/krishnarohitreddy/thrifty-search/"
+
+
+def without_feedback(page):
+    """The page with its links to the project's own GitHub taken out."""
+    return re.sub(rf'<a [^>]*href="{re.escape(GITHUB)}[^"]*"[^>]*>', "", page)
 
 
 def line(query, timestamp="2026-12-30T12:00:00+00:00", **fields):
@@ -67,7 +77,7 @@ class ReportTest(OfflineTest):
                       "default-src 'none'; style-src 'unsafe-inline';", page)
         for loader in ("http://", "https://", "src=", "url(", "@import",
                        "<link", "<a "):
-            self.assertNotIn(loader, page)
+            self.assertNotIn(loader, without_feedback(page))
 
     def test_days_newest_first(self):
         self.log.write_text("\n".join([
@@ -120,7 +130,7 @@ class AnswerTest(unittest.TestCase):
         ]})
         for raw in ("<img", "<script", "<b>n", 'href="javascript', 'href="http://['):
             self.assertNotIn(raw, page)
-        self.assertEqual(page.count("<a href="), 1)
+        self.assertEqual(without_feedback(page).count("<a href="), 1)
         self.assertIn('rel="noopener noreferrer" referrerpolicy="no-referrer"',
                       page)
         for shown in ("snip", "fact", "&lt;b&gt;n", "javascript:alert(1)"):
@@ -141,6 +151,18 @@ class AnswerTest(unittest.TestCase):
         self.assertIn("Thing &lt;1&gt; price", page)
         self.assertIn("REFUSAL: none", page)
         self.assertIn("Near misses (not an answer)", page)
+
+    def test_feedback_links_for_the_page_and_each_listed_search(self):
+        calls = [report.parse_line(line(f"q{i}"))
+                 for i in range(report.MAX_ROWS + 5)]
+        page = report.render_html(calls)
+        self.assertEqual(page.count(feedback.ISSUE_URL + "?"),
+                         1 + 2 * report.MAX_ROWS)
+        self.assertIn(GITHUB + "security/advisories/new", page)
+        for tag in re.findall(rf'<a [^>]*"{re.escape(GITHUB)}[^>]*>', page):
+            self.assertIn('rel="noopener noreferrer"', tag)
+            self.assertIn('referrerpolicy="no-referrer"', tag)
+        self.assertIn("Issues are public", page)
 
     def test_line_without_a_response(self):
         self.assertIn("No answer was stored", self.page())

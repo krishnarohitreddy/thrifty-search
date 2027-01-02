@@ -7,6 +7,10 @@ Nothing has been released yet.
 
 ### Added
 
+- `thrifty-search feedback`, and links on the usage report page: review a
+  report, then open it as a prefilled public GitHub issue. Keys and file paths
+  are removed, and a search's question and answer are included only if you
+  choose that. There is no MCP tool for it.
 - A `product_search` refusal carries `fallback`: the reason, what was tried and
   a query for the caller's own web search. `docs/product-search.md` says how to
   use it without passing a used or refurbished price off as the plain one.

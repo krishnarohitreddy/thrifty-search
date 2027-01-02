@@ -15,6 +15,7 @@ checks are described in [safety.md](safety.md).
 | phish.co.za and, with a key, abuse.ch | a list download; no address you visit | daily; `[safety] blocklists = false` stops it |
 | Sites in search results | a page request from your IP address | reading result pages |
 | The page given to `read_page`, and whatever its scripts load | ordinary browser requests from your IP address | `read_page` |
+| GitHub | the report you reviewed, as a public issue | only when you type `send` in `thrifty-search feedback`, or click a feedback link on the report page ([details](feedback.md)) |
 | Anthropic | question, result records and fetched page text | Pro tier only |
 | OpenAI or your planner endpoint | your question | when a planner key is set, unless `LLM_PLANNER_MODE=rules` |
 
@@ -42,7 +43,8 @@ for the settings). A report older than the log's day limit is deleted too.
 
 The log and report stay on your device. The server does not upload them, and
 the report is a plain file with no scripts or network access; no server or port
-is opened for it. Clicking a result link in it visits that site. Your queries themselves still go to the search services
+is opened for it. Clicking a result link in it visits that site. Clicking a feedback
+link opens GitHub with the text it fills in. Your queries themselves still go to the search services
 listed above.
 
 The state directory is created as `0700`, and the log, cache and report files as

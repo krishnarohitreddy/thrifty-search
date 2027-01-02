@@ -21,6 +21,10 @@ page (direct answers such as package versions, and Serper shopping prices),
 and failed, refused and noticed replies. Calls logged by an older version,
 which used a fixed figure, also show a dash and are left out of the totals.
 
+Links on the page let you report a problem, with or without a search's question
+and answer, as a public GitHub issue. Nothing is sent until you click one. See
+[feedback.md](feedback.md).
+
 **Cleanup is automatic.** The server tidies up on a background thread at
 startup and then hourly, and the log is also trimmed as it is written. No
 command or cron job is needed. A report page older than the log's day

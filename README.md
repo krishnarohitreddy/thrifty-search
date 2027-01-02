@@ -53,6 +53,7 @@ and what the server cannot do: [docs/limitations.md](https://github.com/krishnar
 [Product search](https://github.com/krishnarohitreddy/thrifty-search#product-search) ·
 [Reading a page](https://github.com/krishnarohitreddy/thrifty-search#reading-a-page) ·
 [Usage report](https://github.com/krishnarohitreddy/thrifty-search#usage-report) ·
+[Feedback](https://github.com/krishnarohitreddy/thrifty-search#feedback) ·
 [Configuration](https://github.com/krishnarohitreddy/thrifty-search#configuration) ·
 [Documentation](https://github.com/krishnarohitreddy/thrifty-search#documentation) ·
 [Development](https://github.com/krishnarohitreddy/thrifty-search#development) ·
@@ -142,6 +143,13 @@ queries, their answers and the estimated tokens saved. Cleanup of the log
 and cache is automatic. The page, its limits and the cleanup rules:
 [docs/usage-report.md](https://github.com/krishnarohitreddy/thrifty-search/blob/main/docs/usage-report.md).
 
+## Feedback
+
+Use the links on the `thrifty-search report` page, or run `thrifty-search
+feedback`. Both open a prefilled GitHub issue that you can edit before you
+submit it. Issues are public, and nothing is sent on its own. What a report
+contains: [docs/feedback.md](https://github.com/krishnarohitreddy/thrifty-search/blob/main/docs/feedback.md).
+
 ## Configuration
 
 No configuration is needed. To change sources, routes, fallbacks, cache
@@ -163,6 +171,7 @@ keys are read from environment variables only. Every setting:
 | [Sources and costs](https://github.com/krishnarohitreddy/thrifty-search/blob/main/docs/sources.md) | Keys, billing, optional LLM features |
 | [Configuration](https://github.com/krishnarohitreddy/thrifty-search/blob/main/docs/configuration.md) | Config file and environment variables |
 | [Usage report](https://github.com/krishnarohitreddy/thrifty-search/blob/main/docs/usage-report.md) | The report page, cleanup, limits |
+| [Feedback](https://github.com/krishnarohitreddy/thrifty-search/blob/main/docs/feedback.md) | Reporting a problem or idea, and what is sent |
 | [Privacy](https://github.com/krishnarohitreddy/thrifty-search/blob/main/docs/privacy.md) | What leaves your machine and what is kept |
 | [Limitations](https://github.com/krishnarohitreddy/thrifty-search/blob/main/docs/limitations.md) | What the server cannot do; what the comparison assumes |
 | [Benchmarks](https://github.com/krishnarohitreddy/thrifty-search/blob/main/docs/benchmarks.md) | Run the web-search benchmark; product-search results |
